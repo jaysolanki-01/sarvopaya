@@ -12,12 +12,20 @@ const LOCALE_LANG_MAP: Record<string, string> = {
 };
 
 export function middleware(request: NextRequest) {
-  const response = NextResponse.next();
+  // Permanently redirect non-www → www (308 so POST bodies are preserved)
+  const host = request.headers.get("host") ?? "";
+  if (host === "sarvopaya.com") {
+    const url = request.nextUrl.clone();
+    url.host = "www.sarvopaya.com";
+    return NextResponse.redirect(url, { status: 308 });
+  }
+
   const [, locale] = request.nextUrl.pathname.split("/");
   const lang = LOCALE_LANG_MAP[locale];
-  if (lang) {
-    response.headers.set("x-lang", lang);
-  }
+  if (!lang) return NextResponse.next();
+
+  const response = NextResponse.next();
+  response.headers.set("x-lang", lang);
   return response;
 }
 
