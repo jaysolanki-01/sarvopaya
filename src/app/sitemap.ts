@@ -19,6 +19,8 @@ const staticRoutes: {
   { path: "/resources",                            changeFrequency: "weekly",  priority: 0.8 },
   { path: "/privacy-policy",                       changeFrequency: "yearly",  priority: 0.3 },
   // Services
+  { path: "/services/lead-generation-growth-marketing", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/services/shopware-development",        changeFrequency: "monthly", priority: 0.85 },
   { path: "/services/d2c-marketing",              changeFrequency: "weekly",  priority: 0.95 },
   { path: "/services/seo",                         changeFrequency: "monthly", priority: 0.9 },
   { path: "/services/social-media-marketing",     changeFrequency: "monthly", priority: 0.8 },
@@ -34,6 +36,7 @@ const staticRoutes: {
   { path: "/services/growth-strategy",             changeFrequency: "monthly", priority: 0.9 },
   { path: "/services/ongoing-advisory",            changeFrequency: "monthly", priority: 0.9 },
   // Solutions
+  { path: "/solutions",                           changeFrequency: "monthly", priority: 0.75 },
   { path: "/solutions/need-more-leads",           changeFrequency: "monthly", priority: 0.7 },
   { path: "/solutions/need-more-sales",           changeFrequency: "monthly", priority: 0.7 },
   { path: "/solutions/need-better-operations",    changeFrequency: "monthly", priority: 0.7 },
@@ -59,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Static pages
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map(({ path, changeFrequency, priority }) => ({
-    url: path === "/" ? "https://sarvopaya.com/" : `${BASE}${path}`,
+    url: `${BASE}${path}`,
     lastModified: now,
     changeFrequency,
     priority,
