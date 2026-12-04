@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -13,6 +12,7 @@ import BookMeeting from "@/components/BookMeeting";
 import LeadPopup from "@/components/LeadPopup";
 import CookieBanner from "@/components/CookieBanner";
 import { AnimationProviders } from "@/components/animation";
+import { HtmlLangPatcher } from "@/components/HtmlLangPatcher";
 import "./globals.css";
 
 const siteUrl = "https://www.sarvopaya.com";
@@ -208,15 +208,14 @@ const websiteSchema = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const lang = (await headers()).get("x-lang") ?? "en";
   return (
     <html
-      lang={lang}
+      lang="en"
       className="h-full scroll-smooth antialiased"
       data-scroll-behavior="smooth"
     >
@@ -257,6 +256,7 @@ export default async function RootLayout({
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
+        <HtmlLangPatcher />
         <AnimationProviders>
           <Navbar />
           <div className="relative z-10 bg-background">{children}</div>
