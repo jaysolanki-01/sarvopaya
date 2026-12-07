@@ -325,7 +325,7 @@ export default function AeoAgencyInIndiaPage() {
             animate={{ x: ["0%", "-50%"] }}
             transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
             className="flex items-center w-max"
-            style={{ gap: "4rem" }}
+            style={{ gap: "6rem" }}
           >
             {[...clientLogos, ...clientLogos].map((logo, i) => (
               <div
@@ -335,9 +335,9 @@ export default function AeoAgencyInIndiaPage() {
                 <Image
                   src={logo.src}
                   alt={logo.alt}
-                  width={200}
-                  height={80}
-                  className="h-16 w-auto object-contain sm:h-20"
+                  width={220}
+                  height={90}
+                  className="h-20 w-auto object-contain sm:h-24"
                 />
               </div>
             ))}
