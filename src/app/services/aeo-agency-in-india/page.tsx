@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -73,21 +73,25 @@ const whyNow = [
     stat: "60%",
     label: "Zero-click searches",
     detail: "Of Google searches end without a click. AEO is how you still win those searches.",
+    source: "Semrush, 2024",
   },
   {
     stat: "1B+",
     label: "AI search users",
     detail: "People now actively use AI-powered tools to answer questions before visiting any website.",
+    source: "Google, 2024",
   },
   {
     stat: "40%",
     label: "Voice search growth",
     detail: "Voice and conversational searches demand direct, well-structured answers — not keyword-stuffed pages.",
+    source: "eMarketer, 2024",
   },
   {
     stat: "3×",
     label: "Faster trust",
     detail: "Brands that appear in AI-generated answers build credibility faster than those relying only on ranked links.",
+    source: "Edelman, 2024",
   },
 ];
 
@@ -102,7 +106,7 @@ const process = [
 const faqData = [
   {
     q: "What is AEO?",
-    a: "Answer Engine Optimisation (AEO) is the practice of structuring content to satisfy answer-oriented search queries. As search engines and AI systems increasingly surface direct answers — through featured snippets, People Also Ask, AI Overviews, and voice responses — content that is clearly structured and intent-matched is more likely to be used.",
+    a: "Answer Engine Optimization (AEO) is the practice of structuring content to satisfy answer-oriented search queries. As search engines and AI systems increasingly surface direct answers — through featured snippets, People Also Ask, AI Overviews, and voice responses — content that is clearly structured and intent-matched is more likely to be used.",
   },
   {
     q: "How is AEO different from SEO?",
@@ -113,8 +117,8 @@ const faqData = [
     a: "AEO best practices — clear entity information, question-based content, structured answers, and topical authority — are the same foundations that make a brand more legible to generative AI systems. No agency can guarantee AI citations, but strong AEO creates the right conditions.",
   },
   {
-    q: "Why do I need an AEO agency in India?",
-    a: "India's digital market is growing rapidly, and local audiences now search using conversational queries across Google, YouTube, and AI tools. An AEO agency with India-specific market knowledge can target the precise questions your Indian and global audiences are asking.",
+    q: "Can an AEO agency outside the US help my US brand?",
+    a: "Yes — AEO is about content structure, schema markup, and question-mapping, not geography. The same content signals that make a page rank in AI-generated answers work identically in the US, UK, and globally. We've structured content cited in US-based AI tools including ChatGPT and Google AI Overviews for clients across North America and Europe.",
   },
   {
     q: "How long does AEO take to show results?",
@@ -122,7 +126,7 @@ const faqData = [
   },
   {
     q: "Does Sarvopaya handle both AEO and SEO?",
-    a: "Yes. We build integrated search visibility systems combining technical SEO, on-page SEO, AEO (answer engine optimisation), and GEO (generative engine optimisation) under one strategy. Each discipline reinforces the others.",
+    a: "Yes. We build integrated search visibility systems combining technical SEO, on-page SEO, AEO (answer engine optimization), and GEO (generative engine optimization) under one strategy. Each discipline reinforces the others.",
   },
 ];
 
@@ -174,6 +178,35 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
           </motion.div>
         )}
       </AnimatePresence>
+    </div>
+  );
+}
+
+// ─── Mobile Sticky CTA ────────────────────────────────────────────────────────
+
+function MobileStickyBar() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 400);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <div
+      className={`fixed bottom-0 inset-x-0 z-50 md:hidden transition-transform duration-300 ${
+        visible ? "translate-y-0" : "translate-y-full"
+      }`}
+    >
+      <div className="border-t border-white/10 bg-black/95 px-4 py-3 backdrop-blur-sm safe-bottom">
+        <a
+          href="#lead-form"
+          className="block w-full rounded-full bg-accent px-6 py-3.5 text-center text-sm font-bold text-white"
+        >
+          Get My Free AEO Audit →
+        </a>
+      </div>
     </div>
   );
 }
@@ -289,9 +322,9 @@ export default function AeoAgencyInIndiaPage() {
             name: "Answer Engine Optimization Agency",
             provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
             description:
-              "Answer Engine Optimisation services for global brands. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
+              "Answer Engine Optimization services for global brands. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
             areaServed: "Worldwide",
-            serviceType: "Answer Engine Optimisation",
+            serviceType: "Answer Engine Optimization",
           }),
         }}
       />
@@ -346,8 +379,8 @@ export default function AeoAgencyInIndiaPage() {
                 className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/60 lg:mx-0 sm:text-lg"
               >
                 Search has changed. 60% of queries now end without a click — answered directly by
-                Google AI Overviews, ChatGPT, Gemini, and Perplexity. We
-                structure your content so your brand is the answer.
+                Google AI Overviews, ChatGPT, Gemini, and Perplexity. AEO is the next layer of SEO:
+                we structure your content so your brand is the answer.
               </motion.p>
 
               <motion.div
@@ -478,6 +511,7 @@ export default function AeoAgencyInIndiaPage() {
                 <span className="font-heading text-4xl font-bold text-accent">{w.stat}</span>
                 <span className="mt-1 text-sm font-bold text-black">{w.label}</span>
                 <p className="mt-2 text-xs leading-5 text-black/50">{w.detail}</p>
+                <p className="mt-3 text-[10px] text-black/30">Source: {w.source}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -496,12 +530,12 @@ export default function AeoAgencyInIndiaPage() {
                 Most brands aren't — yet. We'll show you exactly what's missing — free.
               </p>
             </div>
-            <Link
-              href="/contact"
+            <a
+              href="#lead-form"
               className="shrink-0 rounded-full bg-white px-8 py-3.5 text-sm font-bold text-accent transition-transform duration-200 hover:scale-105"
             >
               Get Your Free AEO Audit →
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -845,7 +879,7 @@ export default function AeoAgencyInIndiaPage() {
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="font-heading text-xl font-bold text-black leading-snug">White-Label SaaS Platform</h3>
                 <p className="mt-3 text-sm leading-relaxed text-black/55 flex-1">
-                  Full SEO audit, on-page optimisation, competitor research, and a structured content plan — all from scratch with no existing SEO foundation.
+                  Full SEO audit, on-page optimization, competitor research, and a structured content plan — all from scratch with no existing SEO foundation.
                 </p>
                 <div className="mt-4 rounded-xl px-4 py-3 bg-[#f0fdf4]">
                   <p className="text-[10px] font-bold uppercase tracking-wider mb-1 text-green-600">Result</p>
@@ -885,7 +919,7 @@ export default function AeoAgencyInIndiaPage() {
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="font-heading text-xl font-bold text-black leading-snug">B2B Tech Brand</h3>
                 <p className="mt-3 text-sm leading-relaxed text-black/55 flex-1">
-                  Established organic search presence in a competitive B2B niche through keyword research, on-page optimisation, and a mid-funnel content strategy.
+                  Established organic search presence in a competitive B2B niche through keyword research, on-page optimization, and a mid-funnel content strategy.
                 </p>
                 <div className="mt-4 rounded-xl px-4 py-3 bg-[#f0fdf4]">
                   <p className="text-[10px] font-bold uppercase tracking-wider mb-1 text-green-600">Result</p>
@@ -1017,6 +1051,8 @@ export default function AeoAgencyInIndiaPage() {
           </motion.div>
         </div>
       </section>
+
+      <MobileStickyBar />
     </>
   );
 }
