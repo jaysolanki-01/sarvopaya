@@ -337,9 +337,9 @@ export default function AeoAgencyInIndiaPage() {
                 <Image
                   src={logo.src}
                   alt={logo.alt}
-                  width={110}
-                  height={40}
-                  className="h-8 w-auto object-contain sm:h-10"
+                  width={160}
+                  height={60}
+                  className="h-12 w-auto object-contain sm:h-16"
                 />
               </motion.div>
             ))}
