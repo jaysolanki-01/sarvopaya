@@ -662,6 +662,182 @@ export default function AeoAgencyInIndiaPage() {
         </div>
       </section>
 
+      {/* ── SEO Results ──────────────────────────────────────────────────────── */}
+      <section className="w-full bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            className="text-center mb-12"
+          >
+            <motion.div variants={item}>
+              <SectionLabel>Proven Results</SectionLabel>
+            </motion.div>
+            <motion.h2
+              variants={item}
+              className="mt-4 font-heading text-3xl font-bold tracking-tight text-black sm:text-4xl lg:text-5xl"
+            >
+              Real SEO outcomes.<br />
+              <span className="text-accent">Real businesses.</span>
+            </motion.h2>
+            <motion.p
+              variants={item}
+              className="mx-auto mt-4 max-w-2xl text-base leading-7 text-black/55 sm:text-lg"
+            >
+              Every number below comes from a real client engagement — no projections, no estimates.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {/* Case 1 — Video Conferencing SaaS */}
+            <motion.div
+              variants={item}
+              className="flex flex-col rounded-2xl border border-black/[0.07] bg-white shadow-sm overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div className="bg-gradient-to-br from-green-600 to-emerald-700 flex items-center justify-between px-6 py-8">
+                <div>
+                  <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/90">SEO</span>
+                  <p className="mt-3 text-sm font-medium text-white/70">SaaS</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-heading text-5xl font-black text-white leading-none">584K</p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-white/70">Impressions in 12 mo.</p>
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="font-heading text-xl font-bold text-black leading-snug">Open-Source Video Conferencing</h3>
+                <p className="mt-3 text-sm leading-relaxed text-black/55 flex-1">
+                  Built organic authority from near zero with a TOFU–MOFU–BOFU content plan, on-page fixes, and a full technical SEO overhaul.
+                </p>
+                <div className="mt-4 rounded-xl px-4 py-3 bg-[#f0fdf4]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-1 text-green-600">Result</p>
+                  <p className="text-sm font-semibold text-black/75">31.1K clicks, 584K impressions, and 150+ quality leads per month in 12 months.</p>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {[{ label: "Clicks", value: "31.1K" }, { label: "Impressions", value: "584K" }, { label: "Leads / Month", value: "150+" }].map((m) => (
+                    <div key={m.label} className="rounded-lg border border-black/[0.07] bg-black/[0.02] px-3 py-2 text-center">
+                      <p className="text-sm font-black tabular-nums text-black">{m.value}</p>
+                      <p className="text-[9px] font-semibold uppercase tracking-wider text-black/40 mt-0.5">{m.label}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {["On-page SEO", "Technical SEO", "Content Strategy"].map((tag) => (
+                    <span key={tag} className="rounded-full border border-black/10 px-2.5 py-0.5 text-[10px] font-medium text-black/50">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Case 2 — White-Label SaaS */}
+            <motion.div
+              variants={item}
+              className="flex flex-col rounded-2xl border border-black/[0.07] bg-white shadow-sm overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div className="bg-gradient-to-br from-green-600 to-emerald-700 flex items-center justify-between px-6 py-8">
+                <div>
+                  <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/90">SEO</span>
+                  <p className="mt-3 text-sm font-medium text-white/70">SaaS</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-heading text-5xl font-black text-white leading-none">10</p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-white/70">Blogs on Page 1</p>
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="font-heading text-xl font-bold text-black leading-snug">White-Label SaaS Platform</h3>
+                <p className="mt-3 text-sm leading-relaxed text-black/55 flex-1">
+                  Full SEO audit, on-page optimisation, competitor research, and a structured content plan — all from scratch with no existing SEO foundation.
+                </p>
+                <div className="mt-4 rounded-xl px-4 py-3 bg-[#f0fdf4]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-1 text-green-600">Result</p>
+                  <p className="text-sm font-semibold text-black/75">10 blog posts now rank on page 1 of Google, driving consistent high-quality leads.</p>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {[{ label: "Page 1 Rankings", value: "10" }, { label: "Impressions", value: "84.1K" }].map((m) => (
+                    <div key={m.label} className="rounded-lg border border-black/[0.07] bg-black/[0.02] px-3 py-2 text-center">
+                      <p className="text-sm font-black tabular-nums text-black">{m.value}</p>
+                      <p className="text-[9px] font-semibold uppercase tracking-wider text-black/40 mt-0.5">{m.label}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {["SEO Audit", "On-page SEO", "Content Plan"].map((tag) => (
+                    <span key={tag} className="rounded-full border border-black/10 px-2.5 py-0.5 text-[10px] font-medium text-black/50">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Case 3 — B2B Tech Brand */}
+            <motion.div
+              variants={item}
+              className="flex flex-col rounded-2xl border border-black/[0.07] bg-white shadow-sm overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div className="bg-gradient-to-br from-green-600 to-emerald-700 flex items-center justify-between px-6 py-8">
+                <div>
+                  <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/90">SEO</span>
+                  <p className="mt-3 text-sm font-medium text-white/70">Technology / B2B</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-heading text-5xl font-black text-white leading-none">38.2K</p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-white/70">Impressions</p>
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="font-heading text-xl font-bold text-black leading-snug">B2B Tech Brand</h3>
+                <p className="mt-3 text-sm leading-relaxed text-black/55 flex-1">
+                  Established organic search presence in a competitive B2B niche through keyword research, on-page optimisation, and a mid-funnel content strategy.
+                </p>
+                <div className="mt-4 rounded-xl px-4 py-3 bg-[#f0fdf4]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-1 text-green-600">Result</p>
+                  <p className="text-sm font-semibold text-black/75">38.2K impressions and 236 clicks, with impressions tripling in the final month.</p>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {[{ label: "Impressions", value: "38.2K" }, { label: "Avg. Position", value: "14.5" }, { label: "Clicks", value: "236" }].map((m) => (
+                    <div key={m.label} className="rounded-lg border border-black/[0.07] bg-black/[0.02] px-3 py-2 text-center">
+                      <p className="text-sm font-black tabular-nums text-black">{m.value}</p>
+                      <p className="text-[9px] font-semibold uppercase tracking-wider text-black/40 mt-0.5">{m.label}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {["On-page SEO", "Technical SEO", "Content Strategy"].map((tag) => (
+                    <span key={tag} className="rounded-full border border-black/10 px-2.5 py-0.5 text-[10px] font-medium text-black/50">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-12 text-center"
+          >
+            <Link
+              href="/work?service=seo"
+              className="inline-flex items-center gap-2 rounded-full border border-black/15 px-6 py-3 text-sm font-semibold text-black/70 transition-all duration-200 hover:border-black/40 hover:text-black"
+            >
+              View all SEO case studies
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ── FAQ ──────────────────────────────────────────────────────────────── */}
       <section className="w-full bg-neutral-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
