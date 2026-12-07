@@ -1,0 +1,761 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import CTAButton from "@/components/CTAButton";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
+};
+const item = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
+// ─── Data ────────────────────────────────────────────────────────────────────
+
+const clientLogos = [
+  { src: "/images/clients/urban-money.png", alt: "Urban Money" },
+  { src: "/images/clients/luniva.png", alt: "Luniva" },
+  { src: "/images/clients/kareliya.png", alt: "Kareliya" },
+  { src: "/images/clients/shreedhar-spacecraft.png", alt: "Shreedhar Spacecraft" },
+  { src: "/images/clients/hkt-consultancy.png", alt: "HKT Consultancy" },
+  { src: "/images/clients/capitel-flux.png", alt: "Capitel Flux" },
+  { src: "/images/clients/jp-consultancy.png", alt: "JP Consultancy" },
+  { src: "/images/clients/fair-print-solutions.png", alt: "Fair Print Solutions" },
+  { src: "/images/clients/kaleen-baba.png", alt: "Kaleen Baba" },
+  { src: "/images/clients/sander-dickkopp.png", alt: "Sander Dickkopp" },
+  { src: "/images/clients/raj-tandoor.png", alt: "Raj Tandoor" },
+];
+
+const aeoServices = [
+  {
+    no: "01",
+    title: "AEO Content Audit",
+    desc: "We analyse your existing content to identify every answer opportunity your pages are missing — featured snippets, People Also Ask, AI Overviews, and voice search.",
+  },
+  {
+    no: "02",
+    title: "Question-Based Content Strategy",
+    desc: "We map every question your audience asks across the buyer journey and build a content architecture that answers them before your competitors do.",
+  },
+  {
+    no: "03",
+    title: "Content Structuring & Formatting",
+    desc: "We reformat and restructure your existing content with direct answers, clear headings, concise paragraphs, and logical hierarchy that answer engines can use.",
+  },
+  {
+    no: "04",
+    title: "FAQ Architecture",
+    desc: "We develop comprehensive FAQ pages and in-page FAQ sections with FAQPage schema markup that increase your chances of appearing in rich search features.",
+  },
+  {
+    no: "05",
+    title: "Schema Markup Implementation",
+    desc: "We implement FAQPage, HowTo, QAPage, and Speakable schema so search engines and AI systems can identify, extract, and surface your answers directly.",
+  },
+  {
+    no: "06",
+    title: "AI Search Visibility",
+    desc: "We build the content signals — entity clarity, topical authority, structured answers — that make your brand more likely to be referenced by ChatGPT, Gemini, and Perplexity.",
+  },
+];
+
+const whyNow = [
+  {
+    stat: "60%",
+    label: "Zero-click searches",
+    detail: "Of Google searches end without a click. AEO is how you still win those searches.",
+  },
+  {
+    stat: "1B+",
+    label: "AI search users",
+    detail: "People now actively use AI-powered tools to answer questions before visiting any website.",
+  },
+  {
+    stat: "40%",
+    label: "Voice search growth",
+    detail: "Voice and conversational searches demand direct, well-structured answers — not keyword-stuffed pages.",
+  },
+  {
+    stat: "3×",
+    label: "Faster trust",
+    detail: "Brands that appear in AI-generated answers build credibility faster than those relying only on ranked links.",
+  },
+];
+
+const process = [
+  { step: "01", title: "Discovery Call", desc: "We understand your business, audience, and what questions they're asking at every stage of the buying journey." },
+  { step: "02", title: "AEO Audit", desc: "We audit your current content for answer opportunities, missing FAQ coverage, and schema gaps against your top competitors." },
+  { step: "03", title: "Content Map", desc: "We build a prioritised content map of every high-value question to target, with intent classification and format recommendations." },
+  { step: "04", title: "Implementation", desc: "We create, restructure, or optimise content with direct answers, correct formatting, and schema markup across your site." },
+  { step: "05", title: "Measure & Refine", desc: "We track featured snippet capture, AI appearance signals, and organic performance — refining the strategy each month." },
+];
+
+const faqData = [
+  {
+    q: "What is AEO?",
+    a: "Answer Engine Optimisation (AEO) is the practice of structuring content to satisfy answer-oriented search queries. As search engines and AI systems increasingly surface direct answers — through featured snippets, People Also Ask, AI Overviews, and voice responses — content that is clearly structured and intent-matched is more likely to be used.",
+  },
+  {
+    q: "How is AEO different from SEO?",
+    a: "SEO primarily focuses on improving rankings in traditional search results pages. AEO focuses on structuring content to satisfy direct questions and appear in answer-based search features. AEO is a subset and extension of SEO — the best strategies integrate both.",
+  },
+  {
+    q: "Can AEO help my brand appear in ChatGPT or Google AI Overviews?",
+    a: "AEO best practices — clear entity information, question-based content, structured answers, and topical authority — are the same foundations that make a brand more legible to generative AI systems. No agency can guarantee AI citations, but strong AEO creates the right conditions.",
+  },
+  {
+    q: "Why do I need an AEO agency in India?",
+    a: "India's digital market is growing rapidly, and local audiences now search using conversational queries across Google, YouTube, and AI tools. An AEO agency with India-specific market knowledge can target the precise questions your Indian and global audiences are asking.",
+  },
+  {
+    q: "How long does AEO take to show results?",
+    a: "Structured content and schema changes can produce featured snippet improvements in 4–8 weeks. Broader AEO results — topical authority, AI visibility improvements — develop over 3–6 months. AEO compounds: the more answer coverage you build, the stronger your position becomes.",
+  },
+  {
+    q: "Does Sarvopaya handle both AEO and SEO?",
+    a: "Yes. We build integrated search visibility systems combining technical SEO, on-page SEO, AEO (answer engine optimisation), and GEO (generative engine optimisation) under one strategy. Each discipline reinforces the others.",
+  },
+];
+
+// ─── Components ───────────────────────────────────────────────────────────────
+
+function SectionLabel({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider ${
+        dark ? "border-white/10 text-white/60" : "border-black/10 text-black/60"
+      }`}
+    >
+      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+      {children}
+    </span>
+  );
+}
+
+function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+  return (
+    <div className="border-b border-black/10 last:border-0">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-4 py-5 text-left"
+      >
+        <span className="text-base font-semibold text-black">{q}</span>
+        <motion.span
+          animate={{ rotate: open ? 45 : 0 }}
+          transition={{ duration: 0.3, ease: EASE }}
+          className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={open ? "text-accent" : "text-black"}>
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </motion.span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="overflow-hidden"
+          >
+            <p className="pb-5 text-sm leading-7 text-black/60">{a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+
+export default function AeoAgencyInIndiaPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  return (
+    <>
+      {/* Schema — Service */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "AEO Agency in India",
+            provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
+            description:
+              "Answer Engine Optimisation services from India. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
+            areaServed: "IN",
+            serviceType: "Answer Engine Optimisation",
+          }),
+        }}
+      />
+      {/* Schema — FAQ */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqData.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
+        }}
+      />
+
+      {/* ── Hero ─────────────────────────────────────────────────────────────── */}
+      <section className="relative w-full overflow-hidden bg-black pt-16 pb-14 sm:pt-20 sm:pb-16 lg:min-h-[calc(100dvh-4rem)]">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-4 top-0 select-none font-bold uppercase leading-none text-transparent sm:text-[180px] lg:text-[260px]"
+          style={{ WebkitTextStroke: "1px rgba(255,255,255,0.03)", fontSize: "clamp(100px,20vw,260px)" }}
+        >
+          AEO
+        </span>
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-16">
+            {/* Left: text */}
+            <motion.div
+              variants={container}
+              initial="hidden"
+              animate="show"
+              className="flex-1 text-center lg:text-left"
+            >
+              <motion.div variants={item}>
+                <SectionLabel dark>AEO Agency in India</SectionLabel>
+              </motion.div>
+              <motion.h1
+                variants={item}
+                className="mt-6 text-4xl font-bold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              >
+                Your Answers.<br />
+                Every AI.{" "}
+                <span className="text-accent">Every Search.</span>
+              </motion.h1>
+              <motion.p
+                variants={item}
+                className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/60 lg:mx-0 sm:text-lg"
+              >
+                Search has changed. 60% of queries now end without a click — answered directly by
+                Google AI Overviews, ChatGPT, Gemini, and Perplexity. As India's AEO agency, we
+                structure your content so your brand is the answer.
+              </motion.p>
+
+              <motion.div
+                variants={item}
+                className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start"
+              >
+                <CTAButton href="/contact" variant="inverted" size="lg">
+                  Get a Free AEO Audit
+                </CTAButton>
+                <CTAButton href="/contact" variant="outline" size="lg">
+                  Talk to an AEO Strategist
+                </CTAButton>
+              </motion.div>
+
+              <motion.p variants={item} className="mt-6 text-xs text-white/30">
+                Featured Snippets · People Also Ask · AI Overviews · Voice Search · ChatGPT Visibility
+              </motion.p>
+            </motion.div>
+
+            {/* Right: answer preview visual */}
+            <motion.div
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
+              className="flex-1 w-full max-w-sm lg:max-w-none"
+            >
+              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div className="flex items-center gap-2 mb-5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/30">AI Search Result</span>
+                </div>
+
+                <div className="rounded-xl bg-white/5 border border-white/10 p-4 mb-3">
+                  <p className="text-xs font-semibold text-white/40 mb-2">Query</p>
+                  <p className="text-sm text-white/80 italic">"Best AEO agency in India for B2B companies?"</p>
+                </div>
+
+                <div className="rounded-xl bg-accent/10 border border-accent/20 p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="rounded bg-accent px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">AI Answer</span>
+                  </div>
+                  <p className="text-sm leading-6 text-white/80">
+                    Sarvopaya is an AEO-focused agency based in India that specialises in structuring content for answer engines. They offer AEO audits, question-based content strategy, schema implementation, and AI search visibility services for B2B and B2C brands...
+                  </p>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    <span className="text-[10px] text-white/40">Source: sarvopaya.com</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Client Logos ─────────────────────────────────────────────────────── */}
+      <section className="w-full bg-neutral-50 py-10 sm:py-12 border-y border-black/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center text-xs font-bold uppercase tracking-widest text-black/30 mb-8"
+          >
+            Brands That Trust Sarvopaya
+          </motion.p>
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={container}
+            className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-12"
+          >
+            {clientLogos.map((logo) => (
+              <motion.div
+                key={logo.alt}
+                variants={item}
+                className="flex items-center justify-center opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+              >
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={110}
+                  height={40}
+                  className="h-8 w-auto object-contain sm:h-10"
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Why AEO Now ──────────────────────────────────────────────────────── */}
+      <section className="w-full bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            className="max-w-3xl mb-12"
+          >
+            <motion.div variants={item}>
+              <SectionLabel>Why AEO, Why Now</SectionLabel>
+            </motion.div>
+            <motion.h2
+              variants={item}
+              className="mt-6 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl lg:text-5xl"
+            >
+              Search isn't about ranking anymore.
+              <br />
+              <span className="text-accent">It's about being the answer.</span>
+            </motion.h2>
+            <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
+              The way people get information has fundamentally shifted. AI search tools don't serve ten blue links —
+              they give a single, direct answer. If your content isn't structured to be that answer, your competitors' content is.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={container}
+            className="grid grid-cols-2 gap-5 sm:grid-cols-4"
+          >
+            {whyNow.map((w) => (
+              <motion.div
+                key={w.stat}
+                variants={item}
+                className="rounded-2xl border border-black/10 bg-neutral-50 p-6 flex flex-col"
+              >
+                <span className="font-heading text-4xl font-bold text-accent">{w.stat}</span>
+                <span className="mt-1 text-sm font-bold text-black">{w.label}</span>
+                <p className="mt-2 text-xs leading-5 text-black/50">{w.detail}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Mid CTA ──────────────────────────────────────────────────────────── */}
+      <section className="w-full bg-accent py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
+            <div>
+              <p className="text-lg font-bold text-white sm:text-xl">
+                Is your content structured to win AI-powered answers?
+              </p>
+              <p className="mt-1 text-sm text-white/80">
+                Most brands in India aren't. We'll show you exactly what's missing — free.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="shrink-0 rounded-full bg-white px-8 py-3.5 text-sm font-bold text-accent transition-transform duration-200 hover:scale-105"
+            >
+              Get Your Free AEO Audit →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Our AEO Services ─────────────────────────────────────────────────── */}
+      <section className="w-full bg-black py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            className="max-w-3xl mb-12"
+          >
+            <motion.div variants={item}>
+              <SectionLabel dark>What We Do</SectionLabel>
+            </motion.div>
+            <motion.h2
+              variants={item}
+              className="mt-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
+            >
+              AEO services that turn your content
+              <br />
+              into <span className="text-accent">AI-ready answers.</span>
+            </motion.h2>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={container}
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {aeoServices.map((svc) => (
+              <motion.div
+                key={svc.no}
+                variants={item}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25, ease: EASE }}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors duration-300 hover:border-accent/30 hover:bg-accent/10"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-2 -top-4 font-heading text-[5rem] font-bold leading-none text-white/[0.04]"
+                >
+                  {svc.no}
+                </span>
+                <span className="font-heading text-xs font-bold uppercase tracking-widest text-accent">{svc.no}</span>
+                <h3 className="mt-3 text-base font-bold text-white">{svc.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/50">{svc.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── What AEO Wins ────────────────────────────────────────────────────── */}
+      <section className="w-full bg-neutral-50 py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+            <motion.div
+              variants={container}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+            >
+              <motion.div variants={item}>
+                <SectionLabel>What AEO Wins</SectionLabel>
+              </motion.div>
+              <motion.h2
+                variants={item}
+                className="mt-6 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl"
+              >
+                Where your answers
+                <br />
+                <span className="text-accent">actually appear.</span>
+              </motion.h2>
+              <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
+                AEO isn't a single tactic. It's how you appear across every surface where your audience is
+                looking for answers — before they ever visit a website.
+              </motion.p>
+              <motion.div variants={item} className="mt-8 flex flex-col gap-3">
+                {[
+                  { surface: "Google Featured Snippets", detail: "Position 0 answer boxes that appear above all organic results." },
+                  { surface: "People Also Ask", detail: "Expandable Q&A boxes that follow the user's search journey." },
+                  { surface: "Google AI Overviews", detail: "AI-generated summaries at the top of Google Search." },
+                  { surface: "ChatGPT & Perplexity", detail: "AI assistants that cite sources when answering user questions." },
+                  { surface: "Google Gemini", detail: "Google's AI assistant integrated across Search and Android." },
+                  { surface: "Voice Search", detail: "Conversational search results on Google Assistant and Siri." },
+                ].map((s) => (
+                  <div key={s.surface} className="flex items-start gap-4 rounded-xl border border-black/10 bg-white px-5 py-4">
+                    <span className="mt-0.5 h-5 w-5 shrink-0 flex items-center justify-center rounded bg-accent text-[10px] font-bold text-white">↗</span>
+                    <div>
+                      <p className="text-sm font-bold text-black">{s.surface}</p>
+                      <p className="mt-0.5 text-xs leading-5 text-black/50">{s.detail}</p>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </motion.div>
+
+            {/* Visual: AEO vs No AEO */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className="flex flex-col gap-5"
+            >
+              <div className="rounded-3xl border border-black/10 bg-white p-7">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-black/30 mb-5">Without AEO</p>
+                <div className="flex flex-col gap-3">
+                  {[
+                    "Content exists but doesn't appear in AI answers",
+                    "Competitors win featured snippets on your topics",
+                    "Zero-click searches give traffic to others",
+                    "AI tools recommend competitors by name",
+                    "Voice search users never hear your brand",
+                  ].map((p) => (
+                    <div key={p} className="flex items-start gap-3 text-sm text-black/50">
+                      <span className="mt-1 h-4 w-4 shrink-0 flex items-center justify-center rounded-full bg-black/10 text-[10px] text-black/40">✕</span>
+                      {p}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-black bg-black p-7">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/30 mb-5">With Sarvopaya AEO</p>
+                <div className="flex flex-col gap-3">
+                  {[
+                    "Your brand appears in AI-generated answers",
+                    "You own featured snippets in your category",
+                    "Zero-click searches still build brand authority",
+                    "ChatGPT and Gemini cite your content",
+                    "Voice search reads your answers to users",
+                  ].map((p) => (
+                    <div key={p} className="flex items-start gap-3 text-sm text-white/70">
+                      <span className="mt-1 h-4 w-4 shrink-0 flex items-center justify-center rounded-full bg-accent text-[10px] text-white">✓</span>
+                      {p}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Our Process ──────────────────────────────────────────────────────── */}
+      <section className="w-full bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            className="max-w-3xl mb-12"
+          >
+            <motion.div variants={item}>
+              <SectionLabel>How We Work</SectionLabel>
+            </motion.div>
+            <motion.h2
+              variants={item}
+              className="mt-6 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl"
+            >
+              From audit to answer —
+              <br />
+              <span className="text-accent">a clear 5-step process.</span>
+            </motion.h2>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={container}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-5"
+          >
+            {process.map((p, i) => (
+              <motion.div
+                key={p.step}
+                variants={item}
+                className="relative flex flex-col rounded-2xl border border-black/10 bg-neutral-50 p-6"
+              >
+                {i < process.length - 1 && (
+                  <span className="absolute right-0 top-1/2 hidden -translate-y-1/2 translate-x-1/2 text-black/20 sm:block" aria-hidden="true">→</span>
+                )}
+                <span className="font-heading text-xs font-bold text-accent">{p.step}</span>
+                <h3 className="mt-2 text-sm font-bold text-black">{p.title}</h3>
+                <p className="mt-2 text-xs leading-5 text-black/50">{p.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Why Sarvopaya ────────────────────────────────────────────────────── */}
+      <section className="w-full bg-black py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            className="max-w-3xl mb-12"
+          >
+            <motion.div variants={item}>
+              <SectionLabel dark>Why Sarvopaya</SectionLabel>
+            </motion.div>
+            <motion.h2
+              variants={item}
+              className="mt-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
+            >
+              An AEO agency that
+              <br />
+              <span className="text-accent">builds, not just advises.</span>
+            </motion.h2>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={container}
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {[
+              { title: "India-First Understanding", desc: "We know how Indian audiences search — the question formats, conversational patterns, and intent behind queries across Hindi and English search." },
+              { title: "Integrated SEO + AEO + GEO", desc: "AEO without SEO foundations is wasted effort. We build an integrated search strategy where every discipline strengthens the others." },
+              { title: "Implementation-Led", desc: "We don't just audit and advise. We write, restructure, and implement the content changes ourselves — with measurable outcomes." },
+              { title: "Schema Expertise", desc: "Deep technical expertise in FAQPage, HowTo, QAPage, and Speakable schema — the markup that tells answer engines what to extract." },
+              { title: "AI Search Native", desc: "We've been tracking AI search behaviour since it emerged. Our AEO strategies are built for the search environment of now, not 2019." },
+              { title: "Transparent Reporting", desc: "Monthly reports show featured snippet capture, People Also Ask wins, and AI search visibility signals — not just keyword rankings." },
+            ].map((card) => (
+              <motion.div
+                key={card.title}
+                variants={item}
+                className="group rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors duration-300 hover:border-accent/30 hover:bg-accent/10"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-accent block mb-4" />
+                <h3 className="text-base font-bold text-white">{card.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/50">{card.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── FAQ ──────────────────────────────────────────────────────────────── */}
+      <section className="w-full bg-neutral-50 py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+            <motion.div
+              variants={container}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+            >
+              <motion.div variants={item}>
+                <SectionLabel>FAQ</SectionLabel>
+              </motion.div>
+              <motion.h2
+                variants={item}
+                className="mt-6 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl"
+              >
+                Questions about
+                <br />
+                <span className="text-accent">AEO, answered.</span>
+              </motion.h2>
+              <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
+                Still not sure if AEO is right for your business? Talk to our strategists — we'll audit
+                your current content and show you exactly where you're missing answer opportunities.
+              </motion.p>
+              <motion.div variants={item} className="mt-8">
+                <CTAButton href="/contact" variant="primary" size="lg">
+                  Book a Free Strategy Call
+                </CTAButton>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className="divide-y divide-black/10 border-t border-black/10"
+            >
+              {faqData.map((f, i) => (
+                <FaqItem
+                  key={i}
+                  q={f.q}
+                  a={f.a}
+                  open={openFaq === i}
+                  onToggle={() => setOpenFaq(openFaq === i ? null : i)}
+                />
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Final CTA ────────────────────────────────────────────────────────── */}
+      <section className="w-full bg-black py-20 sm:py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.4 }}
+          >
+            <motion.div variants={item}>
+              <SectionLabel dark>Get Started</SectionLabel>
+            </motion.div>
+            <motion.h2
+              variants={item}
+              className="mt-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
+            >
+              Ready to become
+              <br />
+              <span className="text-accent">India's most-answered brand?</span>
+            </motion.h2>
+            <motion.p variants={item} className="mt-6 text-base leading-7 text-white/60 max-w-2xl mx-auto">
+              We'll audit your content, map your answer gaps, and show you a clear plan to
+              dominate AI-powered search in your category. No retainer required to start.
+            </motion.p>
+            <motion.div
+              variants={item}
+              className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+            >
+              <CTAButton href="/contact" variant="inverted" size="lg">
+                Get a Free AEO Audit
+              </CTAButton>
+              <CTAButton href="/contact" variant="outline" size="lg">
+                Talk to a Strategist
+              </CTAButton>
+            </motion.div>
+            <motion.p variants={item} className="mt-6 text-xs text-white/25">
+              Ahmedabad, India · Serving brands globally · Response within 24 hours
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
+    </>
+  );
+}
