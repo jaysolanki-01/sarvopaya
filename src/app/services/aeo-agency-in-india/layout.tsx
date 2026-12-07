@@ -34,7 +34,7 @@ export default function AeoAgencyLayout({ children }: { children: React.ReactNod
       <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between gap-4 border-b border-white/5 bg-black/95 px-4 backdrop-blur sm:px-6 lg:px-8">
         <a href="/" aria-label="Sarvopaya home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/Main_icon.png" alt="Sarvopaya" className="h-8 w-auto" />
+          <img src="/images/Logo_white.png" alt="Sarvopaya" className="h-7 w-auto" />
         </a>
         <div className="flex items-center gap-4">
           <a
