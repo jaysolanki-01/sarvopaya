@@ -310,38 +310,36 @@ export default function AeoAgencyInIndiaPage() {
       </section>
 
       {/* ── Client Logos ─────────────────────────────────────────────────────── */}
-      <section className="w-full bg-neutral-50 py-10 sm:py-12 border-y border-black/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center text-xs font-bold uppercase tracking-widest text-black/30 mb-8"
-          >
-            Brands That Trust Sarvopaya
-          </motion.p>
+      <section className="w-full bg-neutral-50 py-10 sm:py-14 border-y border-black/10 overflow-hidden">
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center text-xs font-bold uppercase tracking-widest text-black/30 mb-10"
+        >
+          Brands That Trust Sarvopaya
+        </motion.p>
+        <div className="relative overflow-hidden">
           <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={container}
-            className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-12"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+            className="flex items-center w-max"
+            style={{ gap: "4rem" }}
           >
-            {clientLogos.map((logo) => (
-              <motion.div
-                key={logo.alt}
-                variants={item}
-                className="flex items-center justify-center opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+            {[...clientLogos, ...clientLogos].map((logo, i) => (
+              <div
+                key={`${logo.alt}-${i}`}
+                className="flex flex-shrink-0 items-center justify-center opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
               >
                 <Image
                   src={logo.src}
                   alt={logo.alt}
-                  width={160}
-                  height={60}
-                  className="h-12 w-auto object-contain sm:h-16"
+                  width={200}
+                  height={80}
+                  className="h-16 w-auto object-contain sm:h-20"
                 />
-              </motion.div>
+              </div>
             ))}
           </motion.div>
         </div>
