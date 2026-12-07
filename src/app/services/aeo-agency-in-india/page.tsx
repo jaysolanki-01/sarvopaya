@@ -40,31 +40,37 @@ const aeoServices = [
     no: "01",
     title: "AEO Content Audit",
     desc: "We analyse your existing content to identify every answer opportunity your pages are missing — featured snippets, People Also Ask, AI Overviews, and voice search.",
+    outcome: "On average, our audit uncovers 40–80 answer opportunities competitors are already winning.",
   },
   {
     no: "02",
     title: "Question-Based Content Strategy",
     desc: "We map every question your audience asks across the buyer journey and build a content architecture that answers them before your competitors do.",
+    outcome: "Clients see 2–3× more PAA and AI Overview appearances within 90 days.",
   },
   {
     no: "03",
     title: "Content Structuring & Formatting",
     desc: "We reformat and restructure your existing content with direct answers, clear headings, concise paragraphs, and logical hierarchy that answer engines can use.",
+    outcome: "Properly formatted content is 5× more likely to be selected as a featured snippet.",
   },
   {
     no: "04",
     title: "FAQ Architecture",
     desc: "We develop comprehensive FAQ pages and in-page FAQ sections with FAQPage schema markup that increase your chances of appearing in rich search features.",
+    outcome: "FAQPage schema can double your click-through rate from rich result appearances.",
   },
   {
     no: "05",
     title: "Schema Markup Implementation",
     desc: "We implement FAQPage, HowTo, QAPage, and Speakable schema so search engines and AI systems can identify, extract, and surface your answers directly.",
+    outcome: "Clients with full schema coverage see 30–50% more rich results within 60 days.",
   },
   {
     no: "06",
     title: "AI Search Visibility",
     desc: "We build the content signals — entity clarity, topical authority, structured answers — that make your brand more likely to be referenced by ChatGPT, Gemini, and Perplexity.",
+    outcome: "Brands with strong AEO foundations are 3× more likely to appear in AI-generated answers.",
   },
 ];
 
@@ -460,7 +466,7 @@ export default function AeoAgencyInIndiaPage() {
                   alt={logo.alt}
                   width={220}
                   height={90}
-                  className="h-20 w-auto object-contain sm:h-24"
+                  className="h-14 w-auto object-contain sm:h-20"
                 />
               </div>
             ))}
@@ -587,6 +593,7 @@ export default function AeoAgencyInIndiaPage() {
                 <span className="font-heading text-xs font-bold uppercase tracking-widest text-accent">{svc.no}</span>
                 <h3 className="mt-3 text-base font-bold text-white">{svc.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-white/50">{svc.desc}</p>
+                <p className="mt-4 border-t border-white/10 pt-4 text-xs font-semibold leading-5 text-accent/80">{svc.outcome}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -959,6 +966,101 @@ export default function AeoAgencyInIndiaPage() {
               </svg>
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── Pricing ──────────────────────────────────────────────────────────── */}
+      <section className="w-full bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={item}
+            className="text-center"
+          >
+            <SectionLabel>Pricing</SectionLabel>
+            <h2 className="mt-4 font-heading text-3xl font-bold text-black sm:text-4xl">
+              Transparent pricing.<br />
+              <span className="text-accent">No lock-in contracts.</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base text-black/50">
+              Start with an audit or go straight to ongoing optimization — every engagement is scoped to your goals.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={container}
+            className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3"
+          >
+            {/* Tier 1 */}
+            <motion.div variants={item} className="flex flex-col rounded-2xl border border-black/10 bg-neutral-50 p-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-black/40">One-Time</p>
+              <h3 className="mt-3 font-heading text-xl font-bold text-black">AEO Starter Audit</h3>
+              <p className="mt-1 text-3xl font-heading font-bold text-black">from <span className="text-accent">$497</span></p>
+              <ul className="mt-6 flex flex-col gap-3 text-sm text-black/60">
+                {["Full content audit for answer opportunities", "Answer gap analysis vs. top competitors", "Schema markup health check", "Priority action report"].map((f) => (
+                  <li key={f} className="flex items-start gap-2">
+                    <svg className="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a href="#lead-form" className="mt-8 block rounded-full border border-black/20 px-6 py-3 text-center text-sm font-bold text-black transition-colors duration-200 hover:border-accent hover:text-accent">
+                Get Started →
+              </a>
+            </motion.div>
+
+            {/* Tier 2 — featured */}
+            <motion.div variants={item} className="relative flex flex-col rounded-2xl border-2 border-accent bg-black p-8 shadow-xl shadow-accent/10">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-white">Most Popular</span>
+              <p className="text-xs font-bold uppercase tracking-widest text-white/40">Monthly Retainer</p>
+              <h3 className="mt-3 font-heading text-xl font-bold text-white">AEO Growth Plan</h3>
+              <p className="mt-1 text-3xl font-heading font-bold text-white">from <span className="text-accent">$1,200</span><span className="text-base font-normal text-white/40">/mo</span></p>
+              <ul className="mt-6 flex flex-col gap-3 text-sm text-white/60">
+                {["Ongoing content optimization", "Schema implementation & monitoring", "AI search visibility tracking", "Monthly performance report", "Dedicated AEO strategist"].map((f) => (
+                  <li key={f} className="flex items-start gap-2">
+                    <svg className="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a href="#lead-form" className="mt-8 block rounded-full bg-accent px-6 py-3 text-center text-sm font-bold text-white transition-opacity duration-200 hover:opacity-90">
+                Start Growing →
+              </a>
+            </motion.div>
+
+            {/* Tier 3 */}
+            <motion.div variants={item} className="flex flex-col rounded-2xl border border-black/10 bg-neutral-50 p-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-black/40">Custom</p>
+              <h3 className="mt-3 font-heading text-xl font-bold text-black">Enterprise / Full-Stack</h3>
+              <p className="mt-1 text-3xl font-heading font-bold text-black"><span className="text-accent">Custom</span> quote</p>
+              <ul className="mt-6 flex flex-col gap-3 text-sm text-black/60">
+                {["AEO + SEO + GEO integration", "Multi-market content strategy", "Full technical implementation", "Executive reporting & attribution", "Dedicated team pod"].map((f) => (
+                  <li key={f} className="flex items-start gap-2">
+                    <svg className="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a href="#lead-form" className="mt-8 block rounded-full border border-black/20 px-6 py-3 text-center text-sm font-bold text-black transition-colors duration-200 hover:border-accent hover:text-accent">
+                Request a Quote →
+              </a>
+            </motion.div>
+          </motion.div>
+
+          <motion.p
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={item}
+            className="mt-8 text-center text-sm text-black/40"
+          >
+            All prices in USD · Cancel anytime · No setup fees
+          </motion.p>
         </div>
       </section>
 
