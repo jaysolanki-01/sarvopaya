@@ -25,12 +25,14 @@ const clientLogos = [
   { src: "/images/clients/kareliya.png", alt: "Kareliya" },
   { src: "/images/clients/shreedhar-spacecraft.png", alt: "Shreedhar Spacecraft" },
   { src: "/images/clients/hkt-consultancy.png", alt: "HKT Consultancy" },
-  { src: "/images/clients/capitel-flux.png", alt: "Capitel Flux" },
+  { src: "/images/clients/capitel-flux.png", alt: "Capital Flux" },
   { src: "/images/clients/jp-consultancy.png", alt: "JP Consultancy" },
   { src: "/images/clients/fair-print-solutions.png", alt: "Fair Print Solutions" },
   { src: "/images/clients/kaleen-baba.png", alt: "Kaleen Baba" },
   { src: "/images/clients/sander-dickkopp.png", alt: "Sander Dickkopp" },
   { src: "/images/clients/raj-tandoor.png", alt: "Raj Tandoor" },
+  { src: "/images/clients/thea.webp", alt: "Thea" },
+  { src: "/images/clients/shreedhar-sales.webp", alt: "Shreedhar Sales" },
 ];
 
 const aeoServices = [
