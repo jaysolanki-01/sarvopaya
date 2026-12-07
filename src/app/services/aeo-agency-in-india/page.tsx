@@ -178,6 +178,100 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
   );
 }
 
+// ─── Lead Form ────────────────────────────────────────────────────────────────
+
+function LeadForm({ dark = false }: { dark?: boolean }) {
+  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: form.name, email: form.email, phone: form.phone, service: "AEO Landing Page" }),
+      });
+      if (!res.ok) throw new Error();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const inputCls = `w-full rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+    dark
+      ? "bg-white/10 border border-white/10 text-white placeholder:text-white/30"
+      : "bg-neutral-50 border border-black/10 text-black placeholder:text-black/30"
+  }`;
+
+  if (status === "success") {
+    return (
+      <div className={`rounded-2xl p-8 text-center ${dark ? "border border-white/10 bg-white/5" : "border border-black/10 bg-neutral-50"}`}>
+        <svg className="mx-auto h-10 w-10 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p className={`mt-3 text-base font-semibold ${dark ? "text-white" : "text-black"}`}>
+          We&apos;ll be in touch within 24 hours.
+        </p>
+        <p className={`mt-1 text-sm ${dark ? "text-white/40" : "text-black/40"}`}>
+          Check your inbox for a confirmation.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className={`rounded-2xl p-5 ${dark ? "border border-white/10 bg-white/5 backdrop-blur-sm" : "border border-black/10 bg-white shadow-sm"}`}
+    >
+      <p className={`mb-4 text-xs font-bold uppercase tracking-widest ${dark ? "text-white/40" : "text-black/40"}`}>
+        Get Your Free AEO Audit
+      </p>
+      <div className="flex flex-col gap-3">
+        <input
+          type="text"
+          placeholder="Your name"
+          value={form.name}
+          onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+          required
+          className={inputCls}
+        />
+        <input
+          type="email"
+          placeholder="Work email"
+          value={form.email}
+          onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+          required
+          className={inputCls}
+        />
+        <input
+          type="tel"
+          placeholder="Phone number (optional)"
+          value={form.phone}
+          onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+          className={inputCls}
+        />
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="w-full rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+        >
+          {status === "loading" ? "Sending…" : "Get My Free AEO Audit →"}
+        </button>
+      </div>
+      {status === "error" && (
+        <p className="mt-3 text-xs text-red-400">Something went wrong — please try again.</p>
+      )}
+      <p className={`mt-3 text-center text-[10px] ${dark ? "text-white/25" : "text-black/30"}`}>
+        No spam · Response within 24 hours
+      </p>
+    </form>
+  );
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function AeoAgencyInIndiaPage() {
@@ -192,11 +286,11 @@ export default function AeoAgencyInIndiaPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "AEO Agency in India",
+            name: "Answer Engine Optimization Agency",
             provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
             description:
-              "Answer Engine Optimisation services from India. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
-            areaServed: "IN",
+              "Answer Engine Optimisation services for global brands. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
+            areaServed: "Worldwide",
             serviceType: "Answer Engine Optimisation",
           }),
         }}
@@ -237,7 +331,7 @@ export default function AeoAgencyInIndiaPage() {
               className="flex-1 text-center lg:text-left"
             >
               <motion.div variants={item}>
-                <SectionLabel dark>AEO Agency in India</SectionLabel>
+                <SectionLabel dark>Answer Engine Optimization Agency</SectionLabel>
               </motion.div>
               <motion.h1
                 variants={item}
@@ -252,20 +346,16 @@ export default function AeoAgencyInIndiaPage() {
                 className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/60 lg:mx-0 sm:text-lg"
               >
                 Search has changed. 60% of queries now end without a click — answered directly by
-                Google AI Overviews, ChatGPT, Gemini, and Perplexity. As India's AEO agency, we
+                Google AI Overviews, ChatGPT, Gemini, and Perplexity. We
                 structure your content so your brand is the answer.
               </motion.p>
 
               <motion.div
                 variants={item}
-                className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start"
+                id="lead-form"
+                className="mt-10 w-full max-w-md lg:max-w-sm"
               >
-                <CTAButton href="/contact" variant="inverted" size="lg">
-                  Get a Free AEO Audit
-                </CTAButton>
-                <CTAButton href="/contact" variant="outline" size="lg">
-                  Talk to an AEO Strategist
-                </CTAButton>
+                <LeadForm dark />
               </motion.div>
 
               <motion.p variants={item} className="mt-6 text-xs text-white/30">
@@ -288,7 +378,7 @@ export default function AeoAgencyInIndiaPage() {
 
                 <div className="rounded-xl bg-white/5 border border-white/10 p-4 mb-3">
                   <p className="text-xs font-semibold text-white/40 mb-2">Query</p>
-                  <p className="text-sm text-white/80 italic">"Best AEO agency in India for B2B companies?"</p>
+                  <p className="text-sm text-white/80 italic">"Best AEO agency for B2B companies?"</p>
                 </div>
 
                 <div className="rounded-xl bg-accent/10 border border-accent/20 p-4">
@@ -296,7 +386,7 @@ export default function AeoAgencyInIndiaPage() {
                     <span className="rounded bg-accent px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">AI Answer</span>
                   </div>
                   <p className="text-sm leading-6 text-white/80">
-                    Sarvopaya is an AEO-focused agency based in India that specialises in structuring content for answer engines. They offer AEO audits, question-based content strategy, schema implementation, and AI search visibility services for B2B and B2C brands...
+                    Sarvopaya is an AEO-focused agency that specialises in structuring content for answer engines. They offer AEO audits, question-based content strategy, schema implementation, and AI search visibility services for B2B and B2C brands...
                   </p>
                   <div className="mt-3 flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -403,7 +493,7 @@ export default function AeoAgencyInIndiaPage() {
                 Is your content structured to win AI-powered answers?
               </p>
               <p className="mt-1 text-sm text-white/80">
-                Most brands in India aren't. We'll show you exactly what's missing — free.
+                Most brands aren't — yet. We'll show you exactly what's missing — free.
               </p>
             </div>
             <Link
@@ -641,7 +731,7 @@ export default function AeoAgencyInIndiaPage() {
             className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
           >
             {[
-              { title: "India-First Understanding", desc: "We know how Indian audiences search — the question formats, conversational patterns, and intent behind queries across Hindi and English search." },
+              { title: "Global Search Intelligence", desc: "We understand how audiences across markets search — the question formats, conversational patterns, and intent behind queries in every major search engine and AI platform." },
               { title: "Integrated SEO + AEO + GEO", desc: "AEO without SEO foundations is wasted effort. We build an integrated search strategy where every discipline strengthens the others." },
               { title: "Implementation-Led", desc: "We don't just audit and advise. We write, restructure, and implement the content changes ourselves — with measurable outcomes." },
               { title: "Schema Expertise", desc: "Deep technical expertise in FAQPage, HowTo, QAPage, and Speakable schema — the markup that tells answer engines what to extract." },
@@ -909,7 +999,7 @@ export default function AeoAgencyInIndiaPage() {
             >
               Ready to become
               <br />
-              <span className="text-accent">India's most-answered brand?</span>
+              <span className="text-accent">your industry&apos;s most-cited brand?</span>
             </motion.h2>
             <motion.p variants={item} className="mt-6 text-base leading-7 text-white/60 max-w-2xl mx-auto">
               We'll audit your content, map your answer gaps, and show you a clear plan to
@@ -917,17 +1007,12 @@ export default function AeoAgencyInIndiaPage() {
             </motion.p>
             <motion.div
               variants={item}
-              className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+              className="mt-10 w-full max-w-md mx-auto"
             >
-              <CTAButton href="/contact" variant="inverted" size="lg">
-                Get a Free AEO Audit
-              </CTAButton>
-              <CTAButton href="/contact" variant="outline" size="lg">
-                Talk to a Strategist
-              </CTAButton>
+              <LeadForm dark />
             </motion.div>
             <motion.p variants={item} className="mt-6 text-xs text-white/25">
-              Ahmedabad, India · Serving brands globally · Response within 24 hours
+              Serving brands in the USA, UK &amp; globally · Response within 24 hours
             </motion.p>
           </motion.div>
         </div>

@@ -289,6 +289,8 @@ export default function Navbar() {
     (item) => item.label === openMenu && (item.items || item.services),
   );
 
+  if (pathname === "/services/aeo-agency-in-india") return null;
+
   return (
     <header
       ref={navRef}
