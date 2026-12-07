@@ -20,17 +20,17 @@ const item = {
 // ─── Data ────────────────────────────────────────────────────────────────────
 
 const clientLogos = [
-  { src: "/images/clients/urban-money.png", alt: "Urban Money" },
-  { src: "/images/clients/luniva.png", alt: "Luniva" },
-  { src: "/images/clients/kareliya.png", alt: "Kareliya" },
-  { src: "/images/clients/shreedhar-spacecraft.png", alt: "Shreedhar Spacecraft" },
-  { src: "/images/clients/hkt-consultancy.png", alt: "HKT Consultancy" },
-  { src: "/images/clients/capitel-flux.png", alt: "Capital Flux" },
-  { src: "/images/clients/jp-consultancy.png", alt: "JP Consultancy" },
-  { src: "/images/clients/fair-print-solutions.png", alt: "Fair Print Solutions" },
-  { src: "/images/clients/kaleen-baba.png", alt: "Kaleen Baba" },
-  { src: "/images/clients/sander-dickkopp.png", alt: "Sander Dickkopp" },
-  { src: "/images/clients/raj-tandoor.png", alt: "Raj Tandoor" },
+  { src: "/images/clients/urban-money.webp", alt: "Urban Money" },
+  { src: "/images/clients/luniva.webp", alt: "Luniva" },
+  { src: "/images/clients/kareliya.webp", alt: "Kareliya" },
+  { src: "/images/clients/shreedhar-spacecraft.webp", alt: "Shreedhar Spacecraft" },
+  { src: "/images/clients/hkt-consultancy.webp", alt: "HKT Consultancy" },
+  { src: "/images/clients/capital-flux.webp", alt: "Capital Flux" },
+  { src: "/images/clients/jp-consultancy.webp", alt: "JP Consultancy" },
+  { src: "/images/clients/fair-print-solutions.webp", alt: "Fair Print Solutions" },
+  { src: "/images/clients/kaleen-baba.webp", alt: "Kaleen Baba" },
+  { src: "/images/clients/sander-dickkopp.webp", alt: "Sander Dickkopp" },
+  { src: "/images/clients/raj-tandoor.webp", alt: "Raj Tandoor" },
   { src: "/images/clients/thea.webp", alt: "Thea" },
   { src: "/images/clients/shreedhar-sales.webp", alt: "Shreedhar Sales" },
 ];
