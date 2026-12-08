@@ -264,12 +264,12 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className={`flex h-full flex-col rounded-2xl p-9 ${dark ? "border border-white/10 bg-white/5 backdrop-blur-sm" : "border border-black/10 bg-white shadow-sm"}`}
+      className={`rounded-2xl p-8 ${dark ? "border border-white/10 bg-white/5 backdrop-blur-sm" : "border border-black/10 bg-white shadow-sm"}`}
     >
-      <p className={`mb-6 text-xs font-bold uppercase tracking-widest ${dark ? "text-white/40" : "text-black/40"}`}>
+      <p className={`mb-5 text-xs font-bold uppercase tracking-widest ${dark ? "text-white/40" : "text-black/40"}`}>
         Get Your Free AEO Audit
       </p>
-      <div className="flex flex-1 flex-col gap-4">
+      <div className="flex flex-col gap-3">
         <input
           type="text"
           placeholder="Your name"
@@ -296,7 +296,7 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="mt-auto w-full rounded-full bg-accent px-6 py-4 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="w-full rounded-full bg-accent px-6 py-4 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {status === "loading" ? "Sending…" : "Get in Touch →"}
         </button>
@@ -426,9 +426,22 @@ export default function AeoAgencyInIndiaPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
               id="lead-form"
-              className="w-full lg:w-[520px] lg:shrink-0 lg:self-stretch flex flex-col"
+              className="w-full lg:w-[480px] lg:shrink-0"
             >
               <LeadForm dark />
+              {/* Stat pills */}
+              <div className="mt-5 grid grid-cols-3 gap-3">
+                {[
+                  { value: "60%", label: "Searches end without a click" },
+                  { value: "3×", label: "More AI Overview appearances" },
+                  { value: "90d", label: "Average time to measurable results" },
+                ].map((s) => (
+                  <div key={s.value} className="rounded-xl border border-white/10 bg-white/5 p-4 text-center">
+                    <p className="text-xl font-bold text-accent">{s.value}</p>
+                    <p className="mt-1 text-[10px] leading-4 text-white/40">{s.label}</p>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
           </div>
