@@ -426,7 +426,7 @@ export default function AeoAgencyInIndiaPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
               id="lead-form"
-              className="w-full lg:w-[420px] lg:shrink-0"
+              className="w-full lg:w-[520px] lg:shrink-0"
             >
               <LeadForm dark />
             </motion.div>
