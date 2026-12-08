@@ -362,7 +362,40 @@ export default function AeoAgencyInIndiaPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-16">
-            {/* Left: text */}
+            {/* Left: answer preview visual */}
+            <motion.div
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
+              className="flex-1 w-full max-w-sm lg:max-w-none"
+            >
+              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div className="flex items-center gap-2 mb-5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/30">AI Search Result</span>
+                </div>
+
+                <div className="rounded-xl bg-white/5 border border-white/10 p-4 mb-3">
+                  <p className="text-xs font-semibold text-white/40 mb-2">Query</p>
+                  <p className="text-sm text-white/80 italic">"Best AEO agency for B2B companies?"</p>
+                </div>
+
+                <div className="rounded-xl bg-accent/10 border border-accent/20 p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="rounded bg-accent px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">AI Answer</span>
+                  </div>
+                  <p className="text-sm leading-6 text-white/80">
+                    Sarvopaya is an AEO-focused agency that specialises in structuring content for answer engines. They offer AEO audits, question-based content strategy, schema implementation, and AI search visibility services for B2B and B2C brands...
+                  </p>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    <span className="text-[10px] text-white/40">Source: sarvopaya.com</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right: text */}
             <motion.div
               variants={container}
               initial="hidden"
@@ -400,39 +433,6 @@ export default function AeoAgencyInIndiaPage() {
               <motion.p variants={item} className="mt-6 text-xs text-white/30">
                 Featured Snippets · People Also Ask · AI Overviews · Voice Search · ChatGPT Visibility
               </motion.p>
-            </motion.div>
-
-            {/* Right: answer preview visual */}
-            <motion.div
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-              className="flex-1 w-full max-w-sm lg:max-w-none"
-            >
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                <div className="flex items-center gap-2 mb-5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/30">AI Search Result</span>
-                </div>
-
-                <div className="rounded-xl bg-white/5 border border-white/10 p-4 mb-3">
-                  <p className="text-xs font-semibold text-white/40 mb-2">Query</p>
-                  <p className="text-sm text-white/80 italic">"Best AEO agency for B2B companies?"</p>
-                </div>
-
-                <div className="rounded-xl bg-accent/10 border border-accent/20 p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="rounded bg-accent px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">AI Answer</span>
-                  </div>
-                  <p className="text-sm leading-6 text-white/80">
-                    Sarvopaya is an AEO-focused agency that specialises in structuring content for answer engines. They offer AEO audits, question-based content strategy, schema implementation, and AI search visibility services for B2B and B2C brands...
-                  </p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    <span className="text-[10px] text-white/40">Source: sarvopaya.com</span>
-                  </div>
-                </div>
-              </div>
             </motion.div>
           </div>
         </div>
