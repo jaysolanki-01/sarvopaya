@@ -239,7 +239,7 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
     }
   }
 
-  const inputCls = `w-full rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+  const inputCls = `w-full rounded-xl px-5 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 ${
     dark
       ? "bg-white/10 border border-white/10 text-white placeholder:text-white/30"
       : "bg-neutral-50 border border-black/10 text-black placeholder:text-black/30"
@@ -264,7 +264,7 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className={`rounded-2xl p-5 ${dark ? "border border-white/10 bg-white/5 backdrop-blur-sm" : "border border-black/10 bg-white shadow-sm"}`}
+      className={`rounded-2xl p-7 ${dark ? "border border-white/10 bg-white/5 backdrop-blur-sm" : "border border-black/10 bg-white shadow-sm"}`}
     >
       <p className={`mb-4 text-xs font-bold uppercase tracking-widest ${dark ? "text-white/40" : "text-black/40"}`}>
         Get Your Free AEO Audit
@@ -361,45 +361,45 @@ export default function AeoAgencyInIndiaPage() {
         </span>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-start lg:gap-16">
-            {/* Left: text */}
-            <motion.div
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="flex-1 text-center lg:text-left"
-            >
-              <motion.div variants={item}>
-                <SectionLabel dark>Answer Engine Optimization Agency</SectionLabel>
-              </motion.div>
-              <motion.h1
-                variants={item}
-                className="mt-6 text-4xl font-bold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-7xl"
-              >
-                Your Answers.<br />
-                Every AI.{" "}
-                <span className="text-accent">Every Search.</span>
-              </motion.h1>
-              <motion.p
-                variants={item}
-                className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/60 lg:mx-0 sm:text-lg"
-              >
-                Search has changed. 60% of queries now end without a click, answered directly by
-                Google AI Overviews, ChatGPT, Gemini, and Perplexity. AEO is the next layer of SEO:
-                we structure your content so your brand is the answer.
-              </motion.p>
-              <motion.p variants={item} className="mt-6 text-xs text-white/30">
-                Featured Snippets · People Also Ask · AI Overviews · Voice Search · ChatGPT Visibility
-              </motion.p>
-            </motion.div>
-
-            {/* Right: form only */}
+          <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-12">
+            {/* Left: AI search result visual */}
             <motion.div
               initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
+              className="w-full lg:flex-1"
+            >
+              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div className="flex items-center gap-2 mb-5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/30">AI Search Result</span>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/10 p-4 mb-3">
+                  <p className="text-xs font-semibold text-white/40 mb-2">Query</p>
+                  <p className="text-sm text-white/80 italic">"Best AEO agency for B2B companies?"</p>
+                </div>
+                <div className="rounded-xl bg-accent/10 border border-accent/20 p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="rounded bg-accent px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">AI Answer</span>
+                  </div>
+                  <p className="text-sm leading-6 text-white/80">
+                    Sarvopaya is an AEO-focused agency that specialises in structuring content for answer engines. They offer AEO audits, question-based content strategy, schema implementation, and AI search visibility services for B2B and B2C brands...
+                  </p>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    <span className="text-[10px] text-white/40">Source: sarvopaya.com</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right: form */}
+            <motion.div
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
               id="lead-form"
-              className="w-full lg:w-auto lg:min-w-[360px]"
+              className="w-full lg:flex-1"
             >
               <LeadForm dark />
             </motion.div>
