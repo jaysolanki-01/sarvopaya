@@ -210,7 +210,7 @@ function MobileStickyBar() {
           href="#lead-form"
           className="block w-full rounded-full bg-accent px-6 py-3.5 text-center text-sm font-bold text-white"
         >
-          Get My Free AEO Audit →
+          Get in Touch →
         </a>
       </div>
     </div>
@@ -298,7 +298,7 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
           disabled={status === "loading"}
           className="w-full rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
         >
-          {status === "loading" ? "Sending…" : "Get My Free AEO Audit →"}
+          {status === "loading" ? "Sending…" : "Get in Touch →"}
         </button>
       </div>
       {status === "error" && (
