@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import CTAButton from "@/components/CTAButton";
+import dynamic from "next/dynamic";
+
+const BookingCalendar = dynamic(() => import("@/components/booking/BookingCalendar"), { ssr: false });
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -1162,6 +1165,60 @@ export default function AeoAgencyInIndiaPage() {
               Serving brands in the USA, UK &amp; globally · Response within 24 hours
             </motion.p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── Book a Meeting ───────────────────────────────────────────────────── */}
+      <section id="book-meeting" className="w-full bg-black py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
+            {/* Left: info */}
+            <motion.div
+              variants={container}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              className="lg:flex-1"
+            >
+              <motion.div variants={item}>
+                <SectionLabel dark>Book a Free Consultation</SectionLabel>
+              </motion.div>
+              <motion.h2 variants={item} className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+                Let&apos;s Talk About<br />
+                <span className="text-accent">Your AEO Strategy</span>
+              </motion.h2>
+              <motion.p variants={item} className="mt-5 text-base leading-7 text-white/60">
+                Book a free 30-minute strategy call. We&apos;ll audit your current content, identify where
+                your brand is missing from AI answers, and show you exactly what it would take to fix it.
+              </motion.p>
+              <motion.div variants={item} className="mt-8 space-y-4">
+                {[
+                  { icon: "✓", text: "No sales pitch — just an honest AEO audit" },
+                  { icon: "✓", text: "We'll show you which queries your competitors own" },
+                  { icon: "✓", text: "Walk away with a clear 3-step action plan" },
+                  { icon: "✓", text: "30 minutes, completely free" },
+                ].map((point) => (
+                  <div key={point.text} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/10 text-xs font-bold text-accent">
+                      {point.icon}
+                    </span>
+                    <span className="text-sm text-white/70">{point.text}</span>
+                  </div>
+                ))}
+              </motion.div>
+            </motion.div>
+
+            {/* Right: booking calendar */}
+            <div className="w-full lg:w-[520px] lg:shrink-0">
+              <Suspense fallback={
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center">
+                  <div className="mx-auto h-6 w-6 rounded-full border-2 border-accent/40 border-t-accent animate-spin" />
+                </div>
+              }>
+                <BookingCalendar />
+              </Suspense>
+            </div>
+          </div>
         </div>
       </section>
 
