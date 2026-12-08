@@ -237,6 +237,7 @@ window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','AW-18621153647');
+gtag('config','GTM-TK4DPRQZ');
 
 function gtag_report_conversion(url){
   var cb=function(){if(typeof url!='undefined'){window.location=url;}};

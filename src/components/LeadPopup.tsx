@@ -53,6 +53,7 @@ export default function LeadPopup() {
         return;
       }
       setStatus("success");
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "conversion", { send_to: "AW-18621153647/xSPpCJiktMcdEO-Coa9F" });
     } catch {
       setErrorMsg("Network error. Please try again.");
       setStatus("error");

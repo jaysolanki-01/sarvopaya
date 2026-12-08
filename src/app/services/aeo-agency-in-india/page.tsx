@@ -237,6 +237,7 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
       });
       if (!res.ok) throw new Error();
       setStatus("success");
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "conversion", { send_to: "AW-18621153647/xSPpCJiktMcdEO-Coa9F" });
     } catch {
       setStatus("error");
     }

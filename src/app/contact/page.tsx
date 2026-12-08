@@ -113,6 +113,7 @@ export default function ContactPage() {
 
       setStatus("success");
       formRef.current?.reset();
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "conversion", { send_to: "AW-18621153647/xSPpCJiktMcdEO-Coa9F" });
     } catch {
       setErrorMsg("Network error. Please check your connection and try again.");
       setStatus("error");
