@@ -12,6 +12,8 @@
     "@calcom/embed-react": "^1.5.3",
     "@google/genai": "^2.25.0",
     "@gsap/react": "^2.1.2",
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
     "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/oxide": "^4.3.3",
     "framer-motion": "^12.42.2",
