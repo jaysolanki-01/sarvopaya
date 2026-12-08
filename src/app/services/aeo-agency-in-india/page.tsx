@@ -39,7 +39,7 @@ const aeoServices = [
   {
     no: "01",
     title: "AEO Content Audit",
-    desc: "We analyse your existing content to identify every answer opportunity your pages are missing — featured snippets, People Also Ask, AI Overviews, and voice search.",
+    desc: "We analyse your existing content to identify every answer opportunity your pages are missing: featured snippets, People Also Ask, AI Overviews, and voice search.",
     outcome: "On average, our audit uncovers 40–80 answer opportunities competitors are already winning.",
   },
   {
@@ -69,7 +69,7 @@ const aeoServices = [
   {
     no: "06",
     title: "AI Search Visibility",
-    desc: "We build the content signals — entity clarity, topical authority, structured answers — that make your brand more likely to be referenced by ChatGPT, Gemini, and Perplexity.",
+    desc: "We build the content signals (entity clarity, topical authority, structured answers) that make your brand more likely to be referenced by ChatGPT, Gemini, and Perplexity.",
     outcome: "Brands with strong AEO foundations are 3× more likely to appear in AI-generated answers.",
   },
 ];
@@ -90,7 +90,7 @@ const whyNow = [
   {
     stat: "40%",
     label: "Voice search growth",
-    detail: "Voice and conversational searches demand direct, well-structured answers — not keyword-stuffed pages.",
+    detail: "Voice and conversational searches demand direct, well-structured answers, not keyword-stuffed pages.",
     source: "eMarketer, 2024",
   },
   {
@@ -106,29 +106,29 @@ const process = [
   { step: "02", title: "AEO Audit", desc: "We audit your current content for answer opportunities, missing FAQ coverage, and schema gaps against your top competitors." },
   { step: "03", title: "Content Map", desc: "We build a prioritised content map of every high-value question to target, with intent classification and format recommendations." },
   { step: "04", title: "Implementation", desc: "We create, restructure, or optimise content with direct answers, correct formatting, and schema markup across your site." },
-  { step: "05", title: "Measure & Refine", desc: "We track featured snippet capture, AI appearance signals, and organic performance — refining the strategy each month." },
+  { step: "05", title: "Measure & Refine", desc: "We track featured snippet capture, AI appearance signals, and organic performance, refining the strategy each month." },
 ];
 
 const faqData = [
   {
     q: "What is AEO?",
-    a: "Answer Engine Optimization (AEO) is the practice of structuring content to satisfy answer-oriented search queries. As search engines and AI systems increasingly surface direct answers — through featured snippets, People Also Ask, AI Overviews, and voice responses — content that is clearly structured and intent-matched is more likely to be used.",
+    a: "Answer Engine Optimization (AEO) is the practice of structuring content to satisfy answer-oriented search queries. As search engines and AI systems increasingly surface direct answers through featured snippets, People Also Ask, AI Overviews, and voice responses. Content that is clearly structured and intent-matched is more likely to be used.",
   },
   {
     q: "How is AEO different from SEO?",
-    a: "SEO primarily focuses on improving rankings in traditional search results pages. AEO focuses on structuring content to satisfy direct questions and appear in answer-based search features. AEO is a subset and extension of SEO — the best strategies integrate both.",
+    a: "SEO primarily focuses on improving rankings in traditional search results pages. AEO focuses on structuring content to satisfy direct questions and appear in answer-based search features. AEO is a subset and extension of SEO: the best strategies integrate both.",
   },
   {
     q: "Can AEO help my brand appear in ChatGPT or Google AI Overviews?",
-    a: "AEO best practices — clear entity information, question-based content, structured answers, and topical authority — are the same foundations that make a brand more legible to generative AI systems. No agency can guarantee AI citations, but strong AEO creates the right conditions.",
+    a: "AEO best practices, including clear entity information, question-based content, structured answers, and topical authority, are the same foundations that make a brand more legible to generative AI systems. No agency can guarantee AI citations, but strong AEO creates the right conditions.",
   },
   {
     q: "Can an AEO agency outside the US help my US brand?",
-    a: "Yes — AEO is about content structure, schema markup, and question-mapping, not geography. The same content signals that make a page rank in AI-generated answers work identically in the US, UK, and globally. We've structured content cited in US-based AI tools including ChatGPT and Google AI Overviews for clients across North America and Europe.",
+    a: "Yes. AEO is about content structure, schema markup, and question-mapping, not geography. The same content signals that make a page rank in AI-generated answers work identically in the US, UK, and globally. We've structured content cited in US-based AI tools including ChatGPT and Google AI Overviews for clients across North America and Europe.",
   },
   {
     q: "How long does AEO take to show results?",
-    a: "Structured content and schema changes can produce featured snippet improvements in 4–8 weeks. Broader AEO results — topical authority, AI visibility improvements — develop over 3–6 months. AEO compounds: the more answer coverage you build, the stronger your position becomes.",
+    a: "Structured content and schema changes can produce featured snippet improvements in 4–8 weeks. Broader AEO results, including topical authority and AI visibility improvements, develop over 3 to 6 months. AEO compounds: the more answer coverage you build, the stronger your position becomes.",
   },
   {
     q: "Does Sarvopaya handle both AEO and SEO?",
@@ -302,7 +302,7 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
         </button>
       </div>
       {status === "error" && (
-        <p className="mt-3 text-xs text-red-400">Something went wrong — please try again.</p>
+        <p className="mt-3 text-xs text-red-400">Something went wrong. Please try again.</p>
       )}
       <p className={`mt-3 text-center text-[10px] ${dark ? "text-white/25" : "text-black/30"}`}>
         No spam · Response within 24 hours
@@ -384,7 +384,7 @@ export default function AeoAgencyInIndiaPage() {
                 variants={item}
                 className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/60 lg:mx-0 sm:text-lg"
               >
-                Search has changed. 60% of queries now end without a click — answered directly by
+                Search has changed. 60% of queries now end without a click, answered directly by
                 Google AI Overviews, ChatGPT, Gemini, and Perplexity. AEO is the next layer of SEO:
                 we structure your content so your brand is the answer.
               </motion.p>
@@ -496,7 +496,7 @@ export default function AeoAgencyInIndiaPage() {
               <span className="text-accent">It's about being the answer.</span>
             </motion.h2>
             <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
-              The way people get information has fundamentally shifted. AI search tools don't serve ten blue links —
+              The way people get information has fundamentally shifted. AI search tools don't serve ten blue links.
               they give a single, direct answer. If your content isn't structured to be that answer, your competitors' content is.
             </motion.p>
           </motion.div>
@@ -533,7 +533,7 @@ export default function AeoAgencyInIndiaPage() {
                 Is your content structured to win AI-powered answers?
               </p>
               <p className="mt-1 text-sm text-white/80">
-                Most brands aren't — yet. We'll show you exactly what's missing — free.
+                Most brands aren't yet. We'll show you exactly what's missing, free.
               </p>
             </div>
             <a
@@ -623,7 +623,7 @@ export default function AeoAgencyInIndiaPage() {
               </motion.h2>
               <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
                 AEO isn't a single tactic. It's how you appear across every surface where your audience is
-                looking for answers — before they ever visit a website.
+                looking for answers, before they ever visit a website.
               </motion.p>
               <motion.div variants={item} className="mt-8 flex flex-col gap-3">
                 {[
@@ -710,7 +710,7 @@ export default function AeoAgencyInIndiaPage() {
               variants={item}
               className="mt-6 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl"
             >
-              From audit to answer —
+              From audit to answer:
               <br />
               <span className="text-accent">a clear 5-step process.</span>
             </motion.h2>
@@ -772,12 +772,12 @@ export default function AeoAgencyInIndiaPage() {
             className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
           >
             {[
-              { title: "Global Search Intelligence", desc: "We understand how audiences across markets search — the question formats, conversational patterns, and intent behind queries in every major search engine and AI platform." },
+              { title: "Global Search Intelligence", desc: "We understand how audiences across markets search: the question formats, conversational patterns, and intent behind queries in every major search engine and AI platform." },
               { title: "Integrated SEO + AEO + GEO", desc: "AEO without SEO foundations is wasted effort. We build an integrated search strategy where every discipline strengthens the others." },
-              { title: "Implementation-Led", desc: "We don't just audit and advise. We write, restructure, and implement the content changes ourselves — with measurable outcomes." },
-              { title: "Schema Expertise", desc: "Deep technical expertise in FAQPage, HowTo, QAPage, and Speakable schema — the markup that tells answer engines what to extract." },
+              { title: "Implementation-Led", desc: "We don't just audit and advise. We write, restructure, and implement the content changes ourselves, with measurable outcomes." },
+              { title: "Schema Expertise", desc: "Deep technical expertise in FAQPage, HowTo, QAPage, and Speakable schema: the markup that tells answer engines what to extract." },
               { title: "AI Search Native", desc: "We've been tracking AI search behaviour since it emerged. Our AEO strategies are built for the search environment of now, not 2019." },
-              { title: "Transparent Reporting", desc: "Monthly reports show featured snippet capture, People Also Ask wins, and AI search visibility signals — not just keyword rankings." },
+              { title: "Transparent Reporting", desc: "Monthly reports show featured snippet capture, People Also Ask wins, and AI search visibility signals, not just keyword rankings." },
             ].map((card) => (
               <motion.div
                 key={card.title}
@@ -817,7 +817,7 @@ export default function AeoAgencyInIndiaPage() {
               variants={item}
               className="mx-auto mt-4 max-w-2xl text-base leading-7 text-black/55 sm:text-lg"
             >
-              Every number below comes from a real client engagement — no projections, no estimates.
+              Every number below comes from a real client engagement. No projections, no estimates.
             </motion.p>
           </motion.div>
 
@@ -886,7 +886,7 @@ export default function AeoAgencyInIndiaPage() {
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="font-heading text-xl font-bold text-black leading-snug">White-Label SaaS Platform</h3>
                 <p className="mt-3 text-sm leading-relaxed text-black/55 flex-1">
-                  Full SEO audit, on-page optimization, competitor research, and a structured content plan — all from scratch with no existing SEO foundation.
+                  Full SEO audit, on-page optimization, competitor research, and a structured content plan, all from scratch with no existing SEO foundation.
                 </p>
                 <div className="mt-4 rounded-xl px-4 py-3 bg-[#f0fdf4]">
                   <p className="text-[10px] font-bold uppercase tracking-wider mb-1 text-green-600">Result</p>
@@ -985,7 +985,7 @@ export default function AeoAgencyInIndiaPage() {
               <span className="text-accent">No lock-in contracts.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-black/50">
-              Start with an audit or go straight to ongoing optimization — every engagement is scoped to your goals.
+              Start with an audit or go straight to ongoing optimization. Every engagement is scoped to your goals.
             </p>
           </motion.div>
 
@@ -1086,7 +1086,7 @@ export default function AeoAgencyInIndiaPage() {
                 <span className="text-accent">AEO, answered.</span>
               </motion.h2>
               <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
-                Still not sure if AEO is right for your business? Talk to our strategists — we'll audit
+                Still not sure if AEO is right for your business? Talk to our strategists: we'll audit
                 your current content and show you exactly where you're missing answer opportunities.
               </motion.p>
               <motion.div variants={item} className="mt-8">
