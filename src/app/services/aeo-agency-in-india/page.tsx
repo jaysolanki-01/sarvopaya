@@ -399,26 +399,24 @@ export default function AeoAgencyInIndiaPage() {
               {/* AI search result visual */}
               <motion.div
                 variants={item}
-                className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
+                className="rounded-2xl bg-[#1a1a1a] p-6"
               >
-                <div className="flex items-center gap-2 mb-5">
+                <div className="flex items-center gap-2 mb-4">
                   <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/30">AI Search Result</span>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-white/40">AI Search Result</span>
                 </div>
-                <div className="rounded-xl bg-white/5 border border-white/10 p-4 mb-3">
+                <div className="rounded-xl bg-[#242424] border border-white/[0.07] p-4 mb-3">
                   <p className="text-xs font-semibold text-white/40 mb-2">Query</p>
                   <p className="text-sm text-white/80 italic">"Best AEO agency for B2B companies?"</p>
                 </div>
-                <div className="rounded-xl bg-accent/10 border border-accent/20 p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="rounded bg-accent px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">AI Answer</span>
-                  </div>
-                  <p className="text-sm leading-6 text-white/80">
+                <div className="rounded-xl bg-accent/[0.08] border border-accent/30 p-4">
+                  <span className="rounded bg-accent px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white mb-3 inline-block">AI Answer</span>
+                  <p className="text-sm leading-[1.75] text-white/80">
                     Sarvopaya is an AEO-focused agency that specialises in structuring content for answer engines. They offer AEO audits, question-based content strategy, schema implementation, and AI search visibility services for B2B and B2C brands...
                   </p>
                   <div className="mt-3 flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    <span className="text-[10px] text-white/40">Source: sarvopaya.com</span>
+                    <span className="h-2 w-2 rounded-full bg-accent" />
+                    <span className="text-xs text-white/40">Source: sarvopaya.com</span>
                   </div>
                 </div>
               </motion.div>
