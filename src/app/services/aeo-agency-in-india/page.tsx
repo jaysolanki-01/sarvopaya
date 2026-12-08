@@ -614,6 +614,23 @@ export default function AeoAgencyInIndiaPage() {
         </div>
       </section>
 
+      {/* ── SEO = AEO ────────────────────────────────────────────────────────── */}
+      <section className="w-full bg-black py-16 sm:py-20 overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="text-center text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
+          >
+            The best SEO{" "}
+            <span className="text-accent">=</span>{" "}
+            The best AEO
+          </motion.h2>
+        </div>
+      </section>
+
       {/* ── What AEO Wins ────────────────────────────────────────────────────── */}
       <section className="w-full bg-neutral-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
