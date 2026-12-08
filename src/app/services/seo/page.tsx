@@ -455,7 +455,7 @@ function PlusIcon({ open }: { open: boolean }) {
 
 function HeroOrbit({ reduced }: { reduced: boolean }) {
   return (
-    <div className="relative mx-auto h-[400px] w-[400px] sm:h-[460px] sm:w-[460px]">
+    <div className="relative mx-auto h-[min(400px,90vw)] w-[min(400px,90vw)] sm:h-[460px] sm:w-[460px]">
       {/* Orbit rings */}
       {[130, 165, 200, 215].map((r) => (
         <div
