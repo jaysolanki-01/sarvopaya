@@ -397,12 +397,14 @@ export default function AeoAgencyInIndiaPage() {
               </div>
 
               {/* AI search result visual */}
-              <motion.div variants={item}>
-                <img
+              <motion.div variants={item} className="rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(237,40,48,0.08)]">
+                <Image
                   src="/ai-search-result.png"
                   alt="AI Search Result showing Sarvopaya as top AEO agency"
-                  className="w-full rounded-2xl"
-                  loading="eager"
+                  width={800}
+                  height={500}
+                  className="w-full h-auto"
+                  priority
                 />
               </motion.div>
             </motion.div>
