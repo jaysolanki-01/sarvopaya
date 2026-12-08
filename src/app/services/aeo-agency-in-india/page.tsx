@@ -239,7 +239,7 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
     }
   }
 
-  const inputCls = `w-full rounded-xl px-5 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 ${
+  const inputCls = `w-full rounded-xl px-5 py-5 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 ${
     dark
       ? "bg-white/10 border border-white/10 text-white placeholder:text-white/30"
       : "bg-neutral-50 border border-black/10 text-black placeholder:text-black/30"
@@ -264,12 +264,12 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className={`rounded-2xl p-7 ${dark ? "border border-white/10 bg-white/5 backdrop-blur-sm" : "border border-black/10 bg-white shadow-sm"}`}
+      className={`flex h-full flex-col rounded-2xl p-9 ${dark ? "border border-white/10 bg-white/5 backdrop-blur-sm" : "border border-black/10 bg-white shadow-sm"}`}
     >
-      <p className={`mb-4 text-xs font-bold uppercase tracking-widest ${dark ? "text-white/40" : "text-black/40"}`}>
+      <p className={`mb-6 text-xs font-bold uppercase tracking-widest ${dark ? "text-white/40" : "text-black/40"}`}>
         Get Your Free AEO Audit
       </p>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-1 flex-col gap-4">
         <input
           type="text"
           placeholder="Your name"
@@ -296,7 +296,7 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="mt-auto w-full rounded-full bg-accent px-6 py-4 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {status === "loading" ? "Sending…" : "Get in Touch →"}
         </button>
@@ -426,7 +426,7 @@ export default function AeoAgencyInIndiaPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
               id="lead-form"
-              className="w-full lg:w-[520px] lg:shrink-0"
+              className="w-full lg:w-[520px] lg:shrink-0 lg:self-stretch flex flex-col"
             >
               <LeadForm dark />
             </motion.div>
