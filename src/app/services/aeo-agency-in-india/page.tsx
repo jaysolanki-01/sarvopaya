@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -223,8 +224,9 @@ function MobileStickyBar() {
 // ─── Lead Form ────────────────────────────────────────────────────────────────
 
 function LeadForm({ dark = false }: { dark?: boolean }) {
+  const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -236,8 +238,8 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
         body: JSON.stringify({ name: form.name, email: form.email, phone: form.phone, service: "AEO Landing Page" }),
       });
       if (!res.ok) throw new Error();
-      setStatus("success");
       (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "conversion", { send_to: "AW-18621153647/xSPpCJiktMcdEO-Coa9F" });
+      router.push("/thank-you");
     } catch {
       setStatus("error");
     }
@@ -248,22 +250,6 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
       ? "bg-white/10 border border-white/10 text-white placeholder:text-white/30"
       : "bg-neutral-50 border border-black/10 text-black placeholder:text-black/30"
   }`;
-
-  if (status === "success") {
-    return (
-      <div className={`rounded-2xl p-8 text-center ${dark ? "border border-white/10 bg-white/5" : "border border-black/10 bg-neutral-50"}`}>
-        <svg className="mx-auto h-10 w-10 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <p className={`mt-3 text-base font-semibold ${dark ? "text-white" : "text-black"}`}>
-          We&apos;ll be in touch within 24 hours.
-        </p>
-        <p className={`mt-1 text-sm ${dark ? "text-white/40" : "text-black/40"}`}>
-          Check your inbox for a confirmation.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form
