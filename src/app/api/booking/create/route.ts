@@ -25,6 +25,38 @@ const PAGE_META: Record<string, { title: string; desc: string }> = {
   "website-digital-experience":    { title: "Digital Experience Call",        desc: "Website & digital experience consultation" },
 };
 
+const PAGE_BREVO_LIST: Record<string, number> = {
+  "aeo-agency-in-india": 7,
+};
+
+async function syncToBrevoList(landingUrl: string | null, name: string, email: string, phone: string) {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey || !landingUrl) return;
+  let slug = "";
+  try {
+    const path = new URL(landingUrl).pathname;
+    slug = path.split("/").filter(Boolean).pop() ?? "";
+  } catch { return; }
+  const listId = PAGE_BREVO_LIST[slug];
+  if (!listId) return;
+  const [firstName, ...rest] = name.trim().split(/\s+/);
+  const lastName = rest.join(" ") || undefined;
+  try {
+    await fetch("https://api.brevo.com/v3/contacts", {
+      method: "POST",
+      headers: { "api-key": apiKey, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email,
+        attributes: { FIRSTNAME: firstName, ...(lastName ? { LASTNAME: lastName } : {}), SMS: phone },
+        listIds: [listId],
+        updateEnabled: true,
+      }),
+    });
+  } catch (err) {
+    console.error("[Brevo] list sync failed:", err);
+  }
+}
+
 function calendarMeta(landingUrl: string | null, defaultTitle: string, defaultDesc: string) {
   if (!landingUrl) return { title: defaultTitle, desc: defaultDesc };
   try {
@@ -149,6 +181,8 @@ export async function POST(req: NextRequest) {
        ${utm_campaign ?? null}, ${utm_term ?? null}, ${utm_content ?? null},
        ${gclid ?? null}, ${fbclid ?? null}, ${referrer ?? null})
   `;
+
+  syncToBrevoList(landing_url ?? null, name, email, phone).catch(console.error);
 
   await sendConfirmationEmails({ id, name, email, phone, date, time, timezone: tz, meetLink, duration });
 
