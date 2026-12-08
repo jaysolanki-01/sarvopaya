@@ -288,9 +288,10 @@ function LeadForm({ dark = false }: { dark?: boolean }) {
         />
         <input
           type="tel"
-          placeholder="Phone number (optional)"
+          placeholder="Phone number"
           value={form.phone}
           onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+          required
           className={inputCls}
         />
         <button
