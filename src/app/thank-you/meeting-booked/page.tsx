@@ -10,7 +10,13 @@ function ThankYouContent() {
   const date     = params.get("date") ?? "";
   const time     = params.get("time") ?? "";
   const tz       = params.get("tz") ?? "Asia/Kolkata";
-  const bookingId = params.get("booking_id") ?? "";
+  const bookingId   = params.get("booking_id") ?? "";
+  const utmSource   = params.get("utm_source")   ?? "";
+  const utmMedium   = params.get("utm_medium")   ?? "";
+  const utmCampaign = params.get("utm_campaign") ?? "";
+  const utmTerm     = params.get("utm_term")     ?? "";
+  const utmContent  = params.get("utm_content")  ?? "";
+  const gclid       = params.get("gclid")        ?? "";
 
   const dateLabel = date
     ? new Date(date + "T00:00:00Z").toLocaleDateString("en-GB", {
@@ -28,9 +34,15 @@ function ThankYouContent() {
       (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
         event: "booking_success",
         booking_id: bookingId,
+        ...(utmSource   ? { utm_source:   utmSource }   : {}),
+        ...(utmMedium   ? { utm_medium:   utmMedium }   : {}),
+        ...(utmCampaign ? { utm_campaign: utmCampaign } : {}),
+        ...(utmTerm     ? { utm_term:     utmTerm }     : {}),
+        ...(utmContent  ? { utm_content:  utmContent }  : {}),
+        ...(gclid       ? { gclid }                     : {}),
       });
     } catch {}
-  }, [bookingId]);
+  }, [bookingId, utmSource, utmMedium, utmCampaign, utmTerm, utmContent, gclid]);
 
   return (
     <main className="min-h-screen bg-black flex items-center justify-center px-4 py-20">

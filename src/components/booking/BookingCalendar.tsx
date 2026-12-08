@@ -214,6 +214,12 @@ export default function BookingCalendar() {
         url.searchParams.set("date", data.date);
         url.searchParams.set("time", data.time);
         url.searchParams.set("tz", userTz);
+        if (attribution.utm_source)   url.searchParams.set("utm_source",   attribution.utm_source);
+        if (attribution.utm_medium)   url.searchParams.set("utm_medium",   attribution.utm_medium);
+        if (attribution.utm_campaign) url.searchParams.set("utm_campaign", attribution.utm_campaign);
+        if (attribution.utm_term)     url.searchParams.set("utm_term",     attribution.utm_term);
+        if (attribution.utm_content)  url.searchParams.set("utm_content",  attribution.utm_content);
+        if (attribution.gclid)        url.searchParams.set("gclid",        attribution.gclid);
         window.location.href = url.toString();
       }, 2500);
 
