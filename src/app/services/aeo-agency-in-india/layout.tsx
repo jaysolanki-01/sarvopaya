@@ -48,7 +48,7 @@ export default function AeoAgencyLayout({ children }: { children: React.ReactNod
           </a>
           <a
             href="#lead-form"
-            className="rounded-full bg-accent px-5 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90"
+            className="rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
           >
             Get Free Audit
           </a>
