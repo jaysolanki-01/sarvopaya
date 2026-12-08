@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     if (!tokens.refresh_token) {
       return NextResponse.redirect(new URL("/admin/booking?error=no_refresh_token", req.url));
     }
-    saveTokens(tokens);
+    await saveTokens(tokens);
     return NextResponse.redirect(new URL("/admin/booking?connected=1", req.url));
   } catch (err) {
     console.error("[GCal OAuth] callback error:", err);

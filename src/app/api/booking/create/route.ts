@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
-import { getDb, getSetting } from "@/lib/booking-db";
+import { getSql, getSetting, ensureMigrated } from "@/lib/booking-db";
 import { getSlotsForDate, isBlockedDate } from "@/lib/booking-availability";
 import { createCalendarEvent, isConnected } from "@/lib/gcal";
 
@@ -29,7 +29,6 @@ export async function POST(req: NextRequest) {
           landing_url, utm_source, utm_medium, utm_campaign, utm_term, utm_content,
           gclid, fbclid, referrer } = body;
 
-  // Validate required fields
   if (!name?.trim() || !email?.trim() || !phone?.trim() || !date || !time) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
@@ -40,8 +39,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid date" }, { status: 400 });
   }
 
-  // Re-validate availability at booking time (prevent race conditions)
-  if (isBlockedDate(date)) {
+  if (await isBlockedDate(date)) {
     return NextResponse.json({ error: "Selected date is unavailable" }, { status: 409 });
   }
 
@@ -51,23 +49,30 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Selected time slot is no longer available" }, { status: 409 });
   }
 
-  const duration = Number(getSetting("meeting_duration") || "30");
+  const [durationStr, defaultTimezone, meetingTitle, meetingDesc] = await Promise.all([
+    getSetting("meeting_duration"),
+    getSetting("timezone"),
+    getSetting("meeting_title"),
+    getSetting("meeting_description"),
+  ]);
+
+  const duration = Number(durationStr || "30");
+  const tz = timezone || defaultTimezone;
   const id = randomUUID();
 
-  // Create Google Calendar event
   let gcalEventId: string | null = null;
   let meetLink: string | null = null;
 
-  if (isConnected()) {
+  if (await isConnected()) {
     try {
       const startIso = slot.iso;
       const endMs    = new Date(startIso).getTime() + duration * 60_000;
       const endIso   = new Date(endMs).toISOString();
 
       const result = await createCalendarEvent({
-        title: `${getSetting("meeting_title")} — ${name}`,
+        title: `${meetingTitle} — ${name}`,
         description: [
-          getSetting("meeting_description"),
+          meetingDesc,
           "",
           `Visitor: ${name}`,
           `Email: ${email}`,
@@ -90,32 +95,29 @@ export async function POST(req: NextRequest) {
       meetLink    = result.meetLink;
     } catch (err) {
       console.error("[GCal] event creation failed:", err);
-      // Continue — save booking even if GCal fails
     }
   }
 
-  // Save to DB
-  const db = getDb();
-  db.prepare(`
+  await ensureMigrated();
+  const sql = getSql();
+  await sql`
     INSERT INTO bookings
       (id, name, email, phone, company, website, services, notes, date, time, timezone,
        duration, gcal_event_id, meet_link, landing_url, utm_source, utm_medium, utm_campaign,
        utm_term, utm_content, gclid, fbclid, referrer)
     VALUES
-      (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(
-    id, name.trim(), email.trim(), phone.trim(),
-    company ?? null, website ?? null, services ?? null, notes ?? null,
-    date, time, timezone ?? getSetting("timezone"),
-    duration, gcalEventId, meetLink,
-    landing_url ?? null, utm_source ?? null, utm_medium ?? null, utm_campaign ?? null,
-    utm_term ?? null, utm_content ?? null, gclid ?? null, fbclid ?? null, referrer ?? null
-  );
+      (${id}, ${name.trim()}, ${email.trim()}, ${phone.trim()},
+       ${company ?? null}, ${website ?? null}, ${services ?? null}, ${notes ?? null},
+       ${date}, ${time}, ${tz},
+       ${duration}, ${gcalEventId}, ${meetLink},
+       ${landing_url ?? null}, ${utm_source ?? null}, ${utm_medium ?? null},
+       ${utm_campaign ?? null}, ${utm_term ?? null}, ${utm_content ?? null},
+       ${gclid ?? null}, ${fbclid ?? null}, ${referrer ?? null})
+  `;
 
-  // Send confirmation emails
-  await sendConfirmationEmails({ id, name, email, phone, date, time, timezone: timezone ?? getSetting("timezone"), meetLink, duration });
+  await sendConfirmationEmails({ id, name, email, phone, date, time, timezone: tz, meetLink, duration });
 
-  const redirectUrl = getSetting("redirect_url") || "/thank-you/meeting-booked";
+  const redirectUrl = (await getSetting("redirect_url")) || "/thank-you/meeting-booked";
 
   return NextResponse.json({
     success: true,
@@ -124,7 +126,7 @@ export async function POST(req: NextRequest) {
     meetLink,
     date,
     time,
-    timezone: timezone ?? getSetting("timezone"),
+    timezone: tz,
     duration,
   });
 }
@@ -155,7 +157,7 @@ async function sendConfirmationEmails(data: {
     <p>Looking forward to speaking with you.<br/><strong>The Sarvopaya Team</strong></p>
   `;
 
-  const adminEmail = getSetting("email_notify_admin");
+  const adminEmail = await getSetting("email_notify_admin");
 
   const requests = [
     fetch(`${BASE}/smtp/email`, {

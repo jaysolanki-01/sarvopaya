@@ -1,5 +1,5 @@
 import { google } from "googleapis";
-import { getDb } from "./booking-db";
+import { getSql, ensureMigrated } from "./booking-db";
 
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID ?? "";
 const CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET ?? "";
@@ -28,46 +28,45 @@ type TokenRow = {
   calendar_id: string;
 };
 
-export function getStoredTokens(): TokenRow | null {
-  const db = getDb();
-  return (
-    (db.prepare("SELECT * FROM gcal_tokens WHERE id = 1").get() as TokenRow) ??
-    null
-  );
+export async function getStoredTokens(): Promise<TokenRow | null> {
+  await ensureMigrated();
+  const sql = getSql();
+  const rows = (await sql`SELECT * FROM gcal_tokens WHERE id = 1`) as TokenRow[];
+  return rows[0] ?? null;
 }
 
-export function saveTokens(tokens: {
+export async function saveTokens(tokens: {
   access_token?: string | null;
   refresh_token?: string | null;
   expiry_date?: number | null;
-}) {
-  const db = getDb();
-  const existing = getStoredTokens();
+}): Promise<void> {
+  await ensureMigrated();
+  const sql = getSql();
+  const existing = await getStoredTokens();
   if (existing) {
-    db.prepare(`
+    await sql`
       UPDATE gcal_tokens
-      SET access_token = ?, refresh_token = ?, expiry_date = ?
+      SET access_token  = ${tokens.access_token ?? existing.access_token},
+          refresh_token = ${tokens.refresh_token ?? existing.refresh_token},
+          expiry_date   = ${tokens.expiry_date ?? existing.expiry_date}
       WHERE id = 1
-    `).run(
-      tokens.access_token ?? existing.access_token,
-      tokens.refresh_token ?? existing.refresh_token,
-      tokens.expiry_date ?? existing.expiry_date
-    );
+    `;
   } else {
     if (!tokens.refresh_token) throw new Error("refresh_token required for first save");
-    db.prepare(`
+    await sql`
       INSERT INTO gcal_tokens (id, access_token, refresh_token, expiry_date)
-      VALUES (1, ?, ?, ?)
-    `).run(tokens.access_token, tokens.refresh_token, tokens.expiry_date);
+      VALUES (1, ${tokens.access_token ?? null}, ${tokens.refresh_token}, ${tokens.expiry_date ?? null})
+    `;
   }
 }
 
-export function isConnected(): boolean {
-  return !!getStoredTokens()?.refresh_token;
+export async function isConnected(): Promise<boolean> {
+  const tokens = await getStoredTokens();
+  return !!tokens?.refresh_token;
 }
 
 export async function getAuthenticatedCalendar() {
-  const tokens = getStoredTokens();
+  const tokens = await getStoredTokens();
   if (!tokens) throw new Error("Google Calendar not connected");
 
   const client = createOAuthClient();
@@ -77,13 +76,12 @@ export async function getAuthenticatedCalendar() {
     expiry_date: tokens.expiry_date,
   });
 
-  // Auto-refresh token when needed
   client.on("tokens", (t) => {
     saveTokens({
       access_token: t.access_token,
       refresh_token: t.refresh_token ?? tokens.refresh_token,
       expiry_date: t.expiry_date,
-    });
+    }).catch(console.error);
   });
 
   return { calendar: google.calendar({ version: "v3", auth: client }), calendarId: tokens.calendar_id };
@@ -97,16 +95,9 @@ export async function getFreeBusy(
   try {
     const { calendar, calendarId } = await getAuthenticatedCalendar();
     const res = await calendar.freebusy.query({
-      requestBody: {
-        timeMin,
-        timeMax,
-        items: [{ id: calendarId }],
-      },
+      requestBody: { timeMin, timeMax, items: [{ id: calendarId }] },
     });
-    return (res.data.calendars?.[calendarId]?.busy ?? []) as Array<{
-      start: string;
-      end: string;
-    }>;
+    return (res.data.calendars?.[calendarId]?.busy ?? []) as Array<{ start: string; end: string }>;
   } catch {
     return [];
   }
@@ -142,7 +133,10 @@ export async function createCalendarEvent(params: {
 
   if (params.createMeet) {
     event.conferenceData = {
-      createRequest: { requestId: `sarvo-${Date.now()}`, conferenceSolutionKey: { type: "hangoutsMeet" } },
+      createRequest: {
+        requestId: `sarvo-${Date.now()}`,
+        conferenceSolutionKey: { type: "hangoutsMeet" },
+      },
     };
   }
 
@@ -155,7 +149,8 @@ export async function createCalendarEvent(params: {
 
   return {
     eventId: res.data.id ?? "",
-    meetLink: res.data.conferenceData?.entryPoints?.find((e) => e.entryPointType === "video")?.uri ?? null,
+    meetLink:
+      res.data.conferenceData?.entryPoints?.find((e) => e.entryPointType === "video")?.uri ?? null,
   };
 }
 

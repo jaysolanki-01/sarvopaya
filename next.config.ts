@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
   async redirects() {
     return [
       // Old performance-marketing URL → new d2c-marketing

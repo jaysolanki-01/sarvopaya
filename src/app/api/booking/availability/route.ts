@@ -8,14 +8,19 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Invalid date" }, { status: 400 });
   }
 
-  if (isBlockedDate(date)) {
+  if (await isBlockedDate(date)) {
     return NextResponse.json({ slots: [], blocked: true });
   }
 
-  const slots = await getSlotsForDate(date);
+  const [slots, timezone, durationStr] = await Promise.all([
+    getSlotsForDate(date),
+    getSetting("timezone"),
+    getSetting("meeting_duration"),
+  ]);
+
   return NextResponse.json({
     slots,
-    timezone: getSetting("timezone"),
-    duration: Number(getSetting("meeting_duration") || "30"),
+    timezone,
+    duration: Number(durationStr || "30"),
   });
 }
