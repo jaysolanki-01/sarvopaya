@@ -4,6 +4,38 @@ import { getSql, getSetting, ensureMigrated } from "@/lib/booking-db";
 import { getSlotsForDate, isBlockedDate } from "@/lib/booking-availability";
 import { createCalendarEvent, isConnected } from "@/lib/gcal";
 
+const PAGE_META: Record<string, { title: string; desc: string }> = {
+  "aeo-agency-in-india":           { title: "AEO Strategy Call",             desc: "Answer Engine Optimisation consultation" },
+  "seo":                           { title: "SEO Strategy Call",              desc: "Search Engine Optimisation consultation" },
+  "d2c-marketing":                 { title: "D2C Marketing Call",             desc: "D2C growth marketing consultation" },
+  "advertising":                   { title: "Advertising Strategy Call",      desc: "Paid advertising consultation" },
+  "ai-automation":                 { title: "AI Automation Call",             desc: "AI & automation consultation" },
+  "branding-design":               { title: "Branding & Design Call",         desc: "Brand identity & design consultation" },
+  "digital-audit":                 { title: "Digital Audit Call",             desc: "Digital presence audit consultation" },
+  "go-to-market-startegy-expert":  { title: "GTM Strategy Call",              desc: "Go-to-market strategy consultation" },
+  "growth-consulting":             { title: "Growth Consulting Call",         desc: "Growth consulting session" },
+  "growth-strategy":               { title: "Growth Strategy Call",           desc: "Growth strategy consultation" },
+  "landing-pages-funnels":         { title: "Landing Pages & Funnels Call",   desc: "Landing pages & conversion funnel consultation" },
+  "lead-generation-growth-marketing": { title: "Lead Generation Call",        desc: "Lead generation & growth marketing consultation" },
+  "ongoing-advisory":              { title: "Advisory Call",                  desc: "Ongoing advisory session" },
+  "Conversion-Rate-Optimisation":  { title: "CRO Strategy Call",              desc: "Conversion rate optimisation consultation" },
+  "shopware-development":          { title: "Shopware Development Call",      desc: "Shopware development consultation" },
+  "social-media-marketing":        { title: "Social Media Marketing Call",    desc: "Social media marketing consultation" },
+  "website-development":           { title: "Website Development Call",       desc: "Website development consultation" },
+  "website-digital-experience":    { title: "Digital Experience Call",        desc: "Website & digital experience consultation" },
+};
+
+function calendarMeta(landingUrl: string | null, defaultTitle: string, defaultDesc: string) {
+  if (!landingUrl) return { title: defaultTitle, desc: defaultDesc };
+  try {
+    const path = new URL(landingUrl).pathname;
+    const segment = path.split("/").filter(Boolean).pop() ?? "";
+    const match = PAGE_META[segment];
+    if (match) return { title: match.title, desc: match.desc };
+  } catch { /* ignore malformed URLs */ }
+  return { title: defaultTitle, desc: defaultDesc };
+}
+
 const ALLOWED_ORIGINS = ["https://www.sarvopaya.com", "https://sarvopaya.com"];
 
 function validateOrigin(req: NextRequest) {
@@ -69,10 +101,12 @@ export async function POST(req: NextRequest) {
       const endMs    = new Date(startIso).getTime() + duration * 60_000;
       const endIso   = new Date(endMs).toISOString();
 
+      const { title: eventTitle, desc: eventDesc } = calendarMeta(landing_url ?? null, meetingTitle, meetingDesc);
+
       const result = await createCalendarEvent({
-        title: `${meetingTitle} — ${name}`,
+        title: `${eventTitle} — ${name}`,
         description: [
-          meetingDesc,
+          eventDesc,
           "",
           `Visitor: ${name}`,
           `Email: ${email}`,
@@ -81,6 +115,7 @@ export async function POST(req: NextRequest) {
           website ? `Website: ${website}` : "",
           services ? `Services: ${services}` : "",
           notes ? `Notes: ${notes}` : "",
+          landing_url ? `Source: ${landing_url}` : "",
         ]
           .filter(Boolean)
           .join("\n"),
