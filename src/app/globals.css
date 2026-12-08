@@ -6,6 +6,7 @@ html {
   /* Prevent iOS Safari from inflating font sizes in landscape */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 /* Remove the blue tap-highlight flash on iOS/Android */
@@ -72,6 +73,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
+  overflow-x: hidden;
 }
 
 h1,
