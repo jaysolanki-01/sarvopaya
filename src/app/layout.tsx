@@ -227,6 +227,36 @@ export default function RootLayout({
           }}
         />
         {/* End Google Tag Manager */}
+
+        {/* Google Ads — conversion tracking */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18621153647" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','AW-18621153647');
+
+function gtag_report_conversion(url){
+  var cb=function(){if(typeof url!='undefined'){window.location=url;}};
+  gtag('event','conversion',{'send_to':'AW-18621153647/9p98CJ_08ccdEO-Coa9F','event_callback':cb});
+  return false;
+}
+
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a');
+  if(!a)return;
+  var href=a.getAttribute('href')||'';
+  if(href.startsWith('tel:')||href.includes('wa.me')){
+    gtag_report_conversion();
+  }
+});
+            `.trim(),
+          }}
+        />
+        {/* End Google Ads */}
+
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
