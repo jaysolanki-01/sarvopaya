@@ -361,6 +361,35 @@ export default function AeoAgencyInIndiaPage() {
         </span>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Top: heading + paragraph */}
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="text-center mb-12"
+          >
+            <motion.div variants={item}>
+              <SectionLabel dark>Answer Engine Optimization Agency</SectionLabel>
+            </motion.div>
+            <motion.h1
+              variants={item}
+              className="mt-6 text-4xl font-bold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-7xl"
+            >
+              Your Answers.<br />
+              Every AI.{" "}
+              <span className="text-accent">Every Search.</span>
+            </motion.h1>
+            <motion.p
+              variants={item}
+              className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/60 sm:text-lg"
+            >
+              Search has changed. 60% of queries now end without a click, answered directly by
+              Google AI Overviews, ChatGPT, Gemini, and Perplexity. AEO is the next layer of SEO:
+              we structure your content so your brand is the answer.
+            </motion.p>
+          </motion.div>
+
+          {/* Bottom: AI mockup left, form right */}
           <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-12">
             {/* Left: AI search result visual */}
             <motion.div
