@@ -140,6 +140,46 @@ const faqData = [
   },
 ];
 
+// ─── Reviews data ────────────────────────────────────────────────────────────
+
+const reviews = [
+  {
+    name: "Christopher Gun",
+    role: "Head of Marketing, SaaS Platform",
+    initials: "CG",
+    headline: "Incredible AI search results",
+    text: "Sarvopaya completely transformed how our brand appears in AI search. Within 60 days, we were showing up in Google AI Overviews for queries our competitors owned for years. The ROI has been remarkable.",
+  },
+  {
+    name: "Cristiano Andres",
+    role: "CEO, B2B Technology",
+    initials: "CA",
+    headline: "Eye-opening AEO audit",
+    text: "Their AEO audit was eye-opening. We had no idea how many answer opportunities we were leaving on the table. The team at Sarvopaya is thorough, strategic, and delivers real results.",
+  },
+  {
+    name: "James Nolan",
+    role: "Director of Digital, Enterprise Brand",
+    initials: "JN",
+    headline: "Amazing Work!",
+    text: "We partnered with Sarvopaya for our AEO strategy and the results exceeded every expectation. Our content now appears in ChatGPT answers, Google AI Overviews, and voice search results. The team's depth of knowledge in answer engine optimization is unmatched — they don't just advise, they implement and deliver.",
+  },
+  {
+    name: "Robart Senior",
+    role: "Founder, E-commerce Brand",
+    initials: "RS",
+    headline: "Measurable results fast",
+    text: "The structured content approach Sarvopaya brought to our website made a measurable difference. Featured snippets, PAA appearances, and AI citations all improved within 90 days.",
+  },
+  {
+    name: "Rock Philphod",
+    role: "VP Marketing, Healthcare Tech",
+    initials: "RP",
+    headline: "Best search investment",
+    text: "Best investment we made in search this year. Sarvopaya understands AEO at a level that most agencies don't even know exists. Our brand authority in AI search is at an all-time high.",
+  },
+];
+
 // ─── Components ───────────────────────────────────────────────────────────────
 
 function SectionLabel({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
@@ -189,6 +229,191 @@ function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function StarRating() {
+  return (
+    <div className="flex gap-0.5">
+      {[1, 2, 3, 4, 5].map((i) => (
+        <svg key={i} className="h-4 w-4 text-amber-400" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+function ReviewsSection() {
+  const [active, setActive] = useState(2);
+  const [expanded, setExpanded] = useState(false);
+
+  const navigate = (dir: 1 | -1) => {
+    setActive((a) => (a + dir + reviews.length) % reviews.length);
+    setExpanded(false);
+  };
+
+  const review = reviews[active];
+
+  return (
+    <section
+      className="relative w-full overflow-hidden py-20 sm:py-24"
+      style={{ background: "linear-gradient(160deg, #000000 0%, #0d0a1e 50%, #000000 100%)" }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(ellipse 50% 40% at 50% 70%, rgba(237,40,48,0.06) 0%, transparent 70%)" }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center mb-16"
+        >
+          <motion.div variants={item}>
+            <SectionLabel dark>Client Reviews</SectionLabel>
+          </motion.div>
+          <motion.h2
+            variants={item}
+            className="mt-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
+          >
+            Trusted by brands
+            <br />
+            <span className="text-accent">across the globe.</span>
+          </motion.h2>
+        </motion.div>
+
+        {/* Stacked card area */}
+        <div className="relative mx-auto max-w-2xl pt-8">
+          {/* Ghost cards that peek above the main card */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-8 bottom-0 top-2 rounded-3xl border border-white/[0.04] bg-white/[0.012]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-4 bottom-0 top-4 z-[1] rounded-3xl border border-white/[0.06] bg-white/[0.02]"
+          />
+
+          {/* Main review card */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="relative z-10 rounded-3xl border border-white/10 bg-[#0d0d1a] p-8 shadow-2xl sm:p-10"
+            >
+              {/* Profile row */}
+              <div className="mb-6 flex items-center gap-4">
+                <div
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-lg"
+                  style={{ background: "linear-gradient(135deg, #ed2830 0%, #7f1d1d 100%)" }}
+                >
+                  {review.initials}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold uppercase tracking-wider text-white">
+                    {review.name}
+                  </p>
+                  <p className="truncate text-xs text-white/40">{review.role}</p>
+                </div>
+                <div className="shrink-0">
+                  <StarRating />
+                </div>
+              </div>
+
+              {/* Headline */}
+              <h3 className="mb-4 text-2xl font-bold leading-tight text-white sm:text-3xl">
+                {review.headline}
+              </h3>
+
+              {/* Review text */}
+              <p className="text-sm leading-7 text-white/60">
+                {expanded || review.text.length <= 180
+                  ? review.text
+                  : `${review.text.slice(0, 180)}…`}
+              </p>
+
+              {review.text.length > 180 && (
+                <button
+                  type="button"
+                  onClick={() => setExpanded((e) => !e)}
+                  className="mt-3 text-xs font-semibold text-accent hover:underline"
+                >
+                  {expanded ? "Show less" : "Read More →"}
+                </button>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Navigation */}
+        <div className="mt-10 flex flex-col items-center gap-6">
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              aria-label="Previous review"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/50 transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <div className="flex gap-2">
+              {reviews.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => { setActive(i); setExpanded(false); }}
+                  aria-label={`Go to review ${i + 1}`}
+                  className={`rounded-full transition-all duration-300 ${
+                    i === active ? "h-2 w-6 bg-accent" : "h-2 w-2 bg-white/20 hover:bg-white/40"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate(1)}
+              aria-label="Next review"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/50 transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Reviewer avatar row */}
+          <div className="flex items-center gap-3">
+            {reviews.map((r, i) => (
+              <button
+                key={r.name}
+                type="button"
+                onClick={() => { setActive(i); setExpanded(false); }}
+                title={r.name}
+                className={`flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white transition-all duration-300 ${
+                  i === active
+                    ? "scale-110 ring-2 ring-accent ring-offset-2 ring-offset-black"
+                    : "opacity-40 hover:opacity-70"
+                }`}
+                style={{ background: "linear-gradient(135deg, #ed2830 0%, #7f1d1d 100%)" }}
+              >
+                {r.initials}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -971,6 +1196,9 @@ export default function AeoAgencyInIndiaPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* ── Reviews ──────────────────────────────────────────────────────────── */}
+      <ReviewsSection />
 
       {/* ── Pricing ──────────────────────────────────────────────────────────── */}
       <section className="w-full bg-white py-14 sm:py-20">
