@@ -18,15 +18,16 @@ export async function generateMetadata({
 
   if (!post) return { title: "Post Not Found" };
 
-  const title = { absolute: post.title };
+  const title = { absolute: post.metaTitle ?? post.title };
+  const description = post.metaDescription ?? post.excerpt;
 
   return {
     title,
-    description: post.excerpt,
+    description,
     alternates: { canonical: `https://www.sarvopaya.com/${post.slug}` },
     openGraph: {
       title,
-      description: post.excerpt,
+      description,
       url: `https://www.sarvopaya.com/${post.slug}`,
       type: "article",
       ...(post.image && {
@@ -36,7 +37,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title,
-      description: post.excerpt,
+      description,
       ...(post.image && { images: [`https://www.sarvopaya.com${post.image}`] }),
     },
   };

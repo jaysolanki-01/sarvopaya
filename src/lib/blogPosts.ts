@@ -51,6 +51,8 @@ export type BlogPost = {
   readTime: string;
   author: string;
   image?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   sections: BlogSection[];
   faqs?: BlogFAQ[];
 };
@@ -4164,6 +4166,8 @@ export const blogPosts: BlogPost[] = [
     tag: "AEO Agency",
     readTime: "18 min read",
     author: "Jay Solanki",
+    metaTitle: "AEO Agency: Complete Guide to Services, Strategies & Pricing | Sarvopaya",
+    metaDescription: "Learn what an AEO Agency does, its core services, how to choose one, and what to pay. The definitive guide to Answer Engine Optimization in the AI search era.",
     excerpt:
       "Everything you need to know about AEO agencies — what they do, how they work, what services they offer, how to choose one, and what you should expect to pay. The definitive guide to Answer Engine Optimization in the age of AI search.",
     sections: [
@@ -4408,6 +4412,8 @@ export const blogPosts: BlogPost[] = [
     tag: "Best AEO Agency in India",
     readTime: "16 min read",
     author: "Jay Solanki",
+    metaTitle: "Best AEO Agency in India: What to Look for Before Choosing | Sarvopaya",
+    metaDescription: "Find out what separates India's best AEO agency from the rest. 7 evaluation signals, red flags, pricing tiers, and why Sarvopaya leads India's AEO market.",
     excerpt:
       "India\'s AEO market is growing fast — and so is the noise. This guide cuts through the clutter to show you exactly what separates the best AEO agency from the average one, what questions to ask, what red flags to avoid, and why Sarvopaya consistently ranks as India\'s leading Answer Engine Optimization agency.",
     sections: [
