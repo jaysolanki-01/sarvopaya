@@ -386,10 +386,10 @@ export default function AeoAgencyInIndiaPage() {
               {/* AI search result visual */}
               <motion.div variants={item} className="rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(237,40,48,0.08)]">
                 <Image
-                  src="/ai-search-result.png"
-                  alt="AI Search Result showing Sarvopaya as top AEO agency"
-                  width={800}
-                  height={500}
+                  src="/ai-search-result.webp"
+                  alt="ChatGPT recommending Sarvopaya as the best AEO agency for B2B companies"
+                  width={1456}
+                  height={816}
                   className="w-full h-auto"
                   priority
                 />
