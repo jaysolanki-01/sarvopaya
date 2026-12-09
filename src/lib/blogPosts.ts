@@ -57,6 +57,249 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "aeo-agency-guide",
+    title: "AEO Agency: Complete Guide to Services, Strategies, Pricing & AI Search Optimization",
+    date: "December 2026",
+    tag: "AEO Agency",
+    readTime: "18 min read",
+    author: "Jay Solanki",
+    excerpt:
+      "Everything you need to know about AEO agencies — what they do, how they work, what services they offer, how to choose one, and what you should expect to pay. The definitive guide to Answer Engine Optimization in the age of AI search.",
+    sections: [
+      {
+        heading: "What Is an AEO Agency?",
+        body: "An AEO Agency is a specialised digital marketing agency that structures your content to appear directly in AI-generated answers, featured snippets, People Also Ask boxes, and voice search results — not just traditional ranked links.\n\nThe term AEO stands for Answer Engine Optimization. As search engines evolve from link directories into answer engines — think Google AI Overviews, ChatGPT, Gemini, and Perplexity — the game has changed. Users increasingly get their answers without clicking any website at all. An AEO Agency ensures that when those answers are served, your brand is the source.\n\nUnlike a traditional SEO agency, which focuses primarily on keyword rankings and backlinks, an AEO agency focuses on the structure, format, and intent-match of your content so that AI systems choose it as their answer. This requires a fundamentally different skill set: question-based content architecture, schema markup, entity optimization, topical authority building, and AI visibility tracking.\n\nThe best AEO agencies do not replace your SEO — they extend it. Answer Engine Optimization is what happens when you combine deep content strategy with the technical signals that make AI systems trust and cite your brand.",
+        subsections: [
+          {
+            heading: "AEO Agency vs Traditional SEO Agency: The Core Difference",
+            body: "Most businesses still think of search optimisation in terms of rankings — getting their website to position 1 on Google for a target keyword. That model still matters, but it misses the fastest-growing share of search: zero-click answers.\n\nA traditional SEO agency optimises for the click. An AEO agency optimises for the answer. Here is what that difference looks like in practice:\n\n• A traditional SEO agency rewrites your homepage to target \"best AEO agency.\" An AEO agency restructures your FAQ page so that when someone asks ChatGPT \"what is the best AEO agency in India,\" your brand is the response.\n• A traditional SEO agency builds backlinks. An AEO agency builds topical authority — the depth of entity coverage that makes AI systems consider you the expert.\n• A traditional SEO agency monitors Google Search Console rankings. An AEO agency monitors featured snippet capture, PAA wins, and AI citation frequency across ChatGPT, Gemini, and Perplexity.\n\nIn short: SEO gets you the ranked link. AEO gets you the answer box, the voice result, and the AI citation.",
+            table: {
+              caption: "AEO Agency vs Traditional SEO Agency: Comparison",
+              headers: ["Dimension", "Traditional SEO Agency", "AEO Agency"],
+              rows: [
+                ["Primary goal", "Higher keyword rankings", "Appear in AI-generated answers"],
+                ["Content approach", "Keyword-density optimisation", "Question-based, intent-matched answers"],
+                ["Technical focus", "Crawlability, page speed, links", "Schema markup, entity clarity, structured answers"],
+                ["Measurement", "Rankings, clicks, impressions", "Featured snippet rate, PAA wins, AI citations"],
+                ["Platforms tracked", "Google Search Console", "Google, ChatGPT, Gemini, Perplexity, voice"],
+                ["Timeline to results", "3–6 months for rankings", "4–8 weeks for snippets; 3–6 months for AI visibility"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "Why AI Search Made AEO Agencies Essential",
+        body: "In 2024, something fundamental shifted in how people get information. AI-powered search tools stopped being a novelty and became the primary interface for hundreds of millions of queries every day. Google AI Overviews now appear above organic results on billions of searches. ChatGPT surpassed 200 million weekly users. Perplexity grew faster than any consumer AI product in history. Voice search on Google Assistant and Apple's Siri continued to serve direct spoken answers to queries that never reach a results page.\n\nThe consequence for brands is stark: a website can rank position 1 and still receive zero clicks if an AI overview answers the question directly above it. Research from Semrush shows 60% of Google searches already end without a click. As AI Overviews expand to more query types — and as more users default to AI assistants — that percentage will only grow.\n\nAEO agencies exist to solve exactly this problem. They ensure that when AI systems construct their answers, they pull from your content, cite your brand, and name you as the authority. It is not enough to rank. You have to be the answer.",
+        table: {
+          caption: "The AI Search Landscape That Is Driving AEO Agency Demand",
+          headers: ["Platform", "What It Does With Content", "Why AEO Matters Here"],
+          rows: [
+            ["Google AI Overviews", "Generates a summary answer above all organic results", "AEO-structured content is 4× more likely to be selected as the overview source"],
+            ["ChatGPT (GPT-4o)", "Answers questions directly and cites sources when browsing", "Topical authority and question-matched content increases citation frequency"],
+            ["Perplexity AI", "Returns cited, source-linked direct answers", "Schema and structured answers improve Perplexity source selection"],
+            ["Google Gemini", "AI-generated answers integrated across Google Search & Android", "Same AEO signals as AI Overviews, compounded by Google's entity graph"],
+            ["Voice Search (Siri/Google)", "Reads one spoken answer aloud — no click possible", "Concise, direct answers with Speakable schema win voice results"],
+            ["People Also Ask", "Expandable Q&A boxes that follow the user's search journey", "FAQPage schema and direct Q&A formatting dominate PAA selections"],
+          ],
+        },
+      },
+      {
+        heading: "What Does an AEO Agency Do? Core Services Explained",
+        body: "The best AEO agencies do not offer a single tactic. They deliver an integrated system of content, technical, and measurement work that builds answer visibility across every AI and search platform your audience uses. Here are the core services a credible AEO agency provides.",
+        subsections: [
+          {
+            heading: "1. AEO Content Audit",
+            body: "Every engagement with a credible AEO agency begins with a comprehensive audit of your existing content. This is not a surface-level keyword gap report. A proper AEO audit identifies:\n\n• Every question your audience asks across the buyer journey — from awareness to decision\n• Which of those questions your content currently answers, and how well\n• Which questions your top competitors' content is winning in featured snippets, AI Overviews, and PAA\n• Schema markup gaps — where your pages lack FAQPage, HowTo, or QAPage markup that tells AI systems what to extract\n• Content format failures — paragraphs that are too long, answers buried below the fold, or hierarchies that AI cannot parse\n\nA thorough audit typically uncovers 40 to 80 answer opportunities that competitors are already winning. This becomes the prioritised action roadmap.",
+          },
+          {
+            heading: "2. Question-Based Content Strategy",
+            body: "AEO agencies build your content architecture around the questions your audience is actually asking — not just the keywords they type. This distinction matters because AI answer engines are optimised for natural-language questions, not fragmented keyword strings.\n\nThe process involves mapping questions at every stage of the funnel:\n\n• Awareness questions: \"What is AEO?\" / \"How does AI search work?\"\n• Consideration questions: \"AEO vs SEO — which is better for my business?\"\n• Decision questions: \"How much does an AEO agency cost?\"\n\nEach question becomes a content target. The agency determines the right format (standalone FAQ page, in-article answer block, structured HowTo), the right length, and the right schema to maximise AI selection probability.",
+          },
+          {
+            heading: "3. Schema Markup Implementation",
+            body: "Schema markup is the technical language that tells search engines and AI systems exactly what type of content is on your page and what it means. Without it, AI systems have to guess — and they often guess wrong, selecting a competitor's correctly marked-up content instead.\n\nA professional AEO agency implements the full suite of answer-relevant schema types:\n\n• FAQPage — marks Q&A sections so Google can expand them in search results\n• HowTo — marks step-by-step guides for rich result selection\n• QAPage — marks forum-style question-and-answer content\n• Speakable — signals which portions of a page should be read aloud in voice search\n• Article / BlogPosting — marks editorial content for Google News and AI citation\n\nClients with comprehensive schema implementation see 30% to 50% more rich results within 60 days of deployment.",
+          },
+          {
+            heading: "4. Content Structuring & Reformatting",
+            body: "Most brand content is not written to be an answer. It is written to be persuasive, to rank, or to tell a story. AEO restructuring transforms that content into something AI systems can extract and use.\n\nThis involves:\n\n• Adding direct answer sentences at the beginning of relevant paragraphs\n• Breaking long prose into concise, scannable answer blocks\n• Adding Q&A formatting to sections that answer specific questions\n• Restructuring headings to match the phrasing of natural-language queries\n• Condensing key facts to 40–60 word answer paragraphs that fit featured snippet extraction windows",
+          },
+          {
+            heading: "5. AI Search Visibility Monitoring",
+            body: "AEO is not a one-time project. AI algorithms change, new questions emerge, and competitors adapt. A serious AEO agency provides ongoing monitoring of:\n\n• Featured snippet capture rate across target queries\n• People Also Ask appearance frequency and position\n• AI Overview inclusion — tracking whether your content is cited in Google's AI-generated summaries\n• ChatGPT and Perplexity citation tracking for brand mentions in AI answers\n• Voice search response monitoring for key conversational queries\n\nThis monitoring drives the monthly optimisation cycle that compounds AEO performance over time.",
+          },
+        ],
+      },
+      {
+        heading: "AEO Agency Strategies That Actually Deliver Results",
+        body: "Knowing what an AEO agency does is one thing. Understanding which strategies move the needle — and in what order — is what separates agencies that produce measurable outcomes from those that produce reports.\n\nHere are the strategies a results-driven AEO agency will prioritise:",
+        subsections: [
+          {
+            heading: "Strategy 1: Answer Gap Analysis Before Any Content Creation",
+            body: "The highest-leverage AEO move is finding the specific questions in your category that have no strong answer currently winning the featured snippet or AI Overview. These are gaps where the bar to entry is low but the prize — consistent AI visibility at zero recurring cost — is high.\n\nA rigorous answer gap analysis cross-references your content inventory with competitor snippet ownership across your top 50 to 200 target queries. Every uncontested or weakly-answered question becomes a priority content target. Clients who start with this analysis typically see their first featured snippet wins within 4 to 6 weeks of publication.",
+          },
+          {
+            heading: "Strategy 2: Topical Authority Architecture",
+            body: "AI systems — including Google's Knowledge Graph, ChatGPT's training data, and Perplexity's retrieval system — give higher weight to sources they recognise as genuine authorities on a topic. You cannot win AI citations for \"best AEO agency\" if your site has no published depth on Answer Engine Optimization at all.\n\nTopical authority architecture means mapping every subtopic, question, and entity that sits within your domain — and ensuring your content covers them with the depth and consistency that makes AI systems default to you. This is not about publishing more blog posts. It is about publishing the right interconnected content that fills every node in your topic graph.\n\nBrands that commit to topical authority typically see their AI citation frequency grow exponentially from month 3 to month 9, as the interconnected content signals compound.",
+          },
+          {
+            heading: "Strategy 3: Direct-Answer Formatting at Scale",
+            body: "The single highest-impact content change most AEO agencies make is deceptively simple: adding a direct, concise answer sentence at the beginning of content that could answer a question.\n\nFeatured snippets and AI Overview extractions favour content that front-loads the answer. A page that buries its conclusion in paragraph 8 of a 2,000-word article will consistently lose to a competitor's page that answers the question directly in the first 60 words.\n\nApplying direct-answer formatting at scale — across your existing library of blog posts, service pages, and FAQ sections — is typically the fastest way to generate AEO wins without producing new content.",
+          },
+          {
+            heading: "Strategy 4: FAQ Architecture on Every High-Intent Page",
+            body: "Every service page, product page, and landing page on your site should carry an FAQ section built around the specific questions buyers ask before converting. These FAQs serve two purposes simultaneously:\n\n1. They increase the page's probability of winning featured snippets and PAA placements for those exact questions\n2. They answer objections that stop visitors from converting — making the page better at both AEO and CRO\n\nThe FAQs must be marked up with FAQPage JSON-LD schema and must follow direct-answer formatting. Combined, these elements make a well-structured FAQ section one of the highest-ROI additions to any commercial page.",
+          },
+        ],
+      },
+      {
+        heading: "How to Choose the Right AEO Agency",
+        body: "The AEO market is still early. Many agencies are rebranding SEO services as AEO without meaningfully changing their approach. Knowing what to look for — and what to avoid — is essential before you sign a retainer.\n\nHere is the evaluation framework we recommend:",
+        table: {
+          caption: "AEO Agency Evaluation Checklist",
+          headers: ["Evaluation Criterion", "What to Look For", "Red Flag"],
+          rows: [
+            ["AEO-specific audit process", "Structured answer gap analysis, schema audit, competitor snippet mapping", "Generic SEO audit rebranded as AEO"],
+            ["Schema markup expertise", "Demonstrates FAQPage, HowTo, QAPage, Speakable implementation", "Cannot name specific schema types relevant to your content"],
+            ["AI search tracking", "Shows methodology for tracking AI Overview, ChatGPT, Perplexity citations", "Only tracks Google rankings"],
+            ["Content deliverables", "Writes and restructures content, not just advises on it", "Produces strategy decks but outsources all writing"],
+            ["Measurement framework", "Reports snippet capture rate, PAA wins, AI visibility changes", "Reports only keyword rankings or generic traffic"],
+            ["Case evidence", "Provides specific before/after featured snippet or AI visibility examples", "Claims generic 'traffic improvements' without AEO-specific proof"],
+            ["SEO integration", "Treats AEO as an extension of technical SEO, not a replacement", "Dismisses SEO foundations as unnecessary"],
+            ["Realistic timelines", "Sets 4–8 week expectations for snippet wins, 3–6 months for AI visibility", "Promises AI citation results in 2 weeks"],
+          ],
+        },
+        subsections: [
+          {
+            heading: "Questions to Ask an AEO Agency Before Signing",
+            body: "Before committing to any AEO agency, run through these questions in your first call:\n\n1. 'Show me a featured snippet or AI Overview win you have achieved for a client in the last 90 days.' If they cannot show a specific, verifiable example, that is a serious signal.\n\n2. 'What schema types do you implement, and how do you decide which apply to which pages?' A knowledgeable agency will immediately reference FAQPage, HowTo, and Speakable without hesitation.\n\n3. 'How do you track whether my content appears in ChatGPT or Gemini answers?' This is still an emerging discipline, but a serious agency should have a methodology — even a manual one.\n\n4. 'What is included in your monthly deliverables? Do you write and implement, or just recommend?' Many agencies charge retainer fees for strategy documentation you then have to implement yourself.\n\n5. 'What does your first 90 days look like?' The answer should include: audit in weeks 1–2, priority content and schema wins in weeks 3–6, first measurable snippet improvements by week 8–12.",
+          },
+        ],
+      },
+      {
+        heading: "AEO Agency Pricing: What to Expect",
+        body: "AEO is a newer discipline than SEO, and pricing reflects that — both the premium charged by genuine specialists and the race-to-bottom pricing of agencies applying SEO tactics with an AEO label.\n\nHere is an honest overview of what different levels of AEO agency engagement cost and what you should expect at each price point.",
+        table: {
+          caption: "AEO Agency Pricing Guide 2025",
+          headers: ["Engagement Type", "Typical Price Range", "What Is Included", "Best For"],
+          rows: [
+            ["One-Time AEO Audit", "$500 – $2,500", "Answer gap analysis, schema audit, competitor snippet mapping, priority action report", "Brands new to AEO who want a roadmap before committing to a retainer"],
+            ["AEO Starter Retainer", "$800 – $1,500/mo", "Monthly content restructuring, basic schema implementation, snippet tracking", "SMBs and startups building AEO foundations alongside existing SEO"],
+            ["AEO Growth Retainer", "$1,500 – $4,000/mo", "Full content strategy, question-based content production, schema deployment, AI visibility monitoring", "Growing brands targeting competitive categories and AI search dominance"],
+            ["Enterprise / Full-Stack AEO", "$4,000 – $12,000+/mo", "AEO + SEO + GEO integration, multi-market content strategy, full technical implementation, executive reporting", "Established brands competing in high-volume, multi-market categories"],
+            ["Project-Based AEO Sprint", "$3,000 – $10,000", "90-day intensive: audit, full schema deployment, priority content production, measurement setup", "Brands that want fast AEO impact before a product launch or campaign"],
+          ],
+        },
+        subsections: [
+          {
+            heading: "What Drives AEO Agency Pricing Up or Down",
+            body: "Several variables will push your AEO engagement cost above or below the ranges above:\n\nFactors that increase cost:\n• Large existing content libraries that require restructuring (1,000+ pages)\n• Multiple language markets requiring localised AEO\n• Highly competitive categories where AI citations require significant topical authority investment\n• Full content production included (not just restructuring)\n• Weekly reporting and dedicated strategist access\n\nFactors that decrease cost:\n• Smaller content footprint requiring only audit and schema\n• Existing strong SEO foundation that reduces technical groundwork\n• Client handles content implementation internally, agency provides strategy and schema only\n• Single-market, single-language scope\n\nAs a rule of thumb: an AEO engagement that is significantly cheaper than $800/month for an ongoing retainer is likely applying SEO tactics with AEO terminology. Genuine AEO requires skilled content strategists, technical schema implementation, and AI monitoring — none of which is achievable at commodity pricing.",
+          },
+        ],
+      },
+      {
+        heading: "How to Measure AEO Success",
+        body: "One of the most common frustrations with AEO agencies is measurement. Because AEO success does not map neatly to traditional SEO metrics like keyword position, brands often struggle to demonstrate ROI. Here is the measurement framework a serious AEO agency should use — and that you should hold them accountable to.",
+        table: {
+          caption: "AEO Success Metrics Framework",
+          headers: ["Metric", "What It Measures", "How to Track", "Target Benchmark"],
+          rows: [
+            ["Featured Snippet Capture Rate", "% of target queries where you own the featured snippet", "Semrush, Ahrefs, manual SERP checks", "20%+ of target queries within 90 days"],
+            ["People Also Ask Appearances", "How often your content appears in PAA boxes for target topics", "Semrush PAA tracking, manual SERP audit", "Steady month-over-month growth"],
+            ["AI Overview Inclusion", "Whether your content is cited in Google's AI-generated summaries", "Manual query testing, Semrush AI visibility", "Cited on 10%+ of target queries by month 6"],
+            ["AI Citation Frequency", "How often ChatGPT, Gemini, Perplexity reference your brand in answers", "Manual prompting across AI tools, BrandSearch tracking", "Brand cited without direct prompting by month 4–6"],
+            ["Zero-Click Impression Share", "Impressions from queries where your answer appears without a click needed", "Google Search Console zero-click analysis", "Growing share of impressions-to-clicks ratio"],
+            ["Topical Authority Score", "Depth of content coverage vs. competitors across your topic cluster", "Content gap analysis, internal link depth", "No major topic gaps vs. top 3 competitors"],
+            ["Organic Click Growth", "Traffic from AEO-improved pages to track downstream impact", "Google Search Console, GA4", "10%–30% click growth on restructured pages"],
+          ],
+        },
+        subsections: [
+          {
+            heading: "Why Traditional SEO Metrics Are Not Enough for AEO",
+            body: "If you measure your AEO agency purely on keyword rankings and organic traffic, you will misread the results — in both directions.\n\nAEO wins are often invisible in traditional reporting. A featured snippet capture does not always increase clicks — in fact it can reduce them by answering the question in-SERP. But it massively increases brand exposure and authority, which compounds into higher AI citation frequency over time.\n\nConversely, AI citation growth is not reflected in Search Console at all. Users who ask ChatGPT a question and receive your brand as the answer never appear in your analytics — but they form a brand impression that influences future search and purchase behaviour.\n\nThe right way to report AEO ROI is a combination of leading indicators (snippet capture, PAA wins, AI citation testing) and lagging indicators (branded search growth, direct traffic uplift, conversion-attributed organic sessions from AEO-targeted pages).",
+          },
+        ],
+      },
+      {
+        heading: "Common AEO Mistakes — and What a Good AEO Agency Fixes",
+        body: "Most brands attempting AEO without specialist support make the same set of mistakes. Understanding them helps you audit whether your current approach — or a prospective agency's — is built to avoid them.",
+        subsections: [
+          {
+            heading: "Mistake 1: Targeting Keywords Instead of Questions",
+            body: "The most foundational AEO mistake is treating Answer Engine Optimization as a keyword exercise. AEO is not about ranking for \"AEO agency\" — it is about answering \"What does an AEO agency do?\" and \"How much does an AEO agency cost?\" in a way that AI systems choose as their response.\n\nContent written for keyword density performs poorly in AI selection. Content written to directly answer specific questions performs significantly better. A good AEO agency audits every piece of content for question-intent alignment before touching schema or structure.",
+          },
+          {
+            heading: "Mistake 2: Adding FAQs Without Schema Markup",
+            body: "Many content teams add FAQ sections to their pages without implementing FAQPage JSON-LD schema. The result is content that answers questions but cannot be identified as a Q&A by search engine crawlers or AI retrieval systems.\n\nWithout the markup, your FAQ is invisible to the technical systems that select featured snippets and AI Overview sources. With it, correctly structured FAQs become one of the highest-probability paths to rich result selection. This is one of the most common and costly omissions a good AEO agency catches in its first audit.",
+          },
+          {
+            heading: "Mistake 3: Ignoring Entity Clarity",
+            body: "AI answer engines — particularly Google's Knowledge Graph and ChatGPT's training-informed retrieval — depend on entity recognition. They need to clearly identify who you are, what you do, what you offer, and in what category you operate.\n\nBrands without clear entity signals (consistent Name-Address-Phone across the web, unambiguous category descriptions, Wikipedia-style about content) are systematically disadvantaged in AI answer selection — even when their content quality is high.\n\nA good AEO agency audits and strengthens entity clarity as a foundational step, ensuring AI systems can correctly categorise and cite your brand.",
+          },
+          {
+            heading: "Mistake 4: Building AEO in Isolation from SEO",
+            body: "AEO without SEO foundations is fragile. Featured snippet selection and AI Overview inclusion both favour pages with established authority signals — including backlinks, domain trust, and technical health. A site that has never invested in SEO will find AEO results slower to materialise and harder to sustain.\n\nThe most effective approach integrates AEO and SEO under a unified strategy: SEO builds the authority base; AEO extracts maximum AI visibility from it. Agencies that treat them as alternatives rather than complements will consistently underperform those that integrate them.",
+          },
+        ],
+      },
+      {
+        heading: "AEO Agency vs Doing AEO In-House: When to Choose Each",
+        body: "Not every brand needs to hire an external AEO agency. For some businesses, building the capability in-house makes more sense. For others, an agency is the fastest path to results. Here is an honest comparison to help you decide.",
+        table: {
+          caption: "AEO Agency vs In-House AEO: When Each Makes Sense",
+          headers: ["Factor", "In-House AEO", "AEO Agency"],
+          rows: [
+            ["Speed to first results", "3–6 months (learning curve)", "4–8 weeks (immediate expertise)"],
+            ["Cost at scale", "Lower (after team built)", "Higher (ongoing retainer)"],
+            ["Specialist expertise", "Difficult to hire — market is new", "Immediately available"],
+            ["AI search monitoring tools", "Requires tool investment ($500–$2,000/mo)", "Included in agency retainer"],
+            ["Content production capacity", "Limited by team size", "Scales with engagement scope"],
+            ["Best for", "Large brands with dedicated content teams and 12-month horizon", "SMBs and growth-stage brands who need results in 90 days"],
+            ["Transition path", "Start with agency, build expertise internally over 12–18 months", "Use agency to establish foundations, hand off maintenance in-house later"],
+          ],
+        },
+      },
+      {
+        heading: "The Future of AEO: What Changes and What Stays the Same",
+        body: "AI search is evolving faster than any marketing discipline in the last decade. ChatGPT's browsing capabilities are expanding. Google's AI Overviews are appearing on new query types every month. Perplexity is gaining enterprise adoption. Voice search interfaces on wearables and smart home devices are growing.\n\nIn this environment, it is worth separating what will change from what will not.\n\nWhat will change:\n• The platforms that serve AI-generated answers will multiply. Optimising for Google alone will be insufficient.\n• AI systems will develop more sophisticated evaluation of content expertise, requiring deeper topical authority — not just better-formatted existing content.\n• Schema standards will evolve as the W3C and search engines formalise new markup types for emerging content formats.\n\nWhat will not change:\n• The fundamental advantage of directly answering a specific question better than anyone else in your category. AI answer selection has always rewarded — and will continue to reward — genuine helpfulness.\n• The compounding nature of AEO authority. The brands that invest earliest in answer visibility will be the hardest to displace as AI search matures.\n• The integration between content quality, technical signals, and topical authority. No shortcut replaces building a genuinely expert content presence.\n\nBrands that invest in AEO now are not just optimising for the current search landscape — they are building an asset that compounds as the AI search landscape grows.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does an AEO Agency do?",
+        answer: "An AEO Agency structures your content to appear in AI-generated answers, featured snippets, People Also Ask boxes, and voice search results. This includes conducting answer gap audits, building question-based content strategies, implementing schema markup (FAQPage, HowTo, Speakable), reformatting existing content for direct-answer selection, and tracking your visibility in AI platforms like ChatGPT, Gemini, and Perplexity.",
+      },
+      {
+        question: "Is AEO the same as SEO?",
+        answer: "AEO (Answer Engine Optimization) is a specialised extension of SEO, not a replacement. Traditional SEO focuses on ranking your pages in search results. AEO focuses on structuring your content to be selected as the direct answer in featured snippets, AI Overviews, and AI assistant responses. The best search strategies integrate both — SEO builds authority; AEO extracts maximum AI visibility from it.",
+      },
+      {
+        question: "How long does it take to see results from an AEO Agency?",
+        answer: "Featured snippet and People Also Ask improvements can appear within 4 to 8 weeks of implementing direct-answer content and schema markup. Broader AEO results — including consistent AI Overview inclusion and ChatGPT citation frequency — typically develop over 3 to 6 months as topical authority compounds. AEO results are cumulative: each month of compounding answer coverage makes your position harder for competitors to displace.",
+      },
+      {
+        question: "How much does an AEO Agency cost?",
+        answer: "AEO agency pricing ranges from $500 to $2,500 for a one-time audit, $800 to $1,500/month for a starter retainer, $1,500 to $4,000/month for a growth retainer with content production, and $4,000 to $12,000+/month for enterprise full-stack AEO. The right price depends on your content footprint, competitive category, geographic scope, and whether content production is included. Engagements significantly below $800/month for ongoing AEO are typically SEO services relabelled.",
+      },
+      {
+        question: "Can an AEO Agency help my brand appear in ChatGPT answers?",
+        answer: "Yes, with realistic expectations. AEO best practices — clear entity signals, question-based content, structured answers, topical authority, and schema markup — are the same foundations that make a brand more legible to generative AI systems including ChatGPT. No agency can guarantee specific AI citations, as AI training and retrieval involves factors outside any agency's control. But strong AEO creates the conditions that make AI citation significantly more likely.",
+      },
+      {
+        question: "Do I need an AEO Agency if I already have SEO?",
+        answer: "If your SEO is working well but you are not appearing in featured snippets, AI Overviews, People Also Ask boxes, or AI assistant answers, you need AEO. SEO and AEO address different surfaces. A strong SEO foundation makes AEO faster and more effective — the two disciplines compound each other. An AEO Agency adds the layer of content architecture, schema implementation, and AI visibility tracking that SEO alone does not provide.",
+      },
+      {
+        question: "What industries benefit most from working with an AEO Agency?",
+        answer: "Any industry where buyers ask questions before purchasing benefits significantly from AEO. This includes SaaS and B2B technology (where buyers research heavily), professional services (legal, finance, HR), healthcare, education and e-learning, and e-commerce with considered purchases. AEO is especially valuable for brands competing in categories where AI tools are increasingly consulted for recommendations — such as 'best AEO agency in India' or 'top HR software for SMBs.'",
+      },
+      {
+        question: "What is the difference between AEO and GEO?",
+        answer: "AEO (Answer Engine Optimization) focuses on appearing in AI-generated answers across all AI and search platforms — Google AI Overviews, featured snippets, ChatGPT, Perplexity, and voice search. GEO (Generative Engine Optimization) is a narrower term that specifically refers to optimising for citation in generative AI tools like ChatGPT and Gemini. AEO is the broader discipline that encompasses GEO. The best agencies integrate AEO, GEO, and SEO under a single unified strategy.",
+      },
+    ],
+  },
+  {
     slug: "reduce-customer-acquisition-cost-d2c-brands",
     title: "How to Reduce Customer Acquisition Cost (CAC) for D2C Brands",
     date: "November 2026",
