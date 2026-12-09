@@ -230,6 +230,7 @@ export default function RootLayout({
 
         {/* Google Ads — conversion tracking */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18621153647" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-TK4DPRQZ" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
