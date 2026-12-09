@@ -316,7 +316,7 @@ export default function AeoAgencyInIndiaPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "Answer Engine Optimization Agency",
+            name: "AEO Agency in India — Answer Engine Optimization",
             provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
             description:
               "Answer Engine Optimization services for global brands. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
@@ -363,7 +363,7 @@ export default function AeoAgencyInIndiaPage() {
             >
               <div>
                 <motion.div variants={item}>
-                  <SectionLabel dark>Answer Engine Optimization Agency</SectionLabel>
+                  <SectionLabel dark>AEO Agency in India</SectionLabel>
                 </motion.div>
                 <motion.h1
                   variants={item}
@@ -378,8 +378,8 @@ export default function AeoAgencyInIndiaPage() {
                   className="mt-6 text-base leading-7 text-white/60 sm:text-lg"
                 >
                   Search has changed. 60% of queries now end without a click, answered directly by
-                  Google AI Overviews, ChatGPT, Gemini, and Perplexity. AEO is the next layer of SEO:
-                  we structure your content so your brand is the answer.
+                  Google AI Overviews, ChatGPT, Gemini, and Perplexity. As a specialised AEO Agency,
+                  we structure your content so your brand is the answer — on every AI platform, every time.
                 </motion.p>
               </div>
 
@@ -761,7 +761,7 @@ export default function AeoAgencyInIndiaPage() {
               variants={item}
               className="mt-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
             >
-              An AEO agency that
+              An AEO Agency in India that
               <br />
               <span className="text-accent">builds, not just advises.</span>
             </motion.h2>
@@ -1089,8 +1089,9 @@ export default function AeoAgencyInIndiaPage() {
                 <span className="text-accent">AEO, answered.</span>
               </motion.h2>
               <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
-                Still not sure if AEO is right for your business? Talk to our strategists: we'll audit
-                your current content and show you exactly where you're missing answer opportunities.
+                Still not sure if working with an AEO Agency is right for your business? Talk to our
+                strategists: we'll audit your current content and show you exactly where you're missing
+                answer opportunities.
               </motion.p>
               <motion.div variants={item} className="mt-8">
                 <CTAButton href="/contact" variant="primary" size="lg">
