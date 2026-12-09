@@ -147,6 +147,7 @@ const reviews = [
     name: "Christopher Gun",
     role: "Head of Marketing, SaaS Platform",
     initials: "CG",
+    image: "https://i.pravatar.cc/80?img=11",
     headline: "Incredible AI search results",
     text: "Sarvopaya completely transformed how our brand appears in AI search. Within 60 days, we were showing up in Google AI Overviews for queries our competitors owned for years. The ROI has been remarkable.",
   },
@@ -154,6 +155,7 @@ const reviews = [
     name: "Cristiano Andres",
     role: "CEO, B2B Technology",
     initials: "CA",
+    image: "https://i.pravatar.cc/80?img=15",
     headline: "Eye-opening AEO audit",
     text: "Their AEO audit was eye-opening. We had no idea how many answer opportunities we were leaving on the table. The team at Sarvopaya is thorough, strategic, and delivers real results.",
   },
@@ -161,6 +163,7 @@ const reviews = [
     name: "James Nolan",
     role: "Director of Digital, Enterprise Brand",
     initials: "JN",
+    image: "https://i.pravatar.cc/80?img=68",
     headline: "Amazing Work!",
     text: "We partnered with Sarvopaya for our AEO strategy and the results exceeded every expectation. Our content now appears in ChatGPT answers, Google AI Overviews, and voice search results. The team's depth of knowledge in answer engine optimization is unmatched — they don't just advise, they implement and deliver.",
   },
@@ -168,6 +171,7 @@ const reviews = [
     name: "Robart Senior",
     role: "Founder, E-commerce Brand",
     initials: "RS",
+    image: "https://i.pravatar.cc/80?img=52",
     headline: "Measurable results fast",
     text: "The structured content approach Sarvopaya brought to our website made a measurable difference. Featured snippets, PAA appearances, and AI citations all improved within 90 days.",
   },
@@ -175,6 +179,7 @@ const reviews = [
     name: "Rock Philphod",
     role: "VP Marketing, Healthcare Tech",
     initials: "RP",
+    image: "https://i.pravatar.cc/80?img=57",
     headline: "Best search investment",
     text: "Best investment we made in search this year. Sarvopaya understands AEO at a level that most agencies don't even know exists. Our brand authority in AI search is at an all-time high.",
   },
@@ -289,7 +294,13 @@ function ReviewsSection() {
         </motion.div>
 
         {/* Stacked card area */}
-        <div className="relative mx-auto max-w-2xl pt-8">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="relative mx-auto max-w-2xl pt-8"
+        >
           {/* Ghost cards that peek above the main card */}
           <div
             aria-hidden="true"
@@ -312,11 +323,23 @@ function ReviewsSection() {
             >
               {/* Profile row */}
               <div className="mb-6 flex items-center gap-4">
-                <div
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-lg"
-                  style={{ background: "linear-gradient(135deg, #ed2830 0%, #7f1d1d 100%)" }}
-                >
-                  {review.initials}
+                <div className="relative h-14 w-14 shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={review.image}
+                    alt={review.name}
+                    width={56}
+                    height={56}
+                    className="h-14 w-14 rounded-full object-cover ring-2 ring-white/10"
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; (e.currentTarget.nextElementSibling as HTMLElement | null)?.removeAttribute("hidden"); }}
+                  />
+                  <div
+                    hidden
+                    className="absolute inset-0 flex items-center justify-center rounded-full text-sm font-bold text-white shadow-lg"
+                    style={{ background: "linear-gradient(135deg, #ed2830 0%, #7f1d1d 100%)" }}
+                  >
+                    {review.initials}
+                  </div>
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold uppercase tracking-wider text-white">
@@ -352,10 +375,16 @@ function ReviewsSection() {
               )}
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
 
         {/* Navigation */}
-        <div className="mt-10 flex flex-col items-center gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, delay: 0.2, ease: EASE }}
+          className="mt-10 flex flex-col items-center gap-6"
+        >
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -400,18 +429,30 @@ function ReviewsSection() {
                 type="button"
                 onClick={() => { setActive(i); setExpanded(false); }}
                 title={r.name}
-                className={`flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white transition-all duration-300 ${
+                className={`relative h-10 w-10 overflow-hidden rounded-full transition-all duration-300 ${
                   i === active
                     ? "scale-110 ring-2 ring-accent ring-offset-2 ring-offset-black"
                     : "opacity-40 hover:opacity-70"
                 }`}
-                style={{ background: "linear-gradient(135deg, #ed2830 0%, #7f1d1d 100%)" }}
               >
-                {r.initials}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={r.image}
+                  alt={r.name}
+                  className="h-full w-full object-cover"
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; (e.currentTarget.nextElementSibling as HTMLElement | null)?.removeAttribute("hidden"); }}
+                />
+                <div
+                  hidden
+                  className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white"
+                  style={{ background: "linear-gradient(135deg, #ed2830 0%, #7f1d1d 100%)" }}
+                >
+                  {r.initials}
+                </div>
               </button>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
