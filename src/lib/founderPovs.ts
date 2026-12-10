@@ -21,6 +21,142 @@ export type FounderPov = {
 
 export const founderPovs: FounderPov[] = [
   {
+    slug: "optimize-website-for-ai-search",
+    title: "How to Optimise Your Website for ChatGPT, Perplexity and Google AI Overviews",
+    date: "December 2026",
+    tag: "AEO & GEO",
+    readTime: "9 min read",
+    author: "Jay Solanki",
+    excerpt:
+      "Ranking on page one of Google no longer guarantees visibility when buyers ask ChatGPT, Perplexity, or Google AI Overviews who to hire or buy from. Here is the founder-level blueprint for AI search optimization that earns direct citations.",
+    sections: [
+      {
+        heading: "Why most websites are invisible to AI search right now",
+        body: "Open ChatGPT, Perplexity, or Google right now and type the exact commercial question your best customer asks before buying from you. Not your brand name—the category question. Nine times out of ten, the websites that spent years chasing Google keyword rankings do not show up once in the generated answer.\n\nThat gap is why **AI search optimization** has moved from an experimental marketing topic to an urgent revenue priority. As I broke down in our piece on how [answer engines](/resources/founders-pov/future-of-answer-engines) are reshaping discovery, buyers no longer click through eight browser tabs to compare vendors or products. They ask an AI system to synthesize the shortlist for them.\n\nThe reason most websites stay invisible is rarely because the business lacks real expertise. It is because the website was built for human skimming and legacy keyword crawlers—heavy client-side JavaScript, vague hero headlines, buried answers, zero structured entity markup, and generic agency copy that gives a Large Language Model nothing verifiable to quote.",
+      },
+      {
+        heading: "How ChatGPT, Perplexity, and Google AI Overviews retrieve sources differently",
+        body: "Effective **AI search optimization** starts with understanding that ChatGPT, Perplexity, and Google AI Overviews do not pull information the exact same way. Each platform blends live web retrieval with its own trust signals, crawl pipelines, and citation logic.\n\nIf you optimize only for Google's traditional blue links, you might miss ChatGPT Search (which leans heavily on Bing's index, `OAI-SearchBot`, and clear entity consensus) or Perplexity (which aggressively favours fresh, structured, data-dense passages and Reddit/community validation). Conversely, if you ignore technical SEO fundamentals, Google AI Overviews will never pull your pages into its grounded synthesis layer.",
+        table: {
+          caption: "Platform Retrieval Matrix: ChatGPT vs. Perplexity vs. Google AI Overviews",
+          headers: [
+            "Platform",
+            "Primary Index & Crawlers",
+            "Strongest Citation Signals",
+            "Best Content Format",
+          ],
+          rows: [
+            [
+              "ChatGPT Search",
+              "Bing Index + OAI-SearchBot + GPTBot",
+              "Clear entity definitions, authoritative third-party mentions, Bing Webmaster coverage & brand consensus",
+              "Direct definitions, named frameworks, concise pros/cons & verified brand pages",
+            ],
+            [
+              "Perplexity AI",
+              "PerplexityBot + Live Real-Time Web Retrieval",
+              "High fact density, recent publish/update dates, original data tables & clean HTML readability",
+              "Comparison matrices, step-by-step playbooks, statistical benchmarks & FAQs",
+            ],
+            [
+              "Google AI Overviews",
+              "Googlebot + Google Search Index + Knowledge Graph",
+              "Strong technical SEO, E-E-A-T author entities, connected Schema.org JSON-LD & top-10 topical authority",
+              "Question-led H2s with 40–60 word upfront answers, structured lists & schema-backed guides",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "Step 1 to 3: Technical crawlability, entity schema, and llms.txt",
+        body: "Before touching a single headline, fix the machine-readable foundation. An AI engine cannot cite content it fails to render or disambiguate.\n\n**1. Audit `robots.txt` and server-side HTML rendering.** Many firewalls and default security rules silently block `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, or `Applebot-Extended`. Verify those retrieval bots have clean access to your public pages, and ensure critical copy renders in initial server-side HTML (such as Next.js SSR/SSG) rather than hiding behind client-side JavaScript loaders—AI fetchers rarely wait for complex hydration scripts.\n\n**2. Ship a connected Schema.org `@graph` across every core template.** Isolated JSON-LD snippets are not enough. Link your `Organization` (with `sameAs` links to LinkedIn, Instagram, YouTube, and authoritative directories) to your `Person` author schema, `Service` catalog, `Article`, `BreadcrumbList`, and `FAQPage` markup using persistent `@id` references. Also submit your XML sitemap to both Google Search Console and Bing Webmaster Tools.\n\n**3. Publish a clean `/llms.txt` brand index.** Think of `llms.txt` as a structured executive briefing written specifically for AI crawlers and agents. List your verified entity facts, core services, proprietary frameworks, quantitative case study outcomes, and canonical guide URLs in clean Markdown so models never hallucinate outdated pricing, locations, or positioning.",
+      },
+      {
+        heading: "Step 4 to 6: Structuring pages so LLMs quote your brand verbatim",
+        body: "Once crawlers can cleanly parse your site, your page copy determines whether a retrieval system skips you or cites you as the primary source. This is where true **AI search optimization** separates practitioners from content mills.\n\n**4. Use Answer-First architecture under every H2.** Open every major section with a tight 40-to-60-word direct answer that states the definition, formula, or verdict plainly—then expand into nuance, examples, and edge cases below. LLMs split long articles into semantic chunks; self-contained opening paragraphs get extracted at dramatically higher rates than rambling storytelling.\n\n**5. Replace vague claims with tables, formulas, and named frameworks.** Phrases like \"we deliver tailored solutions\" carry zero informational entropy and are ignored by generative models. Concrete numbers—benchmark ranges, cost breakdowns, conversion tables, and named methodologies tied to your brand—give answer models anchor facts they actively prefer to cite.\n\n**6. Reinforce on-site authority with off-site corroboration.** AI models cross-check what you say about yourself against what the rest of the web says about you. Pair named practitioner bylines on your website with consistent entity mentions across LinkedIn thought leadership, YouTube explainers, credible Reddit discussions, niche industry lists, and verified customer reviews.",
+        chart: {
+          title: "Relative Impact Weight of AI Search Optimization Signals",
+          subtitle: "Observed contribution to citation frequency across ChatGPT, Perplexity & Google AI Overviews in Sarvopaya audits",
+          type: "bar",
+          bars: [
+            {
+              label: "Extractive Answer Structure, Tables & Fact Density",
+              value: 92,
+              formattedValue: "Critical (30%)",
+              color: "emerald",
+              annotation: "Clear 40–60 word answers, comparison grids, and original benchmarks directly lift passage selection.",
+            },
+            {
+              label: "Technical SEO, SSR Rendering & Bot Access",
+              value: 80,
+              formattedValue: "Foundational (25%)",
+              color: "accent",
+              annotation: "Clean HTML, Bing/Google indexing, and unblocked OAI-SearchBot / PerplexityBot access.",
+            },
+            {
+              label: "Off-Site Brand Consensus & Third-Party Citations",
+              value: 74,
+              formattedValue: "High (20%)",
+              color: "accent",
+              annotation: "Independent corroboration across LinkedIn, Reddit, YouTube, press, and reviews.",
+            },
+            {
+              label: "Connected Schema.org Graph & Author E-E-A-T",
+              value: 62,
+              formattedValue: "High (15%)",
+              color: "amber",
+              annotation: "Linked Organization, Person, Service, Article, and FAQPage JSON-LD entities.",
+            },
+            {
+              label: "llms.txt Index & Content Freshness Signals",
+              value: 46,
+              formattedValue: "Supporting (10%)",
+              color: "neutral",
+              annotation: "Machine-readable brand truth and quarterly data refreshes.",
+            },
+          ],
+          insightNote:
+            "No single hack wins AI search optimization alone. Citation share compounds when crawlable technical architecture, structured entity proof, and direct answer formatting work together.",
+        },
+      },
+      {
+        heading: "The 30-day AI search optimization sprint for founders",
+        body: "You do not need a six-month website rebuild to start earning citations. Here is the exact 30-day sprint we run with ambitious founders:\n\n**Week 1 — Technical & Index Audit:** Check `robots.txt` for AI search bots, verify SSR HTML output on key landing pages, fix broken canonicals, and verify clean indexing across both Google Search Console and Bing Webmaster Tools.\n\n**Week 2 — Entity Graph & Machine Context:** Deploy connected `Organization`, `Person` (founder/author), `Service`, and `FAQPage` JSON-LD schemas, build a verified author profile page, and publish `/llms.txt` summarizing your ground-truth offerings and outcomes.\n\n**Week 3 — Rewrite Your Top 10 Commercial & Guide Pages:** Reformat headings into real buyer questions, add upfront extractive answers, embed at least one comparative data table per pillar guide, and strip out hollow marketing filler.\n\n**Week 4 — Prompt Benchmarking & Off-Site Proof:** Compile the 25 highest-intent questions your prospects ask and test them monthly inside ChatGPT, Perplexity, and Google AI Overviews. Log where your brand is cited, where competitors are cited instead, and close those evidence gaps systematically. If you want an operator team to execute this end to end, explore our dedicated [AEO agency in India](/services/aeo-agency-in-india) practice or our integrated [SEO and GEO services](/services/seo).",
+      },
+      {
+        heading: "The Sarvopaya perspective: structure your truth before competitors do",
+        body: "Most companies will wait until their organic pipeline drops 40% before taking **AI search optimization** seriously. By then, the brands that structured their expertise early will already be entrenched as the default entities inside ChatGPT, Perplexity, and Google's AI layers.\n\nThe good news is that optimizing for AI search does not require dumbing down your brand for robots. Quite the opposite: it rewards clarity, real numbers, transparent methodology, and genuine practitioner credibility. Make your website the clearest, most verifiable source in your category—and both humans and answer engines will send the right buyers straight to your door.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is AI search optimization?",
+        answer:
+          "AI search optimization—combining Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO)—is the process of structuring your website's technical foundation, entity markup, factual proof, and off-site reputation so platforms like ChatGPT, Perplexity, Gemini, and Google AI Overviews accurately understand, trust, and cite your brand in generated answers.",
+      },
+      {
+        question: "Should I allow AI bots like OAI-SearchBot and PerplexityBot in robots.txt?",
+        answer:
+          "Yes, if you want your website cited in live AI search results. Blocking retrieval bots such as OAI-SearchBot and PerplexityBot prevents those platforms from fetching your up-to-date pages, pricing, and guides—leaving competitors to capture those citations instead.",
+      },
+      {
+        question: "Why does Bing indexing matter for ChatGPT visibility?",
+        answer:
+          "ChatGPT Search relies heavily on Bing's search index alongside OpenAI's own OAI-SearchBot crawler. Submitting your XML sitemap to Bing Webmaster Tools and resolving Bing crawl issues directly improves how reliably ChatGPT discovers and cites your website.",
+      },
+      {
+        question: "Does adding an llms.txt file automatically rank my site in ChatGPT or Perplexity?",
+        answer:
+          "No single file guarantees citations on its own. An llms.txt file works best as a clean, machine-readable index that reduces entity confusion and helps AI agents locate your core services, frameworks, and case studies alongside strong SSR HTML, Schema.org markup, and high-fact-density content.",
+      },
+      {
+        question: "How do I measure whether AI search optimization is actually working?",
+        answer:
+          "Track four metrics monthly: share of brand citations across a fixed set of 25–50 buyer prompts in ChatGPT, Perplexity, and Google AI Overviews; referral traffic from AI domains (chatgpt.com, perplexity.ai); growth in direct branded search volume; and conversion rate of AI-assisted leads or orders.",
+      },
+    ],
+  },
+  {
     slug: "future-of-answer-engines",
     title: "How Answer Engines Are Changing the Future of Online Search",
     date: "December 2026",
