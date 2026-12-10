@@ -223,6 +223,8 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <head>
+        <meta name="business-profile-verification" content="Kb1Zu-vAnFBpAf212i0xpVA0-dWo913NB8M3lKaZFiY" />
+
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
