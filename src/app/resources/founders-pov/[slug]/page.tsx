@@ -19,15 +19,16 @@ export async function generateMetadata({
   if (!post) return { title: "Post Not Found | Sarvopaya" };
 
   const title = `${post.title} | Sarvopaya Founder's POV`;
+  const canonicalUrl = `https://www.sarvopaya.com/resources/founders-pov/${post.slug}`;
 
   return {
-    title,
+    title: { absolute: title },
     description: post.excerpt,
-    alternates: { canonical: `/resources/founders-pov/${post.slug}` },
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title,
       description: post.excerpt,
-      url: `/resources/founders-pov/${post.slug}`,
+      url: canonicalUrl,
       type: "article",
     },
     twitter: {
@@ -48,17 +49,19 @@ export default async function FounderPovPostPage({
 
   if (!post) notFound();
 
+  const canonicalUrl = `https://www.sarvopaya.com/resources/founders-pov/${post.slug}`;
+
   const schemas: object[] = [
     AUTHOR_PERSON_SCHEMA,
     ORGANIZATION_SCHEMA,
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "@id": `https://www.sarvopaya.com/resources/founders-pov/${post.slug}#article`,
-      mainEntityOfPage: `https://www.sarvopaya.com/resources/founders-pov/${post.slug}`,
+      "@id": `${canonicalUrl}#article`,
+      mainEntityOfPage: canonicalUrl,
       headline: post.title,
       description: post.excerpt,
-      url: `https://www.sarvopaya.com/resources/founders-pov/${post.slug}`,
+      url: canonicalUrl,
       datePublished: post.date,
       inLanguage: "en-US",
       author: {
@@ -81,7 +84,32 @@ export default async function FounderPovPostPage({
       },
       keywords: post.tag,
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.sarvopaya.com" },
+        { "@type": "ListItem", position: 2, name: "Resources", item: "https://www.sarvopaya.com/resources" },
+        { "@type": "ListItem", position: 3, name: "Founder's POV", item: "https://www.sarvopaya.com/resources/founders-pov" },
+        { "@type": "ListItem", position: 4, name: post.title, item: canonicalUrl },
+      ],
+    },
   ];
+
+  if (post.faqs && post.faqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: post.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
 
   return (
     <>
