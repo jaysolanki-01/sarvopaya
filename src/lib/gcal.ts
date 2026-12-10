@@ -1,12 +1,14 @@
-import { google } from "googleapis";
+import { OAuth2Client } from "google-auth-library";
 import { getSql, ensureMigrated } from "./booking-db";
 
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID ?? "";
 const CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET ?? "";
 const REDIRECT_URI = process.env.GOOGLE_REDIRECT_URI ?? "";
 
+const CALENDAR_API_BASE = "https://www.googleapis.com/calendar/v3";
+
 export function createOAuthClient() {
-  return new google.auth.OAuth2(CLIENT_ID, CLIENT_SECRET, REDIRECT_URI);
+  return new OAuth2Client(CLIENT_ID, CLIENT_SECRET, REDIRECT_URI);
 }
 
 export function getAuthUrl() {
@@ -65,7 +67,7 @@ export async function isConnected(): Promise<boolean> {
   return !!tokens?.refresh_token;
 }
 
-export async function getAuthenticatedCalendar() {
+export async function getAuthenticatedClient() {
   const tokens = await getStoredTokens();
   if (!tokens) throw new Error("Google Calendar not connected");
 
@@ -84,24 +86,37 @@ export async function getAuthenticatedCalendar() {
     }).catch(console.error);
   });
 
-  return { calendar: google.calendar({ version: "v3", auth: client }), calendarId: tokens.calendar_id };
+  return { client, calendarId: tokens.calendar_id };
 }
 
+type FreeBusyResponse = {
+  calendars?: Record<string, { busy?: Array<{ start: string; end: string }> }>;
+};
+
 export async function getFreeBusy(
-  date: string,
+  _date: string,
   timeMin: string,
   timeMax: string
 ): Promise<Array<{ start: string; end: string }>> {
   try {
-    const { calendar, calendarId } = await getAuthenticatedCalendar();
-    const res = await calendar.freebusy.query({
-      requestBody: { timeMin, timeMax, items: [{ id: calendarId }] },
+    const { client, calendarId } = await getAuthenticatedClient();
+    const res = await client.request<FreeBusyResponse>({
+      url: `${CALENDAR_API_BASE}/freeBusy`,
+      method: "POST",
+      data: { timeMin, timeMax, items: [{ id: calendarId }] },
     });
-    return (res.data.calendars?.[calendarId]?.busy ?? []) as Array<{ start: string; end: string }>;
+    return res.data.calendars?.[calendarId]?.busy ?? [];
   } catch {
     return [];
   }
 }
+
+type CalendarEventResponse = {
+  id?: string;
+  conferenceData?: {
+    entryPoints?: Array<{ entryPointType?: string; uri?: string }>;
+  };
+};
 
 export async function createCalendarEvent(params: {
   title: string;
@@ -113,10 +128,9 @@ export async function createCalendarEvent(params: {
   location?: string;
   createMeet?: boolean;
 }): Promise<{ eventId: string; meetLink: string | null }> {
-  const { calendar, calendarId } = await getAuthenticatedCalendar();
+  const { client, calendarId } = await getAuthenticatedClient();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const event: any = {
+  const event: Record<string, unknown> = {
     summary: params.title,
     description: params.description,
     start: { dateTime: params.startDateTime, timeZone: "UTC" },
@@ -140,11 +154,15 @@ export async function createCalendarEvent(params: {
     };
   }
 
-  const res = await calendar.events.insert({
-    calendarId,
-    requestBody: event,
-    conferenceDataVersion: params.createMeet ? 1 : 0,
+  const query = new URLSearchParams({
+    conferenceDataVersion: params.createMeet ? "1" : "0",
     sendUpdates: "all",
+  });
+
+  const res = await client.request<CalendarEventResponse>({
+    url: `${CALENDAR_API_BASE}/calendars/${encodeURIComponent(calendarId)}/events?${query.toString()}`,
+    method: "POST",
+    data: event,
   });
 
   return {
@@ -156,8 +174,11 @@ export async function createCalendarEvent(params: {
 
 export async function deleteCalendarEvent(eventId: string) {
   try {
-    const { calendar, calendarId } = await getAuthenticatedCalendar();
-    await calendar.events.delete({ calendarId, eventId, sendUpdates: "all" });
+    const { client, calendarId } = await getAuthenticatedClient();
+    await client.request({
+      url: `${CALENDAR_API_BASE}/calendars/${encodeURIComponent(calendarId)}/events/${encodeURIComponent(eventId)}?sendUpdates=all`,
+      method: "DELETE",
+    });
   } catch {
     // ignore if already deleted
   }
