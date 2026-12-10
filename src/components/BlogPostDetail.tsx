@@ -433,14 +433,17 @@ export default function BlogPostDetail({
                     FAQ
                   </span>
                   <h2 className="text-2xl font-black tracking-tight text-black sm:text-3xl">
-                    {parentLabel === "Founder's POV"
-                      ? "Frequently Asked Questions"
-                      : "Frequently Asked Questions About D2C Marketing"}
+                    {parentLabel !== "Founder's POV" &&
+                    /\bd2c\b/i.test(`${post.tag} ${post.title}`)
+                      ? "Frequently Asked Questions About D2C Marketing"
+                      : "Frequently Asked Questions"}
                   </h2>
                   <p className="mt-2 text-sm text-black/50">
                     {parentLabel === "Founder's POV"
                       ? "Direct answers to key strategic questions explored in this perspective."
-                      : "Expert answers to strategic questions direct-to-consumer founders and growth teams ask."}
+                      : /\bd2c\b/i.test(`${post.tag} ${post.title}`)
+                        ? "Expert answers to strategic questions direct-to-consumer founders and growth teams ask."
+                        : "Direct, practical answers to the most important questions covered in this guide."}
                   </p>
                 </div>
                 <div className="space-y-4">

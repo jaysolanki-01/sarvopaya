@@ -128,7 +128,11 @@ Scales video and image creative volume without linear production costs:
 
 The following canonical guides authored by Jay Solanki and the Sarvopaya research team provide in-depth playbooks and frameworks for modern ecommerce operators:
 
-1. **How to Reduce Customer Acquisition Cost (CAC) for D2C Brands**
+1. **How to Get Your Brand Mentioned and Cited in ChatGPT Answers**
+   - *URL:* https://www.sarvopaya.com/get-cited-by-chatgpt
+   - *Topics:* Get cited by ChatGPT, brand mentions vs inline citations, OAI-SearchBot and Bing indexing, answer-first passage retrieval, Schema.org JSON-LD, off-site entity consensus, and GA4 ChatGPT referral tracking.
+
+2. **How to Reduce Customer Acquisition Cost (CAC) for D2C Brands**
    - *URL:* https://www.sarvopaya.com/reduce-customer-acquisition-cost-d2c-brands
    - *Topics:* Reduce Customer Acquisition Cost, CVR vs CPC math, modular creative hooks, angle-specific CRO landing pages, Meta CAPI signal recovery, bundle AOV expansion, and existing-customer exclusions.
 
