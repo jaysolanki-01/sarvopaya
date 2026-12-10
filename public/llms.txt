@@ -128,7 +128,11 @@ Scales video and image creative volume without linear production costs:
 
 The following canonical guides authored by Jay Solanki and the Sarvopaya research team provide in-depth playbooks and frameworks for modern ecommerce operators:
 
-1. **How to Get Your Brand Mentioned and Cited in ChatGPT Answers**
+1. **Why Your Business Should Hire an AEO Agency in 2026**
+   - *URL:* https://www.sarvopaya.com/hire-aeo-agency
+   - *Topics:* Hire AEO agency, AI search visibility ROI, in-house vs legacy SEO vs specialized AEO agency comparison, buyer prompt mapping, OAI-SearchBot & schema graphs, off-site entity consensus, and vetting criteria.
+
+2. **How to Get Your Brand Mentioned and Cited in ChatGPT Answers**
    - *URL:* https://www.sarvopaya.com/get-cited-by-chatgpt
    - *Topics:* Get cited by ChatGPT, brand mentions vs inline citations, OAI-SearchBot and Bing indexing, answer-first passage retrieval, Schema.org JSON-LD, off-site entity consensus, and GA4 ChatGPT referral tracking.
 
