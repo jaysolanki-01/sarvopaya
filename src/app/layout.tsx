@@ -76,6 +76,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "2SYm5cFKe3bzUEdnyfyVHLcC2kbqsYrRm4luQ41GMJc",
+    other: {
+      "business-profile-verification": "Kb1Zu-vAnFBpAf212i0xpVA0-dWo913NB8M3lKaZFiY",
+    },
   },
   robots: {
     index: true,
