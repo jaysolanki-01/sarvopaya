@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import PetalLogo from "@/components/PetalLogo";
 import { motion } from "framer-motion";
 import { LinkedInIcon, InstagramIcon, FacebookIcon, RedditIcon } from "@/components/icons";
 
@@ -172,14 +172,7 @@ export default function Footer() {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.9, ease: EASE }}
               >
-                <Image
-                  src="/images/Logo_white.png"
-                  alt="Sarvopaya"
-                  width={3564}
-                  height={719}
-                  className="h-auto w-full"
-                  priority
-                />
+                <PetalLogo />
               </motion.div>
 
               <motion.div
