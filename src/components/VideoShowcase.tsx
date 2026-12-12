@@ -4,30 +4,25 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 
-// Each item: position (% from top-left), size, rotation, float params
+// Scatter positions + each image's cycle duration (stagger via delay)
 const gallery = [
-  // top-left cluster
-  { src: "/images/work-kareliya.jpg",         w: 190, h: 130, top: "3%",  left: "2%",  r: -8,  floatY: 14, dur: 5.2, delay: 0    },
-  { src: "/images/work-luniva-ig.jpg",         w: 145, h: 115, top: "24%", left: "6%",  r:  5,  floatY: 10, dur: 4.6, delay: 0.5  },
-  // left-middle
-  { src: "/images/analytics/ga4-users.png",   w: 165, h: 105, top: "50%", left: "0%",  r: -4,  floatY: 12, dur: 5.8, delay: 1.1  },
-  // bottom-left
-  { src: "/images/work-stopnshop.jpg",         w: 175, h: 125, top: "72%", left: "4%",  r:  7,  floatY: 9,  dur: 4.9, delay: 0.8  },
-  { src: "/images/work-kaleenbaba.jpg",        w: 135, h: 100, top: "82%", left: "22%", r: -5,  floatY: 11, dur: 6.1, delay: 1.7  },
-  // bottom-centre
-  { src: "/images/analytics/ga4-sessions.png",w: 155, h: 98,  top: "78%", left: "40%", r:  4,  floatY: 13, dur: 5.4, delay: 2.0  },
-  // bottom-right
-  { src: "/images/analytics/ga4-activity.png",w: 162, h: 102, top: "76%", left: "60%", r: -6,  floatY: 10, dur: 4.7, delay: 1.3  },
-  { src: "/images/work-kareliya-ig.jpg",       w: 148, h: 112, top: "65%", left: "77%", r:  8,  floatY: 14, dur: 5.0, delay: 0.6  },
-  // right-middle
-  { src: "/images/sarvopaya-agency-preview.png", w: 180, h: 122, top: "43%", left: "81%", r: -5, floatY: 11, dur: 5.6, delay: 0.3 },
-  // top-right
-  { src: "/images/homepage-og.webp",           w: 210, h: 132, top: "10%", left: "71%", r:  6,  floatY: 12, dur: 4.8, delay: 1.0  },
-  // top-centre-right
-  { src: "/images/work-stopnshop.jpg",         w: 134, h: 100, top: "4%",  left: "52%", r: -7,  floatY: 9,  dur: 6.3, delay: 1.9  },
-  // top-centre-left
-  { src: "/images/work-kaleenbaba.jpg",        w: 155, h: 112, top: "2%",  left: "29%", r:  5,  floatY: 13, dur: 5.1, delay: 2.3  },
+  { src: "/images/work-kareliya.jpg",            w: 220, h: 150, top: "4%",  left: "3%",  r: -8  },
+  { src: "/images/work-luniva-ig.jpg",            w: 180, h: 140, top: "24%", left: "6%",  r:  5  },
+  { src: "/images/analytics/ga4-users.png",      w: 190, h: 120, top: "52%", left: "0%",  r: -4  },
+  { src: "/images/work-stopnshop.jpg",            w: 200, h: 140, top: "72%", left: "4%",  r:  7  },
+  { src: "/images/work-kaleenbaba.jpg",           w: 160, h: 120, top: "82%", left: "23%", r: -5  },
+  { src: "/images/analytics/ga4-sessions.png",   w: 175, h: 110, top: "78%", left: "40%", r:  4  },
+  { src: "/images/analytics/ga4-activity.png",   w: 185, h: 115, top: "76%", left: "60%", r: -6  },
+  { src: "/images/work-kareliya-ig.jpg",          w: 170, h: 130, top: "65%", left: "77%", r:  8  },
+  { src: "/images/sarvopaya-agency-preview.png",  w: 200, h: 135, top: "43%", left: "81%", r: -5  },
+  { src: "/images/homepage-og.webp",              w: 230, h: 145, top: "10%", left: "71%", r:  6  },
+  { src: "/images/work-stopnshop.jpg",            w: 155, h: 115, top: "4%",  left: "52%", r: -7  },
+  { src: "/images/work-kaleenbaba.jpg",           w: 175, h: 130, top: "2%",  left: "29%", r:  5  },
 ];
+
+// Each image cycles: tiny → full size → fade out → restart
+// Total cycle = CYCLE_S. Images staggered evenly so stream is continuous.
+const CYCLE_S = 5;
 
 export default function VideoShowcase() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -46,7 +41,7 @@ export default function VideoShowcase() {
         style={{ width, borderRadius: radius }}
         className="relative mx-auto aspect-video overflow-hidden bg-black"
       >
-        {/* Subtle grid */}
+        {/* Grid */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
@@ -57,13 +52,13 @@ export default function VideoShowcase() {
           }}
         />
 
-        {/* Radial vignette so centre stays legible */}
+        {/* Vignette — keeps centre clear */}
         <div
           aria-hidden="true"
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 55% 55% at 50% 50%, transparent 30%, rgba(0,0,0,0.72) 100%)",
+              "radial-gradient(ellipse 52% 52% at 50% 50%, transparent 20%, rgba(0,0,0,0.80) 100%)",
           }}
         />
 
@@ -77,50 +72,49 @@ export default function VideoShowcase() {
           }}
         />
 
-        {/* ── Scattered floating gallery ───────────────────────────────── */}
-        {gallery.map((img, i) => (
-          <motion.div
-            key={i}
-            className="absolute overflow-hidden rounded-lg shadow-2xl"
-            style={{
-              top: img.top,
-              left: img.left,
-              width: img.w,
-              rotate: img.r,
-              transformOrigin: "center center",
-              zIndex: 2,
-            }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{
-              opacity: [0, 0.72, 0.65, 0.72],
-              scale:   [0.8, 1, 1, 1],
-              y:       [0, -img.floatY, 0, img.floatY * 0.6, 0],
-            }}
-            transition={{
-              opacity: { duration: 1.2, delay: img.delay, ease: "easeOut" },
-              scale:   { duration: 1.2, delay: img.delay, ease: "easeOut" },
-              y: {
-                duration: img.dur,
+        {/* ── Far-to-close floating images ─────────────────────────────── */}
+        {gallery.map((img, i) => {
+          const delay = (i / gallery.length) * CYCLE_S;
+          return (
+            <motion.div
+              key={i}
+              className="absolute overflow-hidden rounded-xl"
+              style={{
+                top: img.top,
+                left: img.left,
+                width: img.w,
+                rotate: img.r,
+                transformOrigin: "center center",
+                zIndex: 2,
+                // hardware-accelerate
+                willChange: "transform, opacity",
+              }}
+              animate={{
+                scale:   [0.05, 0.4,  0.85, 1.3,  1.8 ],
+                opacity: [0,    0.75, 0.80, 0.55, 0   ],
+              }}
+              transition={{
+                duration: CYCLE_S,
                 repeat: Infinity,
-                ease: "easeInOut",
-                delay: img.delay + 1.2,
-              },
-            }}
-          >
-            <Image
-              src={img.src}
-              alt=""
-              width={img.w}
-              height={img.h}
-              className="block w-full object-cover"
-              style={{ display: "block" }}
-            />
-          </motion.div>
-        ))}
+                delay,
+                ease: "easeIn",
+                // keep them in sync after first cycle
+                repeatDelay: 0,
+              }}
+            >
+              <Image
+                src={img.src}
+                alt=""
+                width={img.w}
+                height={img.h}
+                className="block w-full object-cover"
+              />
+            </motion.div>
+          );
+        })}
 
         {/* ── Centre label ─────────────────────────────────────────────── */}
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-5 text-center">
-          {/* Pulsing play ring */}
           <div className="relative flex items-center justify-center">
             <motion.div
               animate={{ scale: [1, 1.5, 1], opacity: [0.18, 0, 0.18] }}
