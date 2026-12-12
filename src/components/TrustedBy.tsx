@@ -29,7 +29,7 @@ export default function TrustedBy() {
         transition={{ duration: 0.6 }}
         className="text-center text-xs font-bold uppercase tracking-widest text-black/30 mb-10"
       >
-        Brands That Trust Sarvopaya
+        Trusted by 50+ brands across India and beyond
       </motion.p>
 
       <div className="relative overflow-hidden">
