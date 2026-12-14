@@ -24,6 +24,7 @@ const footerNav = [
   { label: "About", href: "/about" },
   { label: "Author", href: "/author/jay-solanki" },
   { label: "Contact Us", href: "/contact" },
+  { label: "Press Kit", href: "/press-kit" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
