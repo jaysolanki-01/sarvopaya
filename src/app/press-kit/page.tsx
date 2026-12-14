@@ -18,7 +18,7 @@ const facts = [
   { label: "Services",         value: "Performance marketing · SEO & AEO · AI automation · D2C growth · Website development · Growth consulting" },
   { label: "Clients",          value: "D2C brands, startups, B2B SaaS and manufacturers" },
   { label: "Markets",          value: "India · United States · United Kingdom · UAE" },
-  { label: "Track record",     value: "50+ brands · ₹5 Cr+ ad budget managed · 7X average ROAS" },
+  { label: "Track record",     value: "50+ brands · ₹50 Cr+ ad budget managed · 7X average ROAS" },
   { label: "Partners",         value: "Google Partner · Meta Partner" },
   { label: "Press contact",    value: "jay@sarvopaya.com", href: "mailto:jay@sarvopaya.com" },
   { label: "Website",          value: "www.sarvopaya.com", href: "https://www.sarvopaya.com" },
@@ -27,7 +27,7 @@ const facts = [
 const stats = [
   { value: "50+",    label: "Brands Scaled" },
   { value: "7X",     label: "Average ROAS" },
-  { value: "₹5 Cr+", label: "Ad Budget Managed" },
+  { value: "₹50 Cr+", label: "Ad Budget Managed" },
   { value: "4",      label: "Countries Served" },
 ];
 
@@ -135,7 +135,7 @@ export default function PressKit() {
                   Sarvopaya is a digital growth and AI automation agency based in Ahmedabad, India.
                   We help D2C brands, startups and B2B companies grow through performance marketing
                   (Meta & Google Ads), SEO & AEO, AI-powered automation, website development and
-                  full-funnel growth consulting. We manage ₹5 Cr+ in ad budgets, deliver an average
+                  full-funnel growth consulting. We manage ₹50 Cr+ in ad budgets, deliver an average
                   7X ROAS and serve clients across India, the US, the UK and the UAE.
                 </p>
                 <p className="mt-4 text-sm text-black/40 italic">
