@@ -106,6 +106,15 @@ export default function PetalLogo({ className }: { className?: string }) {
 
         ctx.clearRect(0, 0, CW, CH);
 
+        // Ghost text — always visible, brighter when petals have scattered
+        ctx.globalAlpha = 0.08 + t * 0.22;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `700 ${fontSize}px 'Space Grotesk', sans-serif`;
+        ctx.textAlign    = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Sarvopaya", CW / 2, CH / 2);
+        ctx.globalAlpha = 1;
+
         for (const p of petals) {
           const x   = p.hx + p.dx * t;
           const y   = p.hy + p.dy * t + p.arc * Math.sin(Math.PI * t);
