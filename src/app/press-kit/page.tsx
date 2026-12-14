@@ -166,6 +166,30 @@ export default function PressKit() {
                 </Link>
               </div>
 
+              {/* Partner Badges */}
+              <div>
+                <h2 className="mb-4 font-heading text-2xl font-black text-black">Partner Badges</h2>
+                <p className="mb-6 text-sm leading-6 text-black/50">
+                  Official certifications. Use with attribution to Sarvopaya.
+                </p>
+                <div className="flex flex-wrap items-center gap-6">
+                  <Image
+                    src="/images/badge-google-partner.png"
+                    alt="Google Partner"
+                    width={200}
+                    height={80}
+                    className="h-16 w-auto object-contain"
+                  />
+                  <Image
+                    src="/images/badge-meta-partner.png"
+                    alt="Meta Business Partner"
+                    width={160}
+                    height={160}
+                    className="h-20 w-auto object-contain"
+                  />
+                </div>
+              </div>
+
               {/* Logo */}
               <div>
                 <h2 className="mb-2 font-heading text-2xl font-black text-black">Logo</h2>
