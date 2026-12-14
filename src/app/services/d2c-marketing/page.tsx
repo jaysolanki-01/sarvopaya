@@ -2274,6 +2274,49 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
         </div>
       </nav>
 
+      {/* ── PROOF STRIP ─────────────────────────────────────────────────── */}
+      <section className="bg-black py-14 sm:py-16 border-b border-white/8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.4 }}
+            className="grid grid-cols-2 gap-px bg-white/8 overflow-hidden rounded-2xl sm:grid-cols-4"
+          >
+            {[
+              { value: "7X",     suffix: "",    label: "Average ROAS",            sub: "Return on ad spend",             accent: true  },
+              { value: "30",     suffix: "+",   label: "D2C Brands Scaled",       sub: "Across categories & markets",    accent: false },
+              { value: "5",      suffix: " Cr+",label: "Ad Budget Managed",       sub: "₹ across Meta, Google & more",   accent: false },
+              { value: "3",      suffix: "+",   label: "Countries Served",        sub: "India · US · UK & beyond",       accent: false },
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                variants={{
+                  hidden: { opacity: 0, y: 24 },
+                  show:   { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 } },
+                }}
+                className="flex flex-col items-center justify-center gap-2 bg-black px-6 py-10 text-center"
+              >
+                <span
+                  className="font-heading text-5xl font-black leading-none tracking-tight sm:text-6xl"
+                  style={{ color: stat.accent ? "var(--accent)" : "#ffffff" }}
+                >
+                  {stat.value}
+                  <span style={{ color: "var(--accent)" }}>{stat.suffix}</span>
+                </span>
+                <span className="text-sm font-bold uppercase tracking-widest text-white/80 mt-1">
+                  {stat.label}
+                </span>
+                <span className="text-xs text-white/35 leading-snug max-w-[140px]">
+                  {stat.sub}
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* ── 02 VANITY VS BUSINESS METRICS ──────────────────────────────── */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
