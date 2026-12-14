@@ -91,7 +91,12 @@ export default function PressKit() {
                     <p className="mb-1 text-[11px] font-bold uppercase tracking-widest text-black/35">
                       {f.label}
                     </p>
-                    {f.href ? (
+                    {f.label === "Partners" ? (
+                      <div className="flex items-center gap-4 mt-1">
+                        <Image src="/images/badge-google-partner.png" alt="Google Partner" width={90} height={36} className="h-8 w-auto object-contain" />
+                        <Image src="/images/badge-meta-partner.png" alt="Meta Business Partner" width={36} height={36} className="h-8 w-auto object-contain" />
+                      </div>
+                    ) : f.href ? (
                       <a
                         href={f.href}
                         className="text-sm leading-6 text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
@@ -164,30 +169,6 @@ export default function PressKit() {
                 >
                   Full bio & headshots →
                 </Link>
-              </div>
-
-              {/* Partner Badges */}
-              <div>
-                <h2 className="mb-4 font-heading text-2xl font-black text-black">Partner Badges</h2>
-                <p className="mb-6 text-sm leading-6 text-black/50">
-                  Official certifications. Use with attribution to Sarvopaya.
-                </p>
-                <div className="flex flex-wrap items-center gap-6">
-                  <Image
-                    src="/images/badge-google-partner.png"
-                    alt="Google Partner"
-                    width={200}
-                    height={80}
-                    className="h-16 w-auto object-contain"
-                  />
-                  <Image
-                    src="/images/badge-meta-partner.png"
-                    alt="Meta Business Partner"
-                    width={160}
-                    height={160}
-                    className="h-20 w-auto object-contain"
-                  />
-                </div>
               </div>
 
               {/* Logo */}
