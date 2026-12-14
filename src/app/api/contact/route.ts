@@ -24,11 +24,32 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Server misconfiguration." }, { status: 500 });
   }
 
-  let body: { name?: string; email?: string; phone?: string; service?: string; note?: string };
+  let body: { name?: string; email?: string; phone?: string; service?: string; note?: string; recaptchaToken?: string };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+  }
+
+  // Verify reCAPTCHA token when secret key is configured
+  const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
+  if (recaptchaSecret) {
+    if (!body.recaptchaToken) {
+      return NextResponse.json({ error: "reCAPTCHA token missing." }, { status: 400 });
+    }
+    try {
+      const verifyRes = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ secret: recaptchaSecret, response: body.recaptchaToken }).toString(),
+      });
+      const verifyData = await verifyRes.json() as { success: boolean; score: number };
+      if (!verifyData.success || verifyData.score < 0.5) {
+        return NextResponse.json({ error: "Spam check failed. Please try again." }, { status: 400 });
+      }
+    } catch {
+      // If verification call fails, let the submission through rather than blocking real users
+    }
   }
 
   const { name, email, phone, service, note } = body;
