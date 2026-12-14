@@ -10,23 +10,25 @@ export const metadata: Metadata = {
 };
 
 const facts = [
-  { label: "Name",           value: "Sarvopaya Private Limited" },
-  { label: "Brand",          value: "Sarvopaya" },
-  { label: "Founder",        value: "Jay Solanki", href: "/author/jay-solanki" },
-  { label: "Office",         value: "C-1102, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad, Gujarat 380015, India" },
-  {
-    label: "What we do",
-    value:
-      "Performance marketing (Meta & Google Ads), SEO & AEO, AI automation, D2C growth marketing, website development, growth consulting",
-  },
-  { label: "Who we work with", value: "D2C brands, startups, B2B SaaS and manufacturers across India, US, UK & UAE" },
-  { label: "Partners",       value: "Google Partner · Meta Partner" },
-  {
-    label: "Track record",
-    value: "50+ brands scaled · ₹5 Cr+ ad budget managed · 7X average ROAS",
-  },
-  { label: "Email",          value: "jay@sarvopaya.com", href: "mailto:jay@sarvopaya.com" },
-  { label: "Website",        value: "www.sarvopaya.com", href: "https://www.sarvopaya.com" },
+  { label: "Company",          value: "Sarvopaya Private Limited" },
+  { label: "Brand",            value: "Sarvopaya" },
+  { label: "Founded",          value: "2022, Ahmedabad, India" },
+  { label: "Founder",          value: "Jay Solanki", href: "/author/jay-solanki" },
+  { label: "Office",           value: "C-1102, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad 380015, India" },
+  { label: "Services",         value: "Performance marketing · SEO & AEO · AI automation · D2C growth · Website development · Growth consulting" },
+  { label: "Clients",          value: "D2C brands, startups, B2B SaaS and manufacturers" },
+  { label: "Markets",          value: "India · United States · United Kingdom · UAE" },
+  { label: "Track record",     value: "50+ brands · ₹5 Cr+ ad budget managed · 7X average ROAS" },
+  { label: "Partners",         value: "Google Partner · Meta Partner" },
+  { label: "Press contact",    value: "jay@sarvopaya.com", href: "mailto:jay@sarvopaya.com" },
+  { label: "Website",          value: "www.sarvopaya.com", href: "https://www.sarvopaya.com" },
+];
+
+const stats = [
+  { value: "50+",    label: "Brands Scaled" },
+  { value: "7X",     label: "Average ROAS" },
+  { value: "₹5 Cr+", label: "Ad Budget Managed" },
+  { value: "4",      label: "Countries Served" },
 ];
 
 const profiles = [
@@ -38,190 +40,203 @@ const profiles = [
 
 export default function PressKit() {
   return (
-    <main className="min-h-screen bg-white">
-      {/* ── Breadcrumb ── */}
-      <div className="mx-auto max-w-2xl px-5 pt-10 sm:px-6">
-        <nav className="flex items-center gap-1.5 text-xs text-black/40">
-          <Link href="/" className="hover:text-black transition-colors">Home</Link>
-          <span>/</span>
-          <span className="text-black/70">Press kit</span>
-        </nav>
-      </div>
+    <main className="min-h-screen">
 
-      <div className="mx-auto max-w-2xl px-5 pb-24 pt-8 sm:px-6">
+      {/* ── Hero ── */}
+      <section className="bg-black pt-32 pb-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          {/* Breadcrumb */}
+          <nav className="mb-8 flex items-center gap-1.5 text-xs text-white/35">
+            <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
+            <span>/</span>
+            <span className="text-white/60">Press Kit</span>
+          </nav>
 
-        {/* ── Category tag ── */}
-        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">Company</p>
-
-        {/* ── Title ── */}
-        <h1 className="mt-3 font-heading text-5xl font-black leading-tight tracking-tight text-black sm:text-6xl">
-          Press kit
-        </h1>
-        <p className="mt-4 text-base leading-7 text-black/55 max-w-lg">
-          Facts, the boilerplate, the logo and the founder, for journalists, event organisers and
-          anyone writing about Sarvopaya.
-        </p>
-
-        <hr className="my-10 border-black/10" />
-
-        {/* ── Boilerplate ── */}
-        <section className="mb-12">
-          <h2 className="mb-4 font-heading text-2xl font-bold text-black">Boilerplate</h2>
-          <p className="text-base leading-7 text-black/70">
-            Sarvopaya is a digital growth and AI automation agency based in Ahmedabad, India. We help
-            D2C brands, startups and B2B companies grow through performance marketing (Meta & Google
-            Ads), SEO & AEO, AI-powered automation, website development and full-funnel growth
-            consulting. We manage ₹5 Cr+ in ad budgets, deliver an average 7X ROAS and serve clients
-            across India, the US, the UK and the UAE.
+          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[var(--accent)]">Company</p>
+          <h1 className="font-heading text-6xl font-black leading-none tracking-tight text-white sm:text-7xl lg:text-8xl">
+            Press Kit
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-7 text-white/50">
+            Facts, the boilerplate, the logo and the founder — for journalists, event
+            organisers and anyone writing about Sarvopaya.
           </p>
-        </section>
 
-        {/* ── Facts ── */}
-        <section className="mb-12">
-          <h2 className="mb-4 font-heading text-2xl font-bold text-black">Facts</h2>
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-black/10">
-                <th className="pb-2 pr-6 text-left text-[11px] font-bold uppercase tracking-widest text-black/35 w-32">
-                  Fact
-                </th>
-                <th className="pb-2 text-left text-[11px] font-bold uppercase tracking-widest text-black/35">
-                  Detail
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {facts.map((f) => (
-                <tr key={f.label} className="border-b border-black/6 align-top">
-                  <td className="py-3 pr-6 font-semibold text-black/80 leading-6 w-32 shrink-0">
-                    {f.label}
-                  </td>
-                  <td className="py-3 leading-6 text-black/60">
+          {/* Stats strip */}
+          <div className="mt-14 grid grid-cols-2 gap-px bg-white/8 overflow-hidden rounded-2xl sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col items-center justify-center gap-1.5 bg-black px-6 py-8 text-center">
+                <span className="font-heading text-4xl font-black text-white sm:text-5xl">
+                  {s.value}
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-widest text-white/40">
+                  {s.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Main content ── */}
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-3">
+
+            {/* ── Left: Facts table ── */}
+            <div className="lg:col-span-1">
+              <h2 className="mb-6 font-heading text-2xl font-black text-black">Facts</h2>
+              <div className="divide-y divide-black/8">
+                {facts.map((f) => (
+                  <div key={f.label} className="py-4">
+                    <p className="mb-1 text-[11px] font-bold uppercase tracking-widest text-black/35">
+                      {f.label}
+                    </p>
                     {f.href ? (
                       <a
                         href={f.href}
-                        className="text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
+                        className="text-sm leading-6 text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
                         {...(f.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       >
                         {f.value}
                       </a>
                     ) : (
-                      f.value
+                      <p className="text-sm leading-6 text-black/70">{f.value}</p>
                     )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
+                  </div>
+                ))}
+              </div>
 
-        {/* ── Founder ── */}
-        <section className="mb-12">
-          <h2 className="mb-4 font-heading text-2xl font-bold text-black">Founder</h2>
-          <p className="text-base leading-7 text-black/70">
-            Sarvopaya was founded and is led by{" "}
-            <Link href="/author/jay-solanki" className="text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity">
-              Jay Solanki
-            </Link>
-            . Jay has spent years in performance marketing and digital growth, working with brands
-            across India and internationally. He started Sarvopaya to bring together creative strategy,
-            data-driven media buying and AI automation under one roof.{" "}
-            <Link href="/author/jay-solanki" className="text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity">
-              More about Jay →
-            </Link>
-          </p>
-        </section>
-
-        {/* ── Logo ── */}
-        <section className="mb-12">
-          <h2 className="mb-4 font-heading text-2xl font-bold text-black">Logo</h2>
-          <p className="mb-6 text-sm leading-6 text-black/55">
-            Please use the full wordmark. Do not use the icon mark on its own without written
-            permission.
-          </p>
-
-          <div className="flex flex-col gap-4">
-            {/* Light version */}
-            <div className="flex flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-black p-6">
-              <Image
-                src="/images/Logo_white.png"
-                alt="Sarvopaya — white logo on dark background"
-                width={400}
-                height={80}
-                className="h-10 w-auto object-contain"
-              />
-              <p className="text-xs text-white/40">White wordmark — for dark backgrounds</p>
+              {/* Profiles */}
+              <div className="mt-10">
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-widest text-black/35">Social profiles</h3>
+                <div className="flex flex-col gap-2">
+                  {profiles.map((p) => (
+                    <a
+                      key={p.label}
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-[var(--accent)] hover:opacity-75 transition-opacity"
+                    >
+                      {p.label} ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Dark version */}
-            <div className="flex flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-6">
-              <Image
-                src="/images/Logo_black.png"
-                alt="Sarvopaya — black logo on light background"
-                width={400}
-                height={80}
-                className="h-10 w-auto object-contain"
-              />
-              <p className="text-xs text-black/40">Black wordmark — for light backgrounds</p>
+            {/* ── Right: Boilerplate + Founder + Logo ── */}
+            <div className="lg:col-span-2 flex flex-col gap-14">
+
+              {/* Boilerplate */}
+              <div>
+                <h2 className="mb-4 font-heading text-2xl font-black text-black">Boilerplate</h2>
+                <p className="text-base leading-8 text-black/60">
+                  Sarvopaya is a digital growth and AI automation agency based in Ahmedabad, India.
+                  We help D2C brands, startups and B2B companies grow through performance marketing
+                  (Meta & Google Ads), SEO & AEO, AI-powered automation, website development and
+                  full-funnel growth consulting. We manage ₹5 Cr+ in ad budgets, deliver an average
+                  7X ROAS and serve clients across India, the US, the UK and the UAE.
+                </p>
+                <p className="mt-4 text-sm text-black/40 italic">
+                  Feel free to use this text as-is in articles, speaker bios or event listings.
+                </p>
+              </div>
+
+              {/* Founder */}
+              <div>
+                <h2 className="mb-4 font-heading text-2xl font-black text-black">Founder</h2>
+                <p className="text-base leading-8 text-black/60">
+                  Sarvopaya was founded and is led by{" "}
+                  <Link
+                    href="/author/jay-solanki"
+                    className="text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
+                  >
+                    Jay Solanki
+                  </Link>
+                  . Jay has spent years in performance marketing and digital growth, working with brands
+                  across India and internationally. He started Sarvopaya to bring together creative
+                  strategy, data-driven media buying and AI automation under one roof.
+                </p>
+                <Link
+                  href="/author/jay-solanki"
+                  className="mt-4 inline-flex text-sm font-semibold text-[var(--accent)] hover:opacity-75 transition-opacity"
+                >
+                  Full bio & headshots →
+                </Link>
+              </div>
+
+              {/* Logo */}
+              <div>
+                <h2 className="mb-2 font-heading text-2xl font-black text-black">Logo</h2>
+                <p className="mb-6 text-sm leading-6 text-black/50">
+                  Use the full wordmark. Do not use the icon mark alone without written permission.
+                </p>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="flex flex-col gap-3 overflow-hidden rounded-2xl border border-black/8 bg-black p-8">
+                    <Image
+                      src="/images/Logo_white.png"
+                      alt="Sarvopaya — white wordmark"
+                      width={320}
+                      height={64}
+                      className="h-10 w-auto object-contain"
+                    />
+                    <p className="text-xs text-white/35">White wordmark — dark backgrounds</p>
+                  </div>
+                  <div className="flex flex-col gap-3 overflow-hidden rounded-2xl border border-black/10 bg-[#f4f4f4] p-8">
+                    <Image
+                      src="/images/Logo_black.png"
+                      alt="Sarvopaya — black wordmark"
+                      width={320}
+                      height={64}
+                      className="h-10 w-auto object-contain"
+                    />
+                    <p className="text-xs text-black/40">Black wordmark — light backgrounds</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Results */}
+              <div>
+                <h2 className="mb-4 font-heading text-2xl font-black text-black">Results</h2>
+                <p className="text-base leading-8 text-black/60">
+                  Real client results, brand names kept private.{" "}
+                  <Link
+                    href="/case-studies"
+                    className="text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
+                  >
+                    See the case studies →
+                  </Link>
+                </p>
+              </div>
+
+              {/* Contact */}
+              <div className="rounded-2xl bg-black p-8">
+                <h2 className="mb-3 font-heading text-2xl font-black text-white">Get in touch</h2>
+                <p className="mb-5 text-sm leading-7 text-white/50">
+                  For press inquiries, speaker requests or media partnerships reach Jay directly.
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  <a
+                    href="mailto:jay@sarvopaya.com"
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+                  >
+                    jay@sarvopaya.com
+                  </a>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-2.5 text-sm font-semibold text-white hover:border-white/40 transition-colors"
+                  >
+                    Book a call
+                  </Link>
+                </div>
+              </div>
+
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ── Results ── */}
-        <section className="mb-12">
-          <h2 className="mb-4 font-heading text-2xl font-bold text-black">Results</h2>
-          <p className="text-base leading-7 text-black/70">
-            Real client results, brand names kept private.{" "}
-            <Link
-              href="/case-studies"
-              className="text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
-            >
-              See the case studies →
-            </Link>
-          </p>
-        </section>
-
-        {/* ── Profiles ── */}
-        <section className="mb-12">
-          <h2 className="mb-4 font-heading text-2xl font-bold text-black">Profiles</h2>
-          <ul className="flex flex-col gap-1.5">
-            {profiles.map((p) => (
-              <li key={p.label}>
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
-                >
-                  {p.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ── Contact ── */}
-        <section className="mb-0">
-          <h2 className="mb-4 font-heading text-2xl font-bold text-black">Contact</h2>
-          <p className="text-base leading-7 text-black/70">
-            Press and partnerships:{" "}
-            <a
-              href="mailto:jay@sarvopaya.com"
-              className="text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
-            >
-              jay@sarvopaya.com
-            </a>
-            {"  ·  "}
-            Brands:{" "}
-            <Link
-              href="/contact"
-              className="text-[var(--accent)] underline underline-offset-2 hover:opacity-75 transition-opacity"
-            >
-              book a call
-            </Link>
-          </p>
-        </section>
-      </div>
     </main>
   );
 }
