@@ -173,7 +173,11 @@ export default function PressKit() {
                   Use the full wordmark. Do not use the icon mark alone without written permission.
                 </p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="flex flex-col gap-3 overflow-hidden rounded-2xl border border-black/8 bg-black p-8">
+                  <a
+                    href="/images/Logo_white.png"
+                    download="Sarvopaya-Logo-White.png"
+                    className="group flex flex-col gap-3 overflow-hidden rounded-2xl border border-black/8 bg-black p-8 transition-opacity hover:opacity-80"
+                  >
                     <Image
                       src="/images/Logo_white.png"
                       alt="Sarvopaya — white wordmark"
@@ -181,9 +185,16 @@ export default function PressKit() {
                       height={64}
                       className="h-10 w-auto object-contain"
                     />
-                    <p className="text-xs text-white/35">White wordmark — dark backgrounds</p>
-                  </div>
-                  <div className="flex flex-col gap-3 overflow-hidden rounded-2xl border border-black/10 bg-[#f4f4f4] p-8">
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs text-white/35">White wordmark — dark backgrounds</p>
+                      <span className="text-xs text-white/35 group-hover:text-white/60 transition-colors">↓ PNG</span>
+                    </div>
+                  </a>
+                  <a
+                    href="/images/Logo_black.png"
+                    download="Sarvopaya-Logo-Black.png"
+                    className="group flex flex-col gap-3 overflow-hidden rounded-2xl border border-black/10 bg-[#f4f4f4] p-8 transition-opacity hover:opacity-80"
+                  >
                     <Image
                       src="/images/Logo_black.png"
                       alt="Sarvopaya — black wordmark"
@@ -191,8 +202,11 @@ export default function PressKit() {
                       height={64}
                       className="h-10 w-auto object-contain"
                     />
-                    <p className="text-xs text-black/40">Black wordmark — light backgrounds</p>
-                  </div>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs text-black/40">Black wordmark — light backgrounds</p>
+                      <span className="text-xs text-black/40 group-hover:text-black/60 transition-colors">↓ PNG</span>
+                    </div>
+                  </a>
                 </div>
               </div>
 
