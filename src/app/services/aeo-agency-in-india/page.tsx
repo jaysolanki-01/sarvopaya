@@ -366,16 +366,38 @@ function WhitepaperSection() {
                 ))}
               </motion.div>
               <motion.div variants={item} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-bold text-white transition-opacity hover:opacity-90"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 15V3m0 12-4-4m4 4 4-4"/><path d="M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/>
-                  </svg>
-                  Download Free Report
-                </button>
+                <div className="relative inline-flex">
+                  {/* Pulsing ring */}
+                  <span className="absolute inset-0 rounded-full bg-accent animate-ping opacity-20 pointer-events-none" />
+                  <motion.button
+                    type="button"
+                    onClick={() => setShowModal(true)}
+                    whileHover={{ scale: 1.06, boxShadow: "0 0 36px rgba(237,40,48,0.55)" }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ type: "spring", stiffness: 380, damping: 18 }}
+                    className="relative inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-bold text-white overflow-hidden"
+                    style={{ boxShadow: "0 0 22px rgba(237,40,48,0.35)" }}
+                  >
+                    {/* Shimmer sweep */}
+                    <motion.span
+                      className="absolute inset-0 pointer-events-none"
+                      animate={{ x: ["-110%", "210%"] }}
+                      transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.2 }}
+                      style={{ background: "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%)" }}
+                    />
+                    {/* Bouncing download icon */}
+                    <motion.span
+                      animate={{ y: [0, -3, 0] }}
+                      transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                      className="flex items-center"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 15V3m0 12-4-4m4 4 4-4"/><path d="M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/>
+                      </svg>
+                    </motion.span>
+                    Download Free Report
+                  </motion.button>
+                </div>
                 <p className="text-xs text-white/25 sm:pl-2">PDF · Free · Instant access</p>
               </motion.div>
             </motion.div>
