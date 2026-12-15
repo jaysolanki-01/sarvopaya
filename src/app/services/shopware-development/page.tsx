@@ -224,7 +224,6 @@ const jsonLd = {
         { "@type": "Country", name: "India" },
         { "@type": "Country", name: "United Arab Emirates" },
         { "@type": "Country", name: "United Kingdom" },
-        { "@type": "Country", name: "Germany" },
       ],
       serviceType: "eCommerce Development",
       url: "https://www.sarvopaya.com/services/shopware-development",

@@ -98,8 +98,19 @@ const organizationSchema = {
   alternateName: "Sarvopaya Digital",
   disambiguatingDescription: "Sarvopaya is a digital growth and AI automation agency based in Ahmedabad, India — distinct from Sarvodaya.",
   url: siteUrl,
-  logo: `${siteUrl}/images/Main_icon.png`,
-  image: `${siteUrl}/images/Main_icon.png`,
+  legalName: "Sarvopaya Private Limited",
+  logo: {
+    "@type": "ImageObject",
+    url: `${siteUrl}/images/icon_mark.png`,
+    width: 748,
+    height: 719,
+  },
+  image: `${siteUrl}/images/icon_mark.png`,
+  founder: {
+    "@type": "Person",
+    "@id": "https://www.sarvopaya.com/author/jay-solanki#jay-solanki",
+    name: "Jay Solanki",
+  },
   description: siteDescription,
   email: "jay@sarvopaya.com",
   telephone: "+91-92655-03415",
@@ -129,8 +140,8 @@ const organizationSchema = {
       contactType: "customer support",
       email: "jay@sarvopaya.com",
       telephone: "+91-92655-03415",
-      areaServed: ["IN", "US", "GB", "AE", "SA", "AU", "CA", "SG", "DE"],
-      availableLanguage: ["en", "de"],
+      areaServed: ["IN", "US", "GB", "AE", "SA", "AU", "CA", "SG"],
+      availableLanguage: ["en"],
     },
   ],
   areaServed: [
@@ -174,14 +185,6 @@ const websiteSchema = {
   ],
   url: "https://www.sarvopaya.com/",
   inLanguage: "en",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: "https://www.sarvopaya.com/?s={search_term_string}",
-    },
-    "query-input": "required name=search_term_string",
-  },
 };
 
 export default function RootLayout({
