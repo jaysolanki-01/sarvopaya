@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   description:
     "Sarvopaya is a digital growth partner helping businesses grow through performance marketing, SEO, website development, creative media, AI and automation.",
   alternates: {
-    canonical: "https://sarvopaya.com/",
+    canonical: "https://www.sarvopaya.com/",
   },
   openGraph: {
     title: "Sarvopaya | Digital Growth, Marketing & AI Automation Agency",
     description:
       "Sarvopaya is a digital growth partner helping businesses grow through performance marketing, SEO, website development, creative media, AI and automation.",
-    url: "https://sarvopaya.com/",
+    url: "https://www.sarvopaya.com/",
   },
   twitter: {
     card: "summary_large_image",

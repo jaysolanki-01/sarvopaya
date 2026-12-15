@@ -90,11 +90,11 @@ export const metadata: Metadata = {
   },
 };
 
-const localBusinessSchema = {
+const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://www.sarvopaya.com/#localbusiness",
-  name: "Sarvopaya",
+  "@type": ["LocalBusiness", "Organization"],
+  "@id": "https://www.sarvopaya.com/#organization",
+  name: siteName,
   alternateName: "Sarvopaya Digital",
   disambiguatingDescription: "Sarvopaya is a digital growth and AI automation agency based in Ahmedabad, India — distinct from Sarvodaya.",
   url: siteUrl,
@@ -123,10 +123,15 @@ const localBusinessSchema = {
     opens: "09:00",
     closes: "19:00",
   },
-  sameAs: [
-    "https://www.linkedin.com/company/sarvopaya/",
-    "https://www.instagram.com/sarvopaya/",
-    "https://www.facebook.com/profile.php?id=61590305765567",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "jay@sarvopaya.com",
+      telephone: "+91-92655-03415",
+      areaServed: ["IN", "US", "GB", "AE", "SA", "AU", "CA", "SG", "DE"],
+      availableLanguage: ["en", "de"],
+    },
   ],
   areaServed: [
     { "@type": "Country", name: "India" },
@@ -137,6 +142,12 @@ const localBusinessSchema = {
     { "@type": "Country", name: "Australia" },
     { "@type": "Country", name: "Canada" },
     { "@type": "Country", name: "Singapore" },
+  ],
+  sameAs: [
+    "https://www.linkedin.com/company/sarvopaya/",
+    "https://www.instagram.com/sarvopaya/",
+    "https://www.facebook.com/profile.php?id=61590305765567",
+    "https://www.reddit.com/user/sarvopaya/",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -150,44 +161,6 @@ const localBusinessSchema = {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Growth Consulting" } },
     ],
   },
-};
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://www.sarvopaya.com/#organization",
-  name: siteName,
-  alternateName: "Sarvopaya Digital",
-  disambiguatingDescription: "Sarvopaya is a digital growth and AI automation agency based in Ahmedabad, India — distinct from Sarvodaya.",
-  url: siteUrl,
-  logo: `${siteUrl}/images/Main_icon.png`,
-  description: siteDescription,
-  email: "jay@sarvopaya.com",
-  telephone: "+91-92655-03415",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "C-1102, PNTC, Times Of India Press Road, Vejalpur",
-    addressLocality: "Ahmedabad",
-    postalCode: "380015",
-    addressCountry: "IN",
-  },
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      email: "jay@sarvopaya.com",
-      telephone: "+91-92655-03415",
-      areaServed: ["IN", "US", "GB", "AE", "SA", "AU", "CA", "SG", "DE"],
-      availableLanguage: ["en", "de"],
-    },
-  ],
-  areaServed: ["IN", "US", "GB", "AE", "SA", "AU", "CA", "SG", "DE"],
-  sameAs: [
-    "https://www.linkedin.com/company/sarvopaya/",
-    "https://www.instagram.com/sarvopaya/",
-    "https://www.facebook.com/profile.php?id=61590305765567",
-    "https://www.reddit.com/user/sarvopaya/",
-  ],
 };
 
 const websiteSchema = {
@@ -269,10 +242,6 @@ document.addEventListener('click',function(e){
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;700&display=swap"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <script
           type="application/ld+json"

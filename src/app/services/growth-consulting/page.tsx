@@ -90,7 +90,7 @@ export default function GrowthConsultingPage() {
         "@type": "Service",
         name: "Growth Consulting",
         serviceType: "Growth Consulting",
-        provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description: "Go-to-market strategy, digital audits, growth roadmaps and ongoing advisory for D2C brands and funded startups.",
         url: "https://www.sarvopaya.com/services/growth-consulting",
       },

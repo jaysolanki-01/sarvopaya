@@ -858,7 +858,7 @@ export default function AeoAgencyInIndiaPage() {
             "@context": "https://schema.org",
             "@type": "Service",
             name: "AEO Agency in India — Answer Engine Optimization",
-            provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
+            provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
             description:
               "Answer Engine Optimization services for global brands. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
             areaServed: "Worldwide",

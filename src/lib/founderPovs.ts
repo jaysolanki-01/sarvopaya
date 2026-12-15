@@ -23,7 +23,7 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "importance-of-aeo",
     title: "Why Is Answer Engine Optimization Important for Businesses in 2026?",
-    date: "December 2026",
+    date: "2026-12-01",
     tag: "AEO & GEO",
     readTime: "8 min read",
     author: "Jay Solanki",
@@ -163,7 +163,7 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "optimize-website-for-ai-search",
     title: "How to Optimise Your Website for ChatGPT, Perplexity and Google AI Overviews",
-    date: "December 2026",
+    date: "2026-12-01",
     tag: "AEO & GEO",
     readTime: "9 min read",
     author: "Jay Solanki",
@@ -299,7 +299,7 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "future-of-answer-engines",
     title: "How Answer Engines Are Changing the Future of Online Search",
-    date: "December 2026",
+    date: "2026-12-01",
     tag: "AEO & GEO",
     readTime: "8 min read",
     author: "Jay Solanki",
@@ -439,7 +439,7 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "d2c-paid-advertising-mistakes",
     title: "Why 80% of D2C brands fail at paid advertising, and what the successful ones do differently",
-    date: "August 2026",
+    date: "2026-08-01",
     tag: "Performance Marketing",
     readTime: "6 min read",
     author: "Jay Solanki",
@@ -471,7 +471,7 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "ai-automation-removing-wasted-work",
     title: "AI automation isn't about replacing people, it's about removing the work that was already wasting them",
-    date: "July 2026",
+    date: "2026-07-01",
     tag: "AI Automation",
     readTime: "5 min read",
     author: "Jay Solanki",
@@ -503,7 +503,7 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "indian-agencies-unfair-advantage",
     title: "Why Indian agencies should stop apologising for being Indian",
-    date: "May 2026",
+    date: "2026-05-01",
     tag: "Founder Opinion",
     readTime: "5 min read",
     author: "Jay Solanki",
@@ -531,7 +531,7 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "bootstrapping-vs-venture-scale-marketing",
     title: "Why burning venture capital on ad platforms creates vanity brands, not durable businesses",
-    date: "April 2026",
+    date: "2026-04-01",
     tag: "Founder Opinion",
     readTime: "6 min read",
     author: "Jay Solanki",

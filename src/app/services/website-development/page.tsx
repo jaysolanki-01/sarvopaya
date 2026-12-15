@@ -183,11 +183,7 @@ export default function WebsiteDevelopmentPage() {
         "@type": "Service",
         name: "Website Development",
         serviceType: "Custom Website & Platform Development",
-        provider: {
-          "@type": "Organization",
-          name: "Sarvopaya",
-          url: "https://www.sarvopaya.com",
-        },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description:
           "Custom website development using Next.js, React, and Shopify. Sub-second load times, mobile-first CRO architecture, and technical SEO foundations for scaling businesses.",
         url: "https://www.sarvopaya.com/services/website-development",

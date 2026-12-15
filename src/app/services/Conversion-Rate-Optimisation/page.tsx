@@ -220,11 +220,7 @@ export default function ConversionRateOptimisationPage() {
         "@type": "Service",
         name: "Conversion Rate Optimisation (CRO)",
         serviceType: "Conversion Rate Optimization Services",
-        provider: {
-          "@type": "Organization",
-          name: "Sarvopaya",
-          url: "https://www.sarvopaya.com",
-        },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description:
           "Scientific Conversion Rate Optimisation (CRO) services for D2C brands, ecommerce, and scaling digital platforms. Fix leaky funnels, eliminate checkout friction, and run rigorous A/B tests.",
         url: "https://www.sarvopaya.com/services/Conversion-Rate-Optimisation",

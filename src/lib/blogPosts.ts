@@ -61,7 +61,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "reduce-customer-acquisition-cost-d2c-brands",
     title: "How to Reduce Customer Acquisition Cost (CAC) for D2C Brands",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "Reduce Customer Acquisition Cost",
     readTime: "15 min read",
     author: "Jay Solanki",
@@ -263,7 +263,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "seo-vs-paid-ads-d2c-brand",
     title: "SEO vs Paid Ads: Which Is Better for Growing a D2C Brand?",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "SEO vs Paid Ads",
     readTime: "15 min read",
     author: "Jay Solanki",
@@ -463,7 +463,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "meta-pixel-and-conversion-tracking-audit-services",
     title: "Meta Pixel and Conversion Tracking Audit Services",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "Conversion Tracking Audit",
     readTime: "14 min read",
     author: "Jay Solanki",
@@ -675,7 +675,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-create-a-winning-d2c-marketing-strategy",
     title: "How to Create a Winning D2C Marketing Strategy",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing Strategy",
     readTime: "16 min read",
     author: "Jay Solanki",
@@ -923,7 +923,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "customer-retention-d2c-marketing-guide",
     title: "Why Customer Retention Is Important for D2C Brands",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
@@ -1151,7 +1151,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "social-media-marketing-for-d2c-brands",
     title: "How Social Media Marketing Helps D2C Brands Grow",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
@@ -1379,7 +1379,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "biggest-marketing-challenges-d2c-brands",
     title: "The Biggest Marketing Challenges Faced by D2C Brands",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
@@ -1636,7 +1636,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-d2c-brands-acquire-first-1000-customers",
     title: "How D2C Brands Can Acquire Their First 1,000 Customers",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
@@ -1858,7 +1858,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "d2c-marketing-channels-guide",
     title: "12 Effective Marketing Channels for D2C Brands",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "17 min read",
     author: "Jay Solanki",
@@ -2168,7 +2168,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "d2c-vs-b2c-guide",
     title: "D2C vs B2C: Key Differences, Benefits and Business Models",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "13 min read",
     author: "Jay Solanki",
@@ -2421,7 +2421,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-build-d2c-brand-from-scratch",
     title: "How to Build a D2C Brand from Scratch: A Step-by-Step Guide",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "16 min read",
     author: "Jay Solanki",
@@ -2655,7 +2655,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "d2c-marketing-trends-2027",
     title: "10 D2C Marketing Trends for eCommerce Brands in 2027",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
@@ -2908,7 +2908,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "d2c-marketing-strategy-guide",
     title: "D2C Marketing Strategy: Complete Guide (2026)",
-    date: "October 2026",
+    date: "2026-10-01",
     tag: "D2C Marketing",
     readTime: "14 min read",
     author: "Jay Solanki",
@@ -3246,7 +3246,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "what-is-d2c-marketing-guide",
     title: "What Is D2C Marketing? A Complete 2026 Guide",
-    date: "October 2026",
+    date: "2026-10-01",
     tag: "D2C Marketing",
     readTime: "12 min read",
     author: "Jay Solanki",
@@ -3592,7 +3592,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ecommerce-contribution-margin-guide",
     title: "Contribution Margin Guide: Scale Your D2C Brand",
-    date: "September 2026",
+    date: "2026-09-01",
     tag: "Performance Marketing",
     readTime: "8 min read",
     author: "Sarvopaya Growth Team",
@@ -3620,7 +3620,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "n8n-marketing-automation-playbook",
     title: "Build a Lead Qualification Engine with n8n & AI",
-    date: "August 2026",
+    date: "2026-08-01",
     tag: "AI Automation",
     readTime: "7 min read",
     author: "Sarvopaya Automation Lab",
@@ -3648,7 +3648,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "technical-seo-geo-checklist-2026",
     title: "Technical SEO & GEO Checklist for 2026",
-    date: "July 2026",
+    date: "2026-07-01",
     tag: "SEO & GEO",
     readTime: "9 min read",
     author: "Sarvopaya SEO Practice",
@@ -3672,7 +3672,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "creative-fatigue-meta-ads-system",
     title: "Beat Creative Fatigue: Ad Testing System for Meta",
-    date: "June 2026",
+    date: "2026-06-01",
     tag: "Performance Marketing",
     readTime: "6 min read",
     author: "Sarvopaya Creative Studio",
@@ -3697,7 +3697,7 @@ export const blogPosts: BlogPost[] = [
     slug: "best-10-d2c-marketing-agency-india",
     title: "Best 10 D2C Marketing Agencies in India (2026 Edition)",
     image: "/images/best-10-d2c-marketing-agencies-india-banner.webp",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "18 min read",
     author: "Jay Solanki",
@@ -3815,7 +3815,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "performance-marketing-d2c-brands-increase-roas",
     title: "Performance Marketing for D2C Brands: Increase ROAS",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "Performance Marketing",
     readTime: "16 min read",
     author: "Jay Solanki",
@@ -3908,7 +3908,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "meta-pixel-setup-services-ecommerce",
     title: "Meta Pixel Setup for eCommerce: Complete 2026 Guide",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "Performance Marketing",
     readTime: "14 min read",
     author: "Jay Solanki",
@@ -4012,7 +4012,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "meta-pixel-installation-shopify-stores",
     title: "Meta Pixel Installation for Shopify Stores: 2026 Guide",
-    date: "November 2026",
+    date: "2026-11-01",
     tag: "Performance Marketing",
     readTime: "12 min read",
     author: "Jay Solanki",
@@ -4162,7 +4162,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "aeo-agency-guide",
     title: "AEO Agency: Complete Guide to Services, Strategies, Pricing & AI Search Optimization",
-    date: "December 2026",
+    date: "2026-12-01",
     tag: "AEO Agency",
     readTime: "18 min read",
     author: "Jay Solanki",
@@ -4408,7 +4408,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "best-aeo-agency-in-india",
     title: "Best AEO Agency in India: What to Look for Before Choosing an Agency",
-    date: "December 2026",
+    date: "2026-12-01",
     tag: "Best AEO Agency in India",
     readTime: "16 min read",
     author: "Jay Solanki",
@@ -4614,7 +4614,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "get-cited-by-chatgpt",
     title: "How to Get Your Brand Mentioned and Cited in ChatGPT Answers",
-    date: "December 2026",
+    date: "2026-12-01",
     tag: "Get Cited by ChatGPT",
     excerpt:
       "Learn how to get cited by ChatGPT and earn recurring brand mentions inside AI answers. A practical playbook covering OAI-SearchBot access, Bing indexing, answer-first content, entity signals, and off-site consensus.",
@@ -4840,7 +4840,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "hire-aeo-agency",
     title: "Why Your Business Should Hire an AEO Agency in 2026",
-    date: "December 2026",
+    date: "2026-12-01",
     tag: "Hire AEO Agency",
     excerpt:
       "Discover why forward-thinking B2B and D2C brands hire an AEO agency in 2026 to capture Google AI Overviews, ChatGPT citations, and high-intent buyer shortlists faster than in-house teams.",
@@ -5011,7 +5011,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "aeo-performance-metrics",
     title: "How to Measure AEO Performance: KPIs, Metrics and Reporting",
-    date: "December 2026",
+    date: "2026-12-01",
     tag: "AEO Metrics",
     excerpt:
       "Learn how to measure AEO performance with the right AEO metrics, KPIs, GA4 tracking setups, prompt benchmark panels, and executive reporting frameworks across ChatGPT, Perplexity, and Google AI Overviews.",

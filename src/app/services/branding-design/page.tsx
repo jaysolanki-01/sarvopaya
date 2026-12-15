@@ -392,7 +392,7 @@ export default function BrandingDesignPage() {
         "@type": "Service",
         name: "Branding & Design",
         serviceType: "Brand Identity & Visual Design",
-        provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description: "Strategic brand identity design, visual systems, packaging, and brand guidelines for D2C brands and growth-stage companies seeking premium positioning.",
         url: "https://www.sarvopaya.com/services/branding-design",
         areaServed: ["India", "United States", "United Kingdom", "United Arab Emirates"],

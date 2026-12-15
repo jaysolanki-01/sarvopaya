@@ -63,6 +63,13 @@ export default async function FounderPovPostPage({
       description: post.excerpt,
       url: canonicalUrl,
       datePublished: post.date,
+      dateModified: post.date,
+      image: {
+        "@type": "ImageObject",
+        url: "https://www.sarvopaya.com/images/homepage-og.webp",
+        width: 1456,
+        height: 816,
+      },
       inLanguage: "en-US",
       author: {
         "@type": "Person",

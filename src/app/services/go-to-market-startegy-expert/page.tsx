@@ -158,11 +158,7 @@ export default function GoToMarketStrategyExpertPage() {
         "@type": "Service",
         name: "Go-to-Market (GTM) Strategy Experts",
         serviceType: "Go-to-Market Strategy Consulting",
-        provider: {
-          "@type": "Organization",
-          name: "Sarvopaya",
-          url: "https://www.sarvopaya.com",
-        },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description:
           "First-principles GTM strategy consulting, ICP validation, positioning, pricing, and 90-day launch execution roadmaps for D2C brands, funded startups, and scaling businesses.",
         url: "https://www.sarvopaya.com/services/go-to-market-startegy-expert",

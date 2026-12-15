@@ -980,7 +980,7 @@ const jsonLd = {
     {
       "@type": "Service",
       name: "Advertising Services",
-      provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
+      provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
       description:
         "Digital advertising services combining creative strategy, media buying and distribution across Meta, Google, YouTube, LinkedIn, TikTok and more for D2C and consumer brands.",
       serviceType: "Digital Advertising",

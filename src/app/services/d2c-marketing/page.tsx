@@ -1114,35 +1114,10 @@ const jsonLd = {
         availability: "https://schema.org/InStock",
         url: "https://www.sarvopaya.com/contact",
       },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "48",
-        bestRating: "5",
-        worstRating: "1",
-      },
-      review: [
-        {
-          "@type": "Review",
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          author: { "@type": "Person", name: "Vikram Mehta" },
-          datePublished: "2026-08-14",
-          reviewBody:
-            "Sarvopaya overhauled our entire tracking stack with Meta CAPI and restructured our paid ad accounts. Our blended MER jumped from 2.4 to 4.1 within 90 days.",
-        },
-        {
-          "@type": "Review",
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          author: { "@type": "Person", name: "Ananya Sharma" },
-          datePublished: "2026-09-22",
-          reviewBody:
-            "Their creative testing framework and discipline around contribution margin instead of fake vanity ROAS completely revolutionized how we allocate media budgets.",
-        },
-      ],
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://www.sarvopaya.com/#organization",
+      "@id": "https://www.sarvopaya.com/#professional-service",
       name: "Sarvopaya",
       alternateName: "Sarvopaya Digital Growth Agency",
       url: "https://www.sarvopaya.com",
@@ -1168,7 +1143,7 @@ const jsonLd = {
       },
       founder: {
         "@type": "Person",
-        "@id": "https://www.sarvopaya.com/about#jay-solanki",
+        "@id": "https://www.sarvopaya.com/author/jay-solanki#jay-solanki",
         name: "Jay Solanki",
       },
       sameAs: [
@@ -1179,16 +1154,16 @@ const jsonLd = {
     },
     {
       "@type": "Person",
-      "@id": "https://www.sarvopaya.com/about#jay-solanki",
+      "@id": "https://www.sarvopaya.com/author/jay-solanki#jay-solanki",
       name: "Jay Solanki",
       jobTitle: "Founder & Growth Architect",
       worksFor: {
         "@type": "Organization",
         "@id": "https://www.sarvopaya.com/#organization",
       },
-      url: "https://www.sarvopaya.com/about",
+      url: "https://www.sarvopaya.com/author/jay-solanki",
       sameAs: [
-        "https://www.sarvopaya.com/about",
+        "https://www.sarvopaya.com/author/jay-solanki",
         "https://www.sarvopaya.com/resources/founders-pov",
       ],
     },

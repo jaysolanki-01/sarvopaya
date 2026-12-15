@@ -220,11 +220,7 @@ export default function LandingPagesFunnelsPage() {
         "@type": "Service",
         name: "Landing Pages & Funnels",
         serviceType: "Direct-Response Landing Page & Funnel Design",
-        provider: {
-          "@type": "Organization",
-          name: "Sarvopaya",
-          url: "https://www.sarvopaya.com",
-        },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description:
           "High-converting landing pages, advertorials, lead quiz funnels, and post-purchase upsells engineered to maximize paid ad ROAS on Meta and Google Ads.",
         url: "https://www.sarvopaya.com/services/landing-pages-funnels",

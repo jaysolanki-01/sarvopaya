@@ -776,7 +776,7 @@ export default function SeoPage() {
             "@context": "https://schema.org",
             "@type": "Service",
             name: "SEO Services",
-            provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
+            provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
             description:
               "SEO, AEO, and GEO services designed to improve search visibility across traditional search engines, AI-powered search experiences, and other modern discovery surfaces.",
             areaServed: "IN",

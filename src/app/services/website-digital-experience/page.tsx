@@ -44,7 +44,7 @@ const jsonLd = {
       name: "Website Development & Digital Experience",
       description:
         "Website development, CRO, and landing page design for brands that want a site that converts. Fast, modern, conversion-focused websites using Next.js, React and Shopify.",
-      provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
+      provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
       serviceType: "Website Development",
       areaServed: "India",
       hasOfferCatalog: {

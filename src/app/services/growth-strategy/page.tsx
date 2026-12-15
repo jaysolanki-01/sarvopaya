@@ -178,11 +178,7 @@ export default function GrowthStrategyPage() {
         "@type": "Service",
         name: "Growth Strategy Consulting",
         serviceType: "Growth Strategy",
-        provider: {
-          "@type": "Organization",
-          name: "Sarvopaya",
-          url: "https://www.sarvopaya.com",
-        },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description:
           "6 to 12-month growth strategy roadmap built on unit economics, channel prioritisation, and experiment velocity for high-growth brands and funded startups.",
         url: "https://www.sarvopaya.com/services/growth-strategy",

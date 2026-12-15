@@ -473,11 +473,7 @@ export default function SocialMediaMarketingPage() {
             "@context": "https://schema.org",
             "@type": "Service",
             name: "Social Media Marketing",
-            provider: {
-              "@type": "Organization",
-              name: "Sarvopaya",
-              url: "https://www.sarvopaya.com",
-            },
+            provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
             description:
               "Social media marketing services including strategy, content creation, community management, paid social advertising, and analytics, designed to build brand authority and generate measurable business outcomes.",
             areaServed: "IN",

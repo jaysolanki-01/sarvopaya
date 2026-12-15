@@ -132,11 +132,7 @@ export default function AIAutomationPage() {
         "@type": "Service",
         name: "AI Automation Agency",
         serviceType: "AI Automation",
-        provider: {
-          "@type": "Organization",
-          name: "Sarvopaya",
-          url: "https://www.sarvopaya.com",
-        },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         areaServed: ["IN", "US", "GB", "AE", "SA", "AU", "CA", "SG", "DE"],
         description:
           "AI-powered workflow automation using n8n, Make and LLM integrations for businesses worldwide. Marketing automation, business process automation, support automation and CRM automation.",

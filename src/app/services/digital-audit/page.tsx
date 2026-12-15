@@ -161,11 +161,7 @@ export default function DigitalAuditPage() {
         "@type": "Service",
         name: "360° Digital Growth Audit",
         serviceType: "Digital Marketing Audit",
-        provider: {
-          "@type": "Organization",
-          name: "Sarvopaya",
-          url: "https://www.sarvopaya.com",
-        },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description:
           "Comprehensive digital marketing audit analyzing paid ads, conversion rate optimization, technical SEO, and retention automation with a prioritized 90-day action plan.",
         url: "https://www.sarvopaya.com/services/digital-audit",

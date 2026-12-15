@@ -175,11 +175,7 @@ export default function OngoingAdvisoryPage() {
         "@type": "Service",
         name: "Ongoing Growth Advisory",
         serviceType: "Executive Growth Advisory & Fractional CMO",
-        provider: {
-          "@type": "Organization",
-          name: "Sarvopaya",
-          url: "https://www.sarvopaya.com",
-        },
+        provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
         description:
           "Monthly or weekly executive growth advisory retainer. A senior growth strategist in your corner, reviewing performance, course-correcting campaigns, preparing for fundraising and helping you make better decisions faster.",
         url: "https://www.sarvopaya.com/services/ongoing-advisory",
