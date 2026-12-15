@@ -31,6 +31,7 @@ function ThankYouContent() {
     if (fired) return;
     sessionStorage.setItem(`bs_${bookingId}`, "1");
     try {
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "conversion", { send_to: "AW-18621153647/xSPpCJiktMcdEO-Coa9F" });
       (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
         event: "booking_success",
         booking_id: bookingId,

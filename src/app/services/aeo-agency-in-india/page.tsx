@@ -161,6 +161,8 @@ function WhitepaperModal({ onClose }: { onClose: () => void }) {
         }),
       });
       if (!res.ok) throw new Error();
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "conversion", { send_to: "AW-18621153647/xSPpCJiktMcdEO-Coa9F" });
+      (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "whitepaper_download" });
       setStatus("success");
       setTimeout(() => {
         window.open("/whitepaper-ai-recommendation-gap.html", "_blank");
