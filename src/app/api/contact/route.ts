@@ -158,9 +158,9 @@ export async function POST(req: NextRequest) {
 
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      console.error("[Brevo] contact creation failed:", err);
+      console.error("[Brevo] contact creation failed — HTTP", res.status, JSON.stringify(err));
       return NextResponse.json(
-        { error: "Could not save contact. Please try again." },
+        { error: "Could not save contact. Please try again.", _brevo: err },
         { status: 502 }
       );
     }
