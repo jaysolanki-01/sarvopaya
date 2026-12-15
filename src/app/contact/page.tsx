@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, type FormEvent } from "react";
-import { getRecaptchaToken } from "@/lib/recaptcha";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -90,14 +89,12 @@ export default function ContactPage() {
     setErrorMsg("");
 
     const fd = new FormData(event.currentTarget);
-    const recaptchaToken = await getRecaptchaToken("contact_form");
     const payload = {
-      name:           fd.get("name") as string,
-      email:          fd.get("email") as string,
-      phone:          fd.get("phone") as string,
-      service:        fd.get("service") as string,
-      note:           fd.get("note") as string,
-      recaptchaToken,
+      name:    fd.get("name") as string,
+      email:   fd.get("email") as string,
+      phone:   fd.get("phone") as string,
+      service: fd.get("service") as string,
+      note:    fd.get("note") as string,
     };
 
     try {

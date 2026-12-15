@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { getRecaptchaToken } from "@/lib/recaptcha";
 import { motion, AnimatePresence } from "framer-motion";
 
 const STORAGE_KEY = "sarvopaya_lead_popup_shown";
@@ -34,7 +33,6 @@ export default function LeadPopup() {
     setErrorMsg("");
 
     const fd = new FormData(e.currentTarget);
-    const recaptchaToken = await getRecaptchaToken("lead_popup");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -45,7 +43,6 @@ export default function LeadPopup() {
           phone:   fd.get("phone") as string,
           service: "Popup Lead",
           note:    "Submitted via 15-second popup",
-          recaptchaToken,
         }),
       });
 

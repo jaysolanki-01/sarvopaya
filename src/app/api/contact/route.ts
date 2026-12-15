@@ -99,28 +99,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  // Verify reCAPTCHA token only when both keys are configured (site key = client loads script, secret key = server verifies)
-  const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
-  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-  if (recaptchaSecret && recaptchaSiteKey) {
-    if (!body.recaptchaToken) {
-      return NextResponse.json({ error: "reCAPTCHA token missing." }, { status: 400 });
-    }
-    try {
-      const verifyRes = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-        method: "POST",
-        headers: { "content-type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ secret: recaptchaSecret, response: body.recaptchaToken }).toString(),
-      });
-      const verifyData = await verifyRes.json() as { success: boolean; score: number };
-      if (!verifyData.success || verifyData.score < 0.5) {
-        return NextResponse.json({ error: "Spam check failed. Please try again." }, { status: 400 });
-      }
-    } catch {
-      // If verification call fails, let the submission through rather than blocking real users
-    }
-  }
-
   const { name, email, phone, service, note } = body;
 
   if (!name || !email) {
