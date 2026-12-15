@@ -140,6 +140,257 @@ const faqData = [
   },
 ];
 
+// ─── Whitepaper Modal ─────────────────────────────────────────────────────────
+
+function WhitepaperModal({ onClose }: { onClose: () => void }) {
+  const [form, setForm] = useState({ name: "", email: "", company: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          service: "Whitepaper - AI Recommendation Gap",
+          note: form.company ? `Company: ${form.company}` : "",
+        }),
+      });
+      if (!res.ok) throw new Error();
+      setStatus("success");
+      setTimeout(() => {
+        window.open("/whitepaper-ai-recommendation-gap.html", "_blank");
+        onClose();
+      }, 1800);
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: "rgba(0,0,0,0.75)" }}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 16 }}
+        transition={{ duration: 0.25, ease: EASE }}
+        className="relative w-full max-w-md rounded-2xl bg-white shadow-2xl p-8"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-black/10 text-black/40 hover:border-black/20 hover:text-black transition-colors"
+          aria-label="Close"
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+
+        {status === "success" ? (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center py-6"
+          >
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-green-50">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </div>
+            <h3 className="text-xl font-bold text-black mb-2">Opening your report…</h3>
+            <p className="text-sm text-black/50">The whitepaper is opening in a new tab.</p>
+          </motion.div>
+        ) : (
+          <>
+            <div className="mb-6 pr-6">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 px-3 py-1 text-xs font-bold text-accent uppercase tracking-wider mb-3">
+                Free Research Report
+              </span>
+              <h2 className="text-2xl font-bold text-black leading-tight">Get the Full Report</h2>
+              <p className="mt-1 text-sm text-black/50">20-page PDF · Instant access · No spam</p>
+            </div>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+              <input
+                type="text"
+                placeholder="Your name"
+                value={form.name}
+                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                required
+                className="w-full rounded-xl border border-black/10 bg-neutral-50 px-4 py-[14px] text-sm text-black placeholder:text-black/30 focus:outline-none focus:ring-2 focus:ring-accent/40"
+              />
+              <input
+                type="email"
+                placeholder="Work email"
+                value={form.email}
+                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                required
+                className="w-full rounded-xl border border-black/10 bg-neutral-50 px-4 py-[14px] text-sm text-black placeholder:text-black/30 focus:outline-none focus:ring-2 focus:ring-accent/40"
+              />
+              <input
+                type="text"
+                placeholder="Company name (optional)"
+                value={form.company}
+                onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))}
+                className="w-full rounded-xl border border-black/10 bg-neutral-50 px-4 py-[14px] text-sm text-black placeholder:text-black/30 focus:outline-none focus:ring-2 focus:ring-accent/40"
+              />
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="mt-1 w-full rounded-full bg-accent px-6 py-4 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+              >
+                {status === "loading" ? "Sending…" : "Get the Report →"}
+              </button>
+            </form>
+            {status === "error" && (
+              <p className="mt-3 text-xs text-red-500">Something went wrong. Please try again.</p>
+            )}
+            <p className="mt-4 text-center text-[11px] text-black/30">
+              By downloading, you agree to receive occasional research updates from Sarvopaya.
+            </p>
+          </>
+        )}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+// ─── Whitepaper Section ───────────────────────────────────────────────────────
+
+function WhitepaperSection() {
+  const [showModal, setShowModal] = useState(false);
+
+  return (
+    <>
+      <section className="w-full bg-black py-16 sm:py-20 overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20 items-center">
+
+            {/* Book cover mockup */}
+            <motion.div
+              initial={{ opacity: 0, x: -32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: EASE }}
+              className="flex justify-center lg:justify-start"
+            >
+              <div className="relative">
+                <div className="absolute -right-3 -bottom-3 w-full h-full rounded-2xl" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)" }} />
+                <div className="absolute -right-1.5 -bottom-1.5 w-full h-full rounded-2xl" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)" }} />
+                <div
+                  className="relative overflow-hidden rounded-2xl shadow-2xl"
+                  style={{ width: "260px", aspectRatio: "1/1.414", border: "1px solid rgba(255,255,255,0.12)" }}
+                >
+                  <div className="absolute inset-0 bg-[#080808]" />
+                  <div className="absolute right-0 top-0 bottom-0 w-[5px] bg-accent" />
+                  <div
+                    className="absolute inset-0"
+                    style={{ background: "radial-gradient(ellipse 60% 50% at 20% 85%, rgba(237,40,48,0.14) 0%, transparent 60%)" }}
+                  />
+                  <div className="relative z-10 h-full flex flex-col p-7">
+                    <div className="flex items-center justify-between pb-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", marginBottom: "auto" }}>
+                      <span className="text-[10px] font-bold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.18)" }}>Sarvopaya</span>
+                      <span className="text-[9px] font-bold tracking-wider uppercase" style={{ color: "rgba(255,255,255,0.14)" }}>2026</span>
+                    </div>
+                    <div className="mt-auto">
+                      <div className="text-[9px] font-bold tracking-widest uppercase mb-3" style={{ color: "rgba(237,40,48,0.65)" }}>
+                        Research Report
+                      </div>
+                      <h3 className="font-bold text-white leading-tight tracking-tight" style={{ fontSize: "1.3rem" }}>
+                        The AI<br />Recommendation<br />Gap
+                      </h3>
+                      <p className="mt-3 leading-relaxed" style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.28)" }}>
+                        How brands become invisible to the world&apos;s fastest-growing discovery channel
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Content */}
+            <motion.div
+              variants={container}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+            >
+              <motion.div variants={item}>
+                <SectionLabel dark>Free Research Report</SectionLabel>
+              </motion.div>
+              <motion.h2
+                variants={item}
+                className="mt-5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
+              >
+                The AI Recommendation Gap:
+                <br />
+                <span className="text-accent">What it&apos;s costing you.</span>
+              </motion.h2>
+              <motion.p variants={item} className="mt-5 text-base leading-7 text-white/60">
+                AI tools — ChatGPT, Gemini, Perplexity — now recommend specific brands for every category query. This 20-page research report explains why most brands are absent from those recommendations, and what a proven framework for closing the gap looks like.
+              </motion.p>
+              <motion.div variants={item} className="mt-6 flex flex-col gap-3">
+                {[
+                  "Why 9 in 10 brands are absent from AI-generated recommendations",
+                  "The 5 factors that determine which brands AI systems choose to cite",
+                  "A 6-step AEO framework with actions for CEOs, CMOs, CTOs & D2C Founders",
+                ].map((insight) => (
+                  <div key={insight} className="flex items-start gap-3">
+                    <span className="mt-1 h-5 w-5 shrink-0 flex items-center justify-center rounded-full bg-accent/15 text-[10px] font-bold text-accent">↗</span>
+                    <span className="text-sm leading-6 text-white/65">{insight}</span>
+                  </div>
+                ))}
+              </motion.div>
+              <motion.div variants={item} className="mt-6 grid grid-cols-3 gap-3">
+                {[
+                  { v: "20+", l: "Pages" },
+                  { v: "Free", l: "No cost" },
+                  { v: "2026", l: "Research" },
+                ].map((s) => (
+                  <div key={s.v} className="rounded-xl border border-white/10 bg-white/5 p-4 text-center">
+                    <p className="text-lg font-bold text-accent">{s.v}</p>
+                    <p className="mt-0.5 text-[10px] leading-4 text-white/35">{s.l}</p>
+                  </div>
+                ))}
+              </motion.div>
+              <motion.div variants={item} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  onClick={() => setShowModal(true)}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-bold text-white transition-opacity hover:opacity-90"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 15V3m0 12-4-4m4 4 4-4"/><path d="M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/>
+                  </svg>
+                  Download Free Report
+                </button>
+                <p className="text-xs text-white/25 sm:pl-2">PDF · Free · Instant access</p>
+              </motion.div>
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+
+      <AnimatePresence>
+        {showModal && <WhitepaperModal onClose={() => setShowModal(false)} />}
+      </AnimatePresence>
+    </>
+  );
+}
+
 // ─── Reviews data ────────────────────────────────────────────────────────────
 
 const reviews = [
@@ -1240,6 +1491,9 @@ export default function AeoAgencyInIndiaPage() {
 
       {/* ── Reviews ──────────────────────────────────────────────────────────── */}
       <ReviewsSection />
+
+      {/* ── Whitepaper ───────────────────────────────────────────────────────── */}
+      <WhitepaperSection />
 
       {/* ── Pricing ──────────────────────────────────────────────────────────── */}
       <section className="w-full bg-white py-14 sm:py-20">

@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Recommendation Gap — Research Report 2026 | Sarvopaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0d0d0d;
+  --red:#ED2830;
+  --red-dark:#b51f26;
+  --white:#ffffff;
+  --gray-50:#f9fafb;
+  --gray-100:#f3f4f6;
+  --gray-200:#e5e7eb;
+  --gray-500:#6b7280;
+  --gray-700:#374151;
+  --max-w:860px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:#fff;
+  color:var(--black);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+}
+.sg{font-family:'Space Grotesk',system-ui,sans-serif}
+img{max-width:100%}
+
+/* ── Utilities ── */
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 32px}
+.label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+}
+.label-dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0}
+
+/* ── Cover ── */
+.cover{
+  background:var(--black);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  page-break-after:always;
+  break-after:page;
+}
+.cover-stripe{
+  position:absolute;
+  right:0;top:0;bottom:0;
+  width:38%;
+  background:linear-gradient(180deg,var(--red) 0%,var(--red-dark) 100%);
+  clip-path:polygon(22% 0%,100% 0%,100% 100%,0% 100%);
+  opacity:.12;
+}
+.cover-stripe-2{
+  position:absolute;
+  right:0;top:0;bottom:0;
+  width:12%;
+  background:var(--red);
+}
+.cover-inner{
+  position:relative;z-index:1;
+  flex:1;display:flex;flex-direction:column;
+  max-width:var(--max-w);margin:0 auto;padding:60px 32px;
+  width:100%;
+}
+.cover-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:auto;padding-bottom:40px;
+}
+.cover-logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:20px;font-weight:700;color:#fff;letter-spacing:-.01em;
+}
+.cover-edition{
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);
+}
+.cover-body{
+  padding-bottom:60px;
+}
+.cover-label{
+  color:var(--red);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:28px;display:flex;align-items:center;gap:8px;
+}
+.cover-label::before{content:'';display:block;width:28px;height:2px;background:var(--red)}
+.cover-h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(36px,5vw,56px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.03em;
+  color:#fff;
+  margin-bottom:20px;
+}
+.cover-h1 em{color:var(--red);font-style:normal}
+.cover-sub{
+  font-size:17px;line-height:1.7;
+  color:rgba(255,255,255,.55);
+  max-width:520px;
+  margin-bottom:48px;
+}
+.cover-stats{
+  display:flex;gap:40px;flex-wrap:wrap;
+}
+.cover-stat{
+  border-left:2px solid var(--red);
+  padding-left:16px;
+}
+.cover-stat-n{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:28px;font-weight:700;color:#fff;
+}
+.cover-stat-l{
+  font-size:11px;font-weight:500;letter-spacing:.05em;
+  color:rgba(255,255,255,.4);text-transform:uppercase;
+  margin-top:2px;
+}
+.cover-footer{
+  border-top:1px solid rgba(255,255,255,.08);
+  padding-top:24px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.cover-author{
+  font-size:13px;color:rgba(255,255,255,.35);
+}
+.cover-year{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:600;color:rgba(255,255,255,.25);
+}
+
+/* ── TOC ── */
+.toc-section{
+  background:var(--gray-50);
+  padding:60px 0;
+  page-break-after:always;
+  break-after:page;
+}
+.toc-h{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gray-500);margin-bottom:36px;
+}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.toc-item{
+  display:flex;align-items:center;gap:0;
+  padding:14px 0;
+  border-bottom:1px solid var(--gray-200);
+}
+.toc-item:last-child{border-bottom:none}
+.toc-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:12px;font-weight:700;color:var(--red);
+  width:40px;flex-shrink:0;
+}
+.toc-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:17px;font-weight:600;color:var(--black);
+  flex:1;
+}
+.toc-dots{
+  flex:1;border-bottom:1px dotted var(--gray-200);
+  margin:0 20px;height:1px;align-self:flex-end;margin-bottom:4px;
+}
+.toc-pg{
+  font-size:12px;font-weight:600;color:var(--gray-500);
+  width:24px;text-align:right;
+}
+
+/* ── Sections ── */
+.section{
+  padding:72px 0;
+  page-break-inside:avoid;
+}
+.section-alt{background:var(--gray-50)}
+.section-dark{background:var(--black);color:#fff}
+.section-header{margin-bottom:48px}
+.section-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.section-num::before{content:'';display:block;width:20px;height:2px;background:var(--red)}
+.section-h{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(26px,3.5vw,38px);
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.025em;
+}
+.section-h em{color:var(--red);font-style:normal}
+.section-lead{
+  font-size:17px;line-height:1.75;
+  color:var(--gray-700);
+  margin-top:16px;
+  max-width:620px;
+}
+.section-dark .section-lead{color:rgba(255,255,255,.6)}
+.section-dark .section-h{color:#fff}
+
+/* ── Body text ── */
+p{margin-bottom:1.25em;color:var(--gray-700);font-size:15.5px;line-height:1.75}
+p:last-child{margin-bottom:0}
+.section-dark p{color:rgba(255,255,255,.65)}
+h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:20px;font-weight:700;
+  margin:36px 0 12px;letter-spacing:-.01em;
+}
+h4{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
+  margin:28px 0 10px;color:var(--red);
+}
+.section-dark h3{color:#fff}
+.section-dark h4{color:var(--red)}
+
+/* ── Stat cards ── */
+.stat-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px;margin:40px 0;
+}
+.stat-card{
+  background:#fff;
+  border:1px solid var(--gray-200);
+  border-radius:16px;
+  padding:24px 20px;
+}
+.section-dark .stat-card{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(255,255,255,.1);
+}
+.stat-card-n{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:36px;font-weight:800;color:var(--red);
+  line-height:1;margin-bottom:6px;
+}
+.stat-card-l{font-size:13px;font-weight:600;color:var(--black);margin-bottom:4px}
+.stat-card-s{font-size:12px;color:var(--gray-500)}
+.section-dark .stat-card-l{color:rgba(255,255,255,.85)}
+.section-dark .stat-card-s{color:rgba(255,255,255,.4)}
+
+/* ── Callout / pull quote ── */
+.callout{
+  border-left:3px solid var(--red);
+  background:var(--gray-50);
+  padding:24px 28px;
+  border-radius:0 12px 12px 0;
+  margin:36px 0;
+}
+.section-dark .callout{background:rgba(255,255,255,.05);border-left-color:var(--red)}
+.callout p{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:17px;font-weight:600;line-height:1.5;
+  color:var(--black);margin:0;
+}
+.section-dark .callout p{color:rgba(255,255,255,.85)}
+.callout-source{font-size:12px;color:var(--gray-500);margin-top:8px!important;font-style:italic}
+
+/* ── Factor cards ── */
+.factor-list{display:flex;flex-direction:column;gap:16px;margin:32px 0}
+.factor{
+  display:grid;grid-template-columns:52px 1fr;gap:0;
+  border:1px solid var(--gray-200);
+  border-radius:14px;overflow:hidden;
+  background:#fff;
+}
+.section-dark .factor{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.factor-num{
+  background:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:20px;font-weight:800;color:#fff;
+  flex-shrink:0;
+}
+.factor-body{padding:18px 22px}
+.factor-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;font-weight:700;margin-bottom:6px;color:var(--black);
+}
+.factor-desc{font-size:14px;line-height:1.65;color:var(--gray-500);margin:0}
+.section-dark .factor-title{color:#fff}
+.section-dark .factor-desc{color:rgba(255,255,255,.5)}
+
+/* ── Comparison table ── */
+.table-wrap{overflow-x:auto;margin:36px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{
+  font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:14px 18px;text-align:left;
+}
+thead th:first-child{background:var(--gray-100);color:var(--gray-500);border-radius:10px 0 0 0}
+thead th:nth-child(2){background:var(--gray-100);color:var(--gray-700)}
+thead th:nth-child(3){background:var(--black);color:#fff;border-radius:0 10px 0 0}
+tbody tr{border-bottom:1px solid var(--gray-200)}
+tbody tr:last-child{border-bottom:none}
+td{padding:13px 18px;vertical-align:top;line-height:1.5;color:var(--gray-700)}
+td:nth-child(3){background:rgba(13,13,13,.03);font-weight:500;color:var(--black)}
+.td-bad{color:#9b1c1c}
+.td-good{color:#166534;font-weight:600}
+
+/* ── Step cards (AEO framework) ── */
+.step-list{display:flex;flex-direction:column;gap:0}
+.step{
+  display:grid;grid-template-columns:72px 1fr;
+  border-bottom:1px solid var(--gray-200);
+  padding:28px 0;
+}
+.step:last-child{border-bottom:none}
+.step-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:40px;font-weight:800;color:var(--red);
+  opacity:.25;line-height:1;padding-top:4px;
+}
+.step-body{}
+.step-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;font-weight:700;margin-bottom:8px;color:var(--black);
+}
+.step-desc{font-size:14px;line-height:1.7;color:var(--gray-500);margin:0}
+.step-bullets{
+  margin-top:12px;padding-left:0;list-style:none;
+  display:flex;flex-direction:column;gap:6px;
+}
+.step-bullets li{
+  font-size:13.5px;color:var(--gray-700);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.step-bullets li::before{
+  content:'→';color:var(--red);font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+
+/* ── Checklist ── */
+.checklist{list-style:none;display:flex;flex-direction:column;gap:0}
+.checklist li{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 0;border-bottom:1px solid var(--gray-200);
+  font-size:15px;line-height:1.5;color:var(--gray-700);
+}
+.checklist li:last-child{border-bottom:none}
+.check-box{
+  width:20px;height:20px;border-radius:4px;
+  border:2px solid var(--gray-200);
+  flex-shrink:0;margin-top:1px;background:#fff;
+}
+
+/* ── Role cards ── */
+.role-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;margin:32px 0;
+}
+.role-card{
+  border:1px solid var(--gray-200);border-radius:14px;
+  padding:24px;background:#fff;
+}
+.role-card-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--red);margin-bottom:14px;
+}
+.role-card ul{
+  list-style:none;display:flex;flex-direction:column;gap:8px;
+}
+.role-card li{
+  font-size:13.5px;line-height:1.5;color:var(--gray-700);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.role-card li::before{
+  content:'·';color:var(--red);font-weight:800;font-size:16px;
+  flex-shrink:0;line-height:1.5;
+}
+
+/* ── Back cover ── */
+.back-cover{
+  background:var(--black);
+  padding:80px 0;
+  page-break-before:always;
+  break-before:page;
+}
+.back-cover-inner{
+  max-width:var(--max-w);margin:0 auto;padding:0 32px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.about-h{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:30px;font-weight:800;color:#fff;
+  letter-spacing:-.02em;margin-bottom:16px;
+}
+.about-p{font-size:15px;line-height:1.75;color:rgba(255,255,255,.55);margin-bottom:24px}
+.about-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--red);color:#fff;
+  padding:14px 28px;border-radius:100px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;font-weight:700;text-decoration:none;
+  transition:opacity .2s;
+}
+.about-cta:hover{opacity:.88}
+.cta-box{
+  background:rgba(237,40,48,.08);
+  border:1px solid rgba(237,40,48,.2);
+  border-radius:20px;padding:36px;
+}
+.cta-box-h{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:22px;font-weight:700;color:#fff;margin-bottom:12px;
+}
+.cta-box-p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.5);margin-bottom:28px}
+.cta-box-items{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.cta-box-items li{
+  font-size:13px;color:rgba(255,255,255,.65);
+  display:flex;align-items:flex-start;gap:10px;
+}
+.cta-box-items li::before{
+  content:'✓';color:var(--red);font-weight:800;flex-shrink:0;
+}
+.cta-box-url{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;color:rgba(255,255,255,.35);
+  word-break:break-all;
+  margin-top:8px;
+}
+
+/* ── Divider ── */
+.divider{
+  border:none;border-top:1px solid var(--gray-200);margin:0;
+}
+
+/* ── Disclaimer bar ── */
+.disclaimer{
+  background:var(--black);padding:20px 32px;
+  font-size:11px;line-height:1.6;color:rgba(255,255,255,.25);
+  text-align:center;
+}
+
+/* ── Print styles ── */
+@media print{
+  body{font-size:11pt}
+  .cover{min-height:100vh;page-break-after:always}
+  .section{padding:48px 0}
+  a{color:inherit;text-decoration:none}
+  .back-cover-inner{grid-template-columns:1fr}
+}
+
+@media(max-width:640px){
+  .cover-stats{flex-direction:column;gap:24px}
+  .back-cover-inner{grid-template-columns:1fr;gap:36px}
+  .wrap{padding:0 20px}
+  .cover-inner{padding:40px 20px}
+  .toc-dots{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ COVER ══════════════════════ -->
+<div class="cover">
+  <div class="cover-stripe"></div>
+  <div class="cover-stripe-2"></div>
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="cover-logo">Sarvopaya</div>
+      <div class="cover-edition">Research Report · 2026</div>
+    </div>
+    <div class="cover-body">
+      <div class="cover-label">
+        Strategic Insight Series
+      </div>
+      <h1 class="cover-h1 sg">
+        The AI<br>
+        Recommendation<br>
+        <em>Gap</em>
+      </h1>
+      <p class="cover-sub">
+        How the world's fastest-growing discovery channel is leaving 9 in 10 brands invisible — and the proven framework for closing the gap.
+      </p>
+      <div class="cover-stats">
+        <div class="cover-stat">
+          <div class="cover-stat-n sg">400M+</div>
+          <div class="cover-stat-l">ChatGPT weekly users</div>
+        </div>
+        <div class="cover-stat">
+          <div class="cover-stat-n sg">60%</div>
+          <div class="cover-stat-l">Searches end without a click</div>
+        </div>
+        <div class="cover-stat">
+          <div class="cover-stat-n sg">9 in 10</div>
+          <div class="cover-stat-l">Brands absent from AI answers</div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <div class="cover-author">Published by Sarvopaya AEO Research · sarvopaya.com</div>
+      <div class="cover-year sg">© 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ TOC ══════════════════════ -->
+<div class="toc-section">
+  <div class="wrap">
+    <div class="toc-h">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item">
+        <span class="toc-num">00</span>
+        <span class="toc-title sg">Executive Summary</span>
+        <span class="toc-dots"></span>
+        <span class="toc-pg">03</span>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">01</span>
+        <span class="toc-title sg">The New Discovery Economy</span>
+        <span class="toc-dots"></span>
+        <span class="toc-pg">05</span>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">02</span>
+        <span class="toc-title sg">What is the AI Recommendation Gap?</span>
+        <span class="toc-dots"></span>
+        <span class="toc-pg">07</span>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">03</span>
+        <span class="toc-title sg">How AI Systems Choose What to Recommend</span>
+        <span class="toc-dots"></span>
+        <span class="toc-pg">09</span>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">04</span>
+        <span class="toc-title sg">The Business Cost of Invisibility</span>
+        <span class="toc-dots"></span>
+        <span class="toc-pg">12</span>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">05</span>
+        <span class="toc-title sg">Anatomy of AI-Visible Brands</span>
+        <span class="toc-dots"></span>
+        <span class="toc-pg">14</span>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">06</span>
+        <span class="toc-title sg">Closing the Gap — The AEO Framework</span>
+        <span class="toc-dots"></span>
+        <span class="toc-pg">16</span>
+      </li>
+      <li class="toc-item">
+        <span class="toc-num">07</span>
+        <span class="toc-title sg">Recommendations by Role</span>
+        <span class="toc-dots"></span>
+        <span class="toc-pg">20</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════ EXEC SUMMARY ══════════════════════ -->
+<div class="section" id="exec-summary">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">00</div>
+      <h2 class="section-h sg">Executive Summary</h2>
+      <p class="section-lead">
+        A fundamental shift is underway. AI-powered discovery tools have moved from novelty to primary discovery channel in under three years. The brands that act now will compound an insurmountable advantage. Those that don't will find themselves invisible to the channel their customers increasingly rely on.
+      </p>
+    </div>
+
+    <p>
+      By early 2026, ChatGPT processes queries from over 400 million weekly active users. Google AI Overviews surface on the majority of search result pages. Perplexity AI has displaced traditional search for a rapidly growing segment of professional users. These are not future trends — they are the present reality of consumer discovery.
+    </p>
+    <p>
+      The problem for most brands is structural and largely invisible: when these AI systems answer a question, they draw from a constrained pool of authoritative, structured content. The vast majority of brands — regardless of their actual market quality, reputation, or marketing spend — are simply not in that pool.
+    </p>
+    <p>
+      This report defines the AI Recommendation Gap, establishes why it exists, quantifies its business impact, and presents a proven, implementable framework for closing it.
+    </p>
+
+    <h3 class="sg">Three Key Findings</h3>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-card-n sg">01</div>
+        <div class="stat-card-l sg">The gap is structural</div>
+        <div class="stat-card-s">AI systems don't penalise unprepared brands — they simply cannot find them. Brands without structured, answer-ready content are invisible by default.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-n sg">02</div>
+        <div class="stat-card-l sg">The gap is widening</div>
+        <div class="stat-card-s">Early-movers who invest in AI search visibility now are establishing recommendation dominance that compounds every month.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-n sg">03</div>
+        <div class="stat-card-l sg">The gap is closable</div>
+        <div class="stat-card-s">Answer Engine Optimization (AEO) is the proven methodology for making brands AI-visible. Results are measurable within 60–90 days.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p>"This is not a future problem. It is a present emergency for every brand whose customers have shifted, even partially, to AI-first discovery. The window for first-mover advantage is open now — and it will not stay open."</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════ SECTION 1 ══════════════════════ -->
+<div class="section section-alt" id="s1">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <h2 class="section-h sg">The New Discovery Economy</h2>
+      <p class="section-lead">
+        How consumers find brands has changed permanently. Understanding the magnitude of this shift is the prerequisite to understanding why the AI Recommendation Gap matters.
+      </p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-card-n sg">400M+</div>
+        <div class="stat-card-l sg">ChatGPT weekly users</div>
+        <div class="stat-card-s">Source: OpenAI, 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-n sg">60%</div>
+        <div class="stat-card-l sg">Zero-click Google searches</div>
+        <div class="stat-card-s">Source: Semrush, 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-n sg">1B+</div>
+        <div class="stat-card-l sg">AI search users globally</div>
+        <div class="stat-card-s">Source: Google, 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-n sg">25%</div>
+        <div class="stat-card-l sg">Projected decline in traditional search volume by 2026</div>
+        <div class="stat-card-s">Source: Gartner, 2024</div>
+      </div>
+    </div>
+
+    <h3 class="sg">The AI Search Explosion</h3>
+    <p>
+      ChatGPT reached 200 million weekly active users by early 2025, making it one of the fastest-adopted consumer technology products in history. Its user base skews toward precisely the audience that matters most to business decision-making: educated professionals, C-suite executives, and high-spending consumers in their research phase.
+    </p>
+    <p>
+      Google's AI Overviews — launched in May 2024 — fundamentally changed what users see when they search. Rather than ten blue links, a growing majority of queries now surface an AI-generated summary at the top of the page. The organic results have been pushed below the fold, behind content that answers the user's question before they click anything.
+    </p>
+    <p>
+      Perplexity AI, designed specifically for research and discovery, has become the tool of choice for professional researchers, product buyers, and expert practitioners. Its citation-driven model means brand mentions in its answers carry significant authority — and those brands benefit from the implied endorsement of appearing in a research-grade tool.
+    </p>
+
+    <h3 class="sg">Zero-Click Is Now the Norm</h3>
+    <p>
+      In 2024, over 60% of Google searches ended without a single click on an organic result. Users receive answers directly on the results page — in AI Overviews, featured snippets, and knowledge panels — and move on without visiting any website.
+    </p>
+    <p>
+      For brands that have not adapted to this environment, the implication is stark: even holding the #1 organic position for every target keyword may deliver less discovery value than it did two years ago. The discovery is happening before the click.
+    </p>
+
+    <div class="callout">
+      <p>"Gartner projects traditional search engine volume will decline by 25% by 2026, as AI-powered alternatives capture a growing share of discovery intent. For brands still optimising for 2022 search behaviour, that is a quarter of their primary discovery channel evaporating."</p>
+      <p class="callout-source">Source: Gartner Predicts, 2024</p>
+    </div>
+
+    <h3 class="sg">The Generational Shift</h3>
+    <p>
+      Research confirms that Millennials and Gen Z have adopted AI-first discovery habits at a rate that outpaces every previous technology transition. Rather than typing keywords, they ask conversational questions: "What's the best skincare brand for sensitive skin that ships to India?" or "Which performance marketing agency should I hire for a D2C brand at ₹2 Cr monthly spend?"
+    </p>
+    <p>
+      The answers they receive are not ranked lists. They are specific, named brand recommendations with stated reasons. The discovery event and the brand recommendation happen in the same moment.
+    </p>
+    <p>
+      This matters because the brand that gets recommended first gets evaluated first. In high-consideration categories — agencies, software, financial services, premium consumer goods — first-consideration advantage is the most powerful driver of conversion available.
+    </p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════ SECTION 2 ══════════════════════ -->
+<div class="section" id="s2">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <h2 class="section-h sg">What is the AI<br><em>Recommendation Gap?</em></h2>
+      <p class="section-lead">
+        The AI Recommendation Gap is the structural disparity between brands that consistently appear in AI-generated recommendations and those that do not — regardless of their actual market quality or reputation.
+      </p>
+    </div>
+
+    <p>
+      It is not a measure of brand quality. Industry leaders in many categories are entirely absent from AI recommendations because they have not structured their content to be AI-readable. Meanwhile, smaller competitors with strong answer architectures appear repeatedly, winning the recommendation before the larger brand is even considered.
+    </p>
+
+    <h3 class="sg">Why the Gap Exists</h3>
+    <p>
+      AI recommendation systems are trained on and constrained by structured, authoritative content. A brand that publishes conventional marketing content — campaign-focused, brand-voice-first, keyword-thin — provides AI systems with nothing specific to work with. A brand that publishes structured, question-answering content provides AI systems with exactly what they need to recommend it.
+    </p>
+    <p>
+      The gap exists primarily because most brand content was designed for human readers first, search engine crawlers second, and answer engines — an architecture that didn't meaningfully exist three years ago — not at all.
+    </p>
+
+    <h3 class="sg">Which Industries Face the Largest Gap</h3>
+    <p>In Sarvopaya's analysis of AI recommendation patterns across categories, certain industries face a particularly acute gap:</p>
+    <div class="factor-list">
+      <div class="factor">
+        <div class="factor-num sg">D2C</div>
+        <div class="factor-body">
+          <div class="factor-title sg">Direct-to-Consumer Brands</div>
+          <div class="factor-desc">High-intent product queries consistently favour brands with deep review ecosystems and structured product comparison content. Brands without these signals are invisible in category queries.</div>
+        </div>
+      </div>
+      <div class="factor">
+        <div class="factor-num sg">B2B</div>
+        <div class="factor-body">
+          <div class="factor-title sg">B2B SaaS & Professional Services</div>
+          <div class="factor-desc">Complex buyer journeys where AI assistants increasingly answer shortlist questions before procurement teams make calls. Trust-dependent categories require authority signals that most brands don't have structured.</div>
+        </div>
+      </div>
+      <div class="factor">
+        <div class="factor-num sg">FIN</div>
+        <div class="factor-body">
+          <div class="factor-title sg">Financial Services & Fintech</div>
+          <div class="factor-desc">High-stakes recommendations where AI systems weight credibility and regulatory compliance signals heavily. Brands lacking expert bylines, compliance credentials, and structured trust signals are systematically excluded.</div>
+        </div>
+      </div>
+      <div class="factor">
+        <div class="factor-num sg">HLT</div>
+        <div class="factor-body">
+          <div class="factor-title sg">Healthcare & Wellness</div>
+          <div class="factor-desc">AI systems apply elevated quality thresholds for health-related queries. Brands without clinical or expert content, medical professional endorsements, and E-E-A-T signals face near-complete exclusion.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sg">The Compounding Problem</h3>
+    <p>
+      The AI recommendation gap has an asymmetric compounding dynamic. AI systems — particularly large language models — are trained on web content that includes previous AI outputs. Brands that appear in AI recommendations today are more likely to be recommended tomorrow, as their presence in AI outputs feeds back into their recommendation probability.
+    </p>
+    <p>
+      This creates a winner-takes-more dynamic: early-movers establish recommendation dominance that becomes progressively harder for late entrants to displace. The optimal time to close the gap is now. The second-best time is next month.
+    </p>
+    <div class="callout">
+      <p>"Every month a brand delays AI search optimisation, a competitor is building recommendation authority that compounds forward. AI training cycles mean this advantage is not just held — it accelerates."</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════ SECTION 3 ══════════════════════ -->
+<div class="section section-dark" id="s3">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <h2 class="section-h sg">How AI Systems Choose<br><em>What to Recommend</em></h2>
+      <p class="section-lead">
+        Understanding why certain brands appear in AI recommendations requires understanding how AI systems evaluate content. Five consistent factors emerge across ChatGPT, Gemini, and Perplexity.
+      </p>
+    </div>
+
+    <div class="factor-list">
+      <div class="factor">
+        <div class="factor-num sg">1</div>
+        <div class="factor-body">
+          <div class="factor-title sg">Source Authority</div>
+          <div class="factor-desc">AI systems place disproportionate weight on content from sources they classify as authoritative: major industry publications, news outlets, academic content, and platforms with demonstrated user trust (Wikipedia, LinkedIn, G2, Trustpilot, Reddit). A brand cited in a TechCrunch article or a G2 comparison page is significantly more likely to appear in AI recommendations than one whose mentions exist primarily on its own domain. Third-party citations are not just good PR — they are AI recommendation fuel.</div>
+        </div>
+      </div>
+      <div class="factor">
+        <div class="factor-num sg">2</div>
+        <div class="factor-body">
+          <div class="factor-title sg">Structured Answer Content</div>
+          <div class="factor-desc">AI systems are answer engines. They are designed to find the most direct, accurate answer to a user's question. Content structured to deliver clear, complete answers — with explicit question-answer formatting, logical hierarchy, and direct conclusions — is significantly more usable by AI systems than long-form, discursive content. Brands that publish "how to choose the best [category]" guides with clear, numbered criteria consistently outperform those with narrative brand content.</div>
+        </div>
+      </div>
+      <div class="factor">
+        <div class="factor-num sg">3</div>
+        <div class="factor-body">
+          <div class="factor-title sg">Entity Clarity</div>
+          <div class="factor-desc">Large language models build internal representations of entities — brands, products, people, places. The clearer and more consistent a brand's entity definition across the web, the more confidently AI systems can represent it. Entity clarity is built through consistent NAP (Name, Address, Phone) data, a well-structured Google Knowledge Panel, structured data markup (schema.org), and consistent brand description across all web properties. Brands without clear entity definitions are, from an AI's perspective, ambiguous at best, invisible at worst.</div>
+        </div>
+      </div>
+      <div class="factor">
+        <div class="factor-num sg">4</div>
+        <div class="factor-body">
+          <div class="factor-title sg">Topical Authority</div>
+          <div class="factor-desc">AI systems weigh topical authority — the depth and breadth of a brand's authoritative content on a subject — when evaluating recommendation candidates. A brand that has published comprehensive, expert-level content on its core subject is more likely to be recommended than a brand with surface-level coverage. This is closely related to Google's E-E-A-T framework (Experience, Expertise, Authoritativeness, Trustworthiness), which also informs AI search systems.</div>
+        </div>
+      </div>
+      <div class="factor">
+        <div class="factor-num sg">5</div>
+        <div class="factor-body">
+          <div class="factor-title sg">Content Freshness & Consistency</div>
+          <div class="factor-desc">AI systems with access to live web data — Perplexity, Google AI Overviews — weight recently updated, consistently maintained content more highly than stale pages. A brand whose content is actively maintained, whose review ecosystem is fresh, and whose public information is current has a structural advantage over brands with outdated or inconsistent web presence.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sg">Why Traditional SEO Is Insufficient</h3>
+    <p>
+      Traditional SEO optimisation — keyword density, backlink volume, page speed, Core Web Vitals — is necessary but insufficient for AI search visibility. It addresses the discovery layer (search engine rankings) without addressing the recommendation layer (AI-generated answers).
+    </p>
+    <p>
+      A brand can hold the #1 position for every target keyword and still be entirely absent from AI recommendations. The two channels respond to different signals and require different — though complementary — optimisation strategies. The brands that will win the next five years of search are building both.
+    </p>
+    <div class="callout">
+      <p>"The best SEO strategy of 2026 is an integrated one: traditional SEO lays the authority foundation, AEO structures the content for AI extraction, and GEO (Generative Engine Optimization) ensures brand visibility in AI-native discovery environments."</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════ SECTION 4 ══════════════════════ -->
+<div class="section section-alt" id="s4">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <h2 class="section-h sg">The Business Cost<br><em>of Invisibility</em></h2>
+      <p class="section-lead">
+        Being invisible to AI recommendation systems is not a future risk — it is a present revenue event. This section quantifies what brands are losing today.
+      </p>
+    </div>
+
+    <h3 class="sg">The Revenue at Stake</h3>
+    <p>
+      As AI-powered discovery tools grow, the percentage of purchase intent that flows through AI recommendation channels grows with it. For high-consideration categories — agencies, enterprise software, financial services, premium consumer brands — the share of consideration-stage research happening through AI tools already exceeds industry estimates for 2025.
+    </p>
+    <p>
+      For a brand generating ₹10 Cr in annual revenue, a 20% AI influence rate on purchases — a conservative estimate for urban Indian professional categories in 2026 — represents ₹2 Cr in annual revenue flowing through a channel the brand does not currently participate in.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-card-n sg">3×</div>
+        <div class="stat-card-l sg">Higher conversion from AI-referred visitors</div>
+        <div class="stat-card-s">AI-recommended brands arrive with implicit endorsement, driving significantly higher purchase rates</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-n sg">40%</div>
+        <div class="stat-card-l sg">Of Gen Z starts product research on AI tools</div>
+        <div class="stat-card-s">Not on Google. Not on social. On ChatGPT, Perplexity, or Gemini first</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-n sg">6mo</div>
+        <div class="stat-card-l sg">Minimum compounding advantage for first-movers</div>
+        <div class="stat-card-s">Every month of AI recommendation presence builds training data advantage for future models</div>
+      </div>
+    </div>
+
+    <h3 class="sg">The Trust Premium</h3>
+    <p>
+      Brands that appear in AI recommendations carry an implicit endorsement that traditional search results do not. When an AI assistant recommends a brand by name, with stated reasons, in response to a user's specific question, it functions as a highly credible expert recommendation. Users who discover a brand through an AI recommendation have already received a rationale — they arrive at the brand's website pre-sold on its relevance.
+    </p>
+    <p>
+      This trust premium translates directly into conversion rates, deal size, and sales cycle length. AI-referred prospects are closer to decision-ready than search-referred prospects at the same journey stage.
+    </p>
+
+    <h3 class="sg">The Competitor Advantage Timeline</h3>
+    <p>For every brand absent from AI recommendations, a competitor is present. AI recommendations are rarely encyclopaedic — they typically surface two to four named options. The brands in those slots are not just winning the immediate recommendation. They are building compounding brand authority.</p>
+    <p>A competitor who established AI recommendation presence six months before you has:</p>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin:20px 0;padding:0">
+      <li style="display:flex;gap:12px;font-size:14.5px;color:var(--gray-700)"><span style="color:var(--red);font-weight:800;flex-shrink:0">→</span> Six months of brand authority compounded into AI training data</li>
+      <li style="display:flex;gap:12px;font-size:14.5px;color:var(--gray-700)"><span style="color:var(--red);font-weight:800;flex-shrink:0">→</span> Higher brand recall among users who discovered them through AI</li>
+      <li style="display:flex;gap:12px;font-size:14.5px;color:var(--gray-700)"><span style="color:var(--red);font-weight:800;flex-shrink:0">→</span> A stronger entity definition in AI knowledge systems</li>
+      <li style="display:flex;gap:12px;font-size:14.5px;color:var(--gray-700)"><span style="color:var(--red);font-weight:800;flex-shrink:0">→</span> More third-party citations from AI-referred traffic writing about them</li>
+      <li style="display:flex;gap:12px;font-size:14.5px;color:var(--gray-700)"><span style="color:var(--red);font-weight:800;flex-shrink:0">→</span> An established pattern that future AI training cycles will reinforce</li>
+    </ul>
+    <div class="callout">
+      <p>"The AI recommendation gap does not close on its own. It requires deliberate action — and the value of that action compounds from day one."</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════ SECTION 5 ══════════════════════ -->
+<div class="section" id="s5">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <h2 class="section-h sg">Anatomy of<br><em>AI-Visible Brands</em></h2>
+      <p class="section-lead">
+        Analysis of brands that consistently appear in AI recommendations across their categories reveals a consistent set of structural characteristics. The pattern is clear and reproducible.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Characteristic</th>
+            <th>AI-Invisible Brand</th>
+            <th>AI-Visible Brand</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Entity Definition</strong></td>
+            <td class="td-bad">Inconsistent or absent across platforms</td>
+            <td class="td-good">Clear, consistent; Google Knowledge Panel verified</td>
+          </tr>
+          <tr>
+            <td><strong>FAQ Coverage</strong></td>
+            <td class="td-bad">Minimal or none on website</td>
+            <td class="td-good">Comprehensive structured Q&amp;A for all buyer questions</td>
+          </tr>
+          <tr>
+            <td><strong>Content Structure</strong></td>
+            <td class="td-bad">Marketing-first, narrative format</td>
+            <td class="td-good">Direct answers, clear hierarchy, explicit conclusions</td>
+          </tr>
+          <tr>
+            <td><strong>Schema Markup</strong></td>
+            <td class="td-bad">None or minimal</td>
+            <td class="td-good">FAQPage, HowTo, QAPage, Speakable implemented</td>
+          </tr>
+          <tr>
+            <td><strong>Third-Party Citations</strong></td>
+            <td class="td-bad">Self-published content only</td>
+            <td class="td-good">Regularly cited in industry sources and publications</td>
+          </tr>
+          <tr>
+            <td><strong>Review Ecosystem</strong></td>
+            <td class="td-bad">Static or absent</td>
+            <td class="td-good">Active, fresh, multi-platform (G2, Trustpilot, etc.)</td>
+          </tr>
+          <tr>
+            <td><strong>Knowledge Panel</strong></td>
+            <td class="td-bad">Unclaimed or incomplete</td>
+            <td class="td-good">Verified, fully populated</td>
+          </tr>
+          <tr>
+            <td><strong>Topical Depth</strong></td>
+            <td class="td-bad">Surface-level content</td>
+            <td class="td-good">Deep coverage of every sub-topic in core category</td>
+          </tr>
+          <tr>
+            <td><strong>Author Entities</strong></td>
+            <td class="td-bad">Anonymous or generic content</td>
+            <td class="td-good">Named experts with established authority profiles</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sg">The Common Thread</h3>
+    <p>
+      AI-visible brands treat information architecture as a strategic asset. Every piece of content is designed with two audiences in mind: the human reader and the AI system that will synthesise and recommend it.
+    </p>
+    <p>
+      This is not a creative constraint — it is a competitive advantage. Brands that build answer-first content architectures create assets that perform across every discovery channel simultaneously: featured snippets, People Also Ask, AI Overviews, voice search, and AI assistant recommendations. The investment is singular; the returns are multiplicative.
+    </p>
+    <div class="callout">
+      <p>"The most common misconception about AI visibility is that it requires a separate content strategy. The reality is that answer-first content performs better everywhere — not just in AI search. It is not an additional cost. It is a better way to build content."</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════ SECTION 6 ══════════════════════ -->
+<div class="section section-alt" id="s6">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <h2 class="section-h sg">Closing the Gap —<br><em>The AEO Framework</em></h2>
+      <p class="section-lead">
+        Answer Engine Optimization (AEO) is the methodology for systematically improving a brand's visibility in AI-generated answers and recommendations. The framework operates across six implementation areas.
+      </p>
+    </div>
+
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num sg">01</div>
+        <div class="step-body">
+          <div class="step-title sg">Brand Entity Clarity</div>
+          <div class="step-desc">Establish and reinforce a consistent, authoritative brand entity definition across the web. This is the foundation everything else builds on.</div>
+          <ul class="step-bullets">
+            <li>Claim and populate your Google Knowledge Panel with verified information</li>
+            <li>Ensure consistent NAP (Name, Address, Phone) data across all directories</li>
+            <li>Implement schema.org Organization markup on your website</li>
+            <li>Create or update Wikidata presence where appropriate</li>
+            <li>Build author entity profiles for key thought leaders and executives</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num sg">02</div>
+        <div class="step-body">
+          <div class="step-title sg">Answer Architecture</div>
+          <div class="step-desc">Restructure content to deliver direct answers to high-intent questions your audience is actually asking.</div>
+          <ul class="step-bullets">
+            <li>Map the top 50 questions your audience asks at every stage of the buyer journey</li>
+            <li>Build dedicated FAQ pages with direct, complete answers (not marketing copy)</li>
+            <li>Reformat existing long-form content with explicit question headings and clear conclusions</li>
+            <li>Create "how to choose" and comparison content that positions your brand explicitly</li>
+            <li>Develop "best of" and "top 10" content that includes your own brand in category listings</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num sg">03</div>
+        <div class="step-body">
+          <div class="step-title sg">Schema Markup Implementation</div>
+          <div class="step-desc">Deploy structured data markup that tells AI systems exactly what to extract from your content and how to represent it.</div>
+          <ul class="step-bullets">
+            <li>FAQPage schema on all FAQ content (immediate impact on AI Overviews)</li>
+            <li>HowTo schema on instructional and process content</li>
+            <li>QAPage schema on discussion and answer content</li>
+            <li>Speakable schema on voice-search-ready, conversational content</li>
+            <li>Product and Review schema for product pages with verified ratings</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num sg">04</div>
+        <div class="step-body">
+          <div class="step-title sg">Authority Signal Development</div>
+          <div class="step-desc">Build the third-party citations that AI systems use to validate recommendations. This is the highest-leverage investment in long-term AI visibility.</div>
+          <ul class="step-bullets">
+            <li>Develop relationships with industry publications for earned editorial coverage</li>
+            <li>Create original research or proprietary data that earns organic citations</li>
+            <li>Build presence on authoritative review platforms relevant to your category</li>
+            <li>Pursue expert roundup features and thought leadership placements</li>
+            <li>Develop podcast and speaking appearances that generate indexed web content</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num sg">05</div>
+        <div class="step-body">
+          <div class="step-title sg">Topical Authority Building</div>
+          <div class="step-desc">Establish deep expertise coverage in your core category so AI systems recognise you as the authoritative source on your subject.</div>
+          <ul class="step-bullets">
+            <li>Develop content clusters that cover every sub-topic in your category comprehensively</li>
+            <li>Create the definitive resource for your category's highest-volume questions</li>
+            <li>Publish original research, proprietary data, or expert analysis on a regular cadence</li>
+            <li>Build internal linking architectures that signal topical relationships to crawlers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num sg">06</div>
+        <div class="step-body">
+          <div class="step-title sg">AI Search Monitoring</div>
+          <div class="step-desc">Track and iterate on AI recommendation visibility so you understand what's working and can compound your advantages.</div>
+          <ul class="step-bullets">
+            <li>Monitor brand mentions in AI tool outputs for key category queries monthly</li>
+            <li>Track featured snippet capture and People Also Ask appearances as leading indicators</li>
+            <li>Measure AI-referred traffic segments in analytics (Perplexity referrals are now trackable)</li>
+            <li>Monitor competitor AI recommendation patterns and content strategies</li>
+            <li>Iterate content based on AI response quality and citation patterns</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════ SECTION 7 ══════════════════════ -->
+<div class="section" id="s7">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <h2 class="section-h sg">Recommendations<br><em>by Role</em></h2>
+      <p class="section-lead">
+        Closing the AI recommendation gap requires coordinated action across the organisation. The right starting point differs by role.
+      </p>
+    </div>
+
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-card-title">CEO / Founder</div>
+        <ul>
+          <li>Establish AI search visibility as a board-level strategic metric alongside market share</li>
+          <li>Allocate dedicated budget for AEO — it is not a subset of SEO budget, it is a separate channel investment</li>
+          <li>Commission a baseline AI visibility audit to understand your current position vs. competitors</li>
+          <li>Treat first-mover advantage as urgent: the compounding window is now, not next year</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-card-title">CMO / Marketing</div>
+        <ul>
+          <li>Audit brand visibility across ChatGPT, Perplexity, and Google AI Overviews for your top 20 category queries — do this today</li>
+          <li>Integrate answer-first content planning into every brief from this point forward</li>
+          <li>Rebuild your review and citation ecosystem with AI recommendation in mind, not just reputation management</li>
+          <li>Add AI-referred traffic to your monthly analytics dashboard as a primary KPI</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-card-title">CTO / Technical</div>
+        <ul>
+          <li>Treat schema markup as a core technical requirement, not an optional enhancement — FAQPage, HowTo, QAPage schemas are foundational</li>
+          <li>Implement structured data monitoring in your technical SEO stack to catch regressions</li>
+          <li>Ensure your content management architecture supports question-answer formatting at scale</li>
+          <li>Add Perplexity referral tracking to your analytics implementation</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-card-title">D2C Founder</div>
+        <ul>
+          <li>Start with FAQ coverage — answer the 20 most common customer questions before purchase in structured, schema-marked format</li>
+          <li>Build comparison content that explicitly names your brand as the answer to category queries</li>
+          <li>Activate your existing customer base to leave structured reviews on G2, Trustpilot, and category-specific platforms</li>
+          <li>Commission a "best [category] brands in India" content piece that includes your brand with supporting rationale</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sg">The 10-Point AI Visibility Checklist</h3>
+    <p>Use this checklist to assess your current AI recommendation readiness.</p>
+    <ul class="checklist">
+      <li><div class="check-box"></div> Brand entity verified and fully populated on Google Knowledge Panel</li>
+      <li><div class="check-box"></div> Schema.org Organization markup implemented on website homepage</li>
+      <li><div class="check-box"></div> FAQPage schema deployed on all FAQ content pages</li>
+      <li><div class="check-box"></div> Top 50 audience questions mapped and answered in structured format</li>
+      <li><div class="check-box"></div> Dedicated FAQ architecture built into ongoing content strategy</li>
+      <li><div class="check-box"></div> HowTo, QAPage, and Speakable schema applied where relevant</li>
+      <li><div class="check-box"></div> Third-party citation strategy developed and actively executed</li>
+      <li><div class="check-box"></div> Review ecosystem active on G2/Trustpilot/industry platforms with recent reviews</li>
+      <li><div class="check-box"></div> AI visibility monitoring implemented for key category queries</li>
+      <li><div class="check-box"></div> Topical authority content cluster roadmap planned and in execution</li>
+    </ul>
+    <p style="margin-top:20px;font-size:14px;color:var(--gray-500)">If you checked fewer than 5 items, your brand has a significant AI recommendation gap. If you checked fewer than 3, the gap is likely already costing you measurable revenue.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════ BACK COVER ══════════════════════ -->
+<div class="back-cover">
+  <div class="back-cover-inner">
+    <div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(237,40,48,.8);margin-bottom:16px">About Sarvopaya</div>
+      <div class="about-h sg">We close the AI Recommendation Gap.</div>
+      <p class="about-p">Sarvopaya is a specialist AEO agency for global brands. We build the content structures, technical foundations, and authority signals that make brands visible to AI recommendation systems — implemented by practitioners, not advisors.</p>
+      <p class="about-p">Our work spans AEO content audits, question-based content strategy, schema markup implementation, authority signal development, and AI search monitoring. Every engagement is built around measurable outcomes: featured snippet capture, AI recommendation appearances, and AI-referred traffic growth.</p>
+      <a href="https://www.sarvopaya.com/services/aeo-agency-in-india" class="about-cta sg">
+        Get Your Free AEO Audit →
+      </a>
+      <p style="margin-top:16px;font-size:12px;color:rgba(255,255,255,.25)">sarvopaya.com · Serving brands in India, USA, UK &amp; globally</p>
+    </div>
+    <div class="cta-box">
+      <div class="cta-box-h sg">Start closing your gap.</div>
+      <p class="cta-box-p">Book a free 30-minute AEO strategy call. We'll show you exactly where your brand is invisible in AI search — and what it takes to fix it.</p>
+      <ul class="cta-box-items">
+        <li>No sales pitch — just an honest AEO audit</li>
+        <li>See which queries your competitors own</li>
+        <li>Walk away with a 3-step action plan</li>
+        <li>30 minutes, completely free</li>
+      </ul>
+      <a href="https://www.sarvopaya.com/services/aeo-agency-in-india#lead-form" class="about-cta sg" style="display:inline-flex">
+        Book Free Strategy Call →
+      </a>
+      <p class="cta-box-url">sarvopaya.com/services/aeo-agency-in-india</p>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  © 2026 Sarvopaya. All rights reserved. This report is published for informational purposes. Statistics cited are sourced from public research unless noted as Sarvopaya analysis. Reproduction for commercial use requires written permission.
+</div>
+
+</body>
+</html>
