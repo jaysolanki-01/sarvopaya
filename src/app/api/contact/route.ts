@@ -99,9 +99,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  // Verify reCAPTCHA token when secret key is configured
+  // Verify reCAPTCHA token only when both keys are configured (site key = client loads script, secret key = server verifies)
   const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
-  if (recaptchaSecret) {
+  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+  if (recaptchaSecret && recaptchaSiteKey) {
     if (!body.recaptchaToken) {
       return NextResponse.json({ error: "reCAPTCHA token missing." }, { status: 400 });
     }
