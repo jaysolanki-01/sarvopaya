@@ -233,7 +233,8 @@ export default function RootLayout({
         />
         {/* End Google Tag Manager */}
 
-        {/* Google Ads — conversion tracking */}
+        {/* Google Analytics 4 + Google Ads — conversion tracking */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y7QVWVVC7S" />
         <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18621153647" />
         <script
           dangerouslySetInnerHTML={{
@@ -241,6 +242,7 @@ export default function RootLayout({
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
+gtag('config','G-Y7QVWVVC7S');
 gtag('config','AW-18621153647');
 
 function gtag_report_conversion(url){
