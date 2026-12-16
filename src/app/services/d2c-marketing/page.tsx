@@ -2322,34 +2322,107 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="mt-12 overflow-hidden rounded-2xl border border-black/8"
+            className="mt-12 grid gap-6 lg:grid-cols-12"
           >
-            <div className="grid grid-cols-2 border-b border-black/8 bg-black/[0.02] px-6 py-4 sm:px-8">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-black/35">
-                {t.vanityColA}
-              </p>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
-                {t.vanityColB}
-              </p>
-            </div>
-            {t.vanityRows.map(([vanity, biz], i) => (
-              <motion.div
-                key={i}
-                variants={fadeUp}
-                className="grid grid-cols-2 border-b border-black/5 last:border-b-0"
-              >
-                <div className="px-6 py-3.5 sm:px-8">
-                  <span className="text-[15px] text-black/35 line-through">
-                    {vanity}
+            {/* Left Panel: Muted Vanity Metrics */}
+            <motion.div
+              variants={fadeUp}
+              className="lg:col-span-5 rounded-2xl border border-black/8 bg-black/[0.025] p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-black/8 pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-black/[0.06] text-xs font-bold text-black/40">
+                      ×
+                    </span>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-black/45">
+                      {t.vanityColA}
+                    </p>
+                  </div>
+                  <span className="font-heading text-[11px] font-bold tracking-widest text-black/25">
+                    0{t.vanityRows.length}
                   </span>
                 </div>
-                <div className="px-6 py-3.5 sm:px-8">
-                  <span className="text-[15px] font-semibold text-black">
-                    {biz}
+
+                <ul className="mt-4 divide-y divide-black/[0.05]">
+                  {t.vanityRows.map(([vanity], i) => (
+                    <li
+                      key={i}
+                      className="flex items-center justify-between py-3 first:pt-1 last:pb-0"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="font-heading text-[11px] font-bold tracking-wider text-black/25">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-[15px] text-black/40 line-through decoration-black/25">
+                          {vanity}
+                        </span>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="text-xs font-semibold text-black/20"
+                      >
+                        —
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+
+            {/* Right Panel: High-Contrast Business Metrics */}
+            <motion.div
+              variants={fadeUp}
+              className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-black bg-black p-6 sm:p-8 text-white shadow-[0_24px_60px_rgba(0,0,0,0.12)]"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)] via-[var(--accent)]/60 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(237,40,48,0.18) 0%, transparent 70%)",
+                }}
+              />
+
+              <div className="relative flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent)]/15 text-xs font-bold text-[var(--accent)]">
+                    ↗
                   </span>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+                    {t.vanityColB}
+                  </p>
                 </div>
-              </motion.div>
-            ))}
+                <span className="font-heading text-[11px] font-bold tracking-widest text-white/35">
+                  0{t.vanityRows.length}
+                </span>
+              </div>
+
+              <div className="relative mt-5 grid gap-3 sm:grid-cols-2">
+                {t.vanityRows.map(([vanity, biz], i) => (
+                  <div
+                    key={i}
+                    className="group rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 transition-all duration-200 hover:border-[var(--accent)]/45 hover:bg-white/[0.07]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-white/35 line-through decoration-white/25 truncate">
+                        {vanity}
+                      </span>
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-[11px] font-bold text-emerald-400">
+                        ✓
+                      </span>
+                    </div>
+                    <p className="mt-1.5 font-heading text-[16px] font-bold tracking-tight text-white">
+                      {biz}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
