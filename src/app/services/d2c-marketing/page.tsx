@@ -1859,141 +1859,304 @@ const jsonLd = {
 
 type LoopArrowDir = "right" | "down" | "left" | "up";
 
-function LoopArrow({ dir, inView, delay = 0 }: {
-  dir: LoopArrowDir; inView: boolean; delay?: number;
+function LoopArrow({
+  dir,
+  inView,
+  isActive,
+  delay = 0,
+  reducedMotion = false,
+}: {
+  dir: LoopArrowDir;
+  inView: boolean;
+  isActive: boolean;
+  delay?: number;
+  reducedMotion?: boolean;
 }) {
   const horiz = dir === "right" || dir === "left";
   const linePath = {
     right: "M 6,12 L 68,12",
-    left:  "M 74,12 L 12,12",
-    down:  "M 12,6 L 12,68",
-    up:    "M 12,74 L 12,12",
+    left: "M 74,12 L 12,12",
+    down: "M 12,6 L 12,68",
+    up: "M 12,74 L 12,12",
   }[dir];
   const headPath = {
     right: "M 60,6 L 74,12 L 60,18",
-    left:  "M 20,6 L 6,12 L 20,18",
-    down:  "M 6,60 L 12,74 L 18,60",
-    up:    "M 6,20 L 12,6 L 18,20",
+    left: "M 20,6 L 6,12 L 20,18",
+    down: "M 6,60 L 12,74 L 18,60",
+    up: "M 6,20 L 12,6 L 18,20",
   }[dir];
 
-  if (horiz) {
-    return (
-      <svg width="80" height="24" viewBox="0 0 80 24" fill="none" aria-hidden="true">
-        <motion.path d={linePath} stroke="#ed2830" strokeWidth="1.5" strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={inView ? { pathLength: 1, opacity: 0.85 } : {}}
-          transition={{ duration: 0.55, delay, ease: "easeOut" }}
-        />
-        <motion.path d={headPath} stroke="#ed2830" strokeWidth="1.5"
-          strokeLinecap="round" strokeLinejoin="round" fill="none"
-          initial={{ opacity: 0 }} animate={inView ? { opacity: 0.85 } : {}}
-          transition={{ duration: 0.25, delay: delay + 0.5 }}
-        />
-      </svg>
-    );
-  }
+  const pulsePos = {
+    right: { cx: [8, 70], cy: [12, 12] },
+    left: { cx: [72, 10], cy: [12, 12] },
+    down: { cx: [12, 12], cy: [8, 70] },
+    up: { cx: [12, 12], cy: [72, 10] },
+  }[dir];
+
   return (
-    <svg width="24" height="80" viewBox="0 0 24 80" fill="none" aria-hidden="true">
-      <motion.path d={linePath} stroke="#ed2830" strokeWidth="1.5" strokeLinecap="round"
+    <svg
+      width={horiz ? 80 : 24}
+      height={horiz ? 24 : 80}
+      viewBox={horiz ? "0 0 80 24" : "0 0 24 80"}
+      fill="none"
+      aria-hidden="true"
+    >
+      <motion.path
+        d={linePath}
+        stroke="#ed2830"
+        strokeWidth={isActive ? "2" : "1.5"}
+        strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}
-        animate={inView ? { pathLength: 1, opacity: 0.85 } : {}}
-        transition={{ duration: 0.55, delay, ease: "easeOut" }}
+        animate={
+          inView
+            ? { pathLength: 1, opacity: isActive ? 1 : 0.35 }
+            : {}
+        }
+        transition={{ duration: 0.45, delay, ease: "easeOut" }}
       />
-      <motion.path d={headPath} stroke="#ed2830" strokeWidth="1.5"
-        strokeLinecap="round" strokeLinejoin="round" fill="none"
-        initial={{ opacity: 0 }} animate={inView ? { opacity: 0.85 } : {}}
-        transition={{ duration: 0.25, delay: delay + 0.5 }}
+      <motion.path
+        d={headPath}
+        stroke="#ed2830"
+        strokeWidth={isActive ? "2" : "1.5"}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: isActive ? 1 : 0.35 } : {}}
+        transition={{ duration: 0.3, delay: delay + 0.2 }}
       />
+      {inView && !reducedMotion && isActive && (
+        <motion.circle
+          r="3.2"
+          fill="#ff4d54"
+          initial={{ cx: pulsePos.cx[0], cy: pulsePos.cy[0], opacity: 0 }}
+          animate={{
+            cx: pulsePos.cx,
+            cy: pulsePos.cy,
+            opacity: [0, 1, 1, 0],
+          }}
+          transition={{
+            duration: 1.05,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          style={{ filter: "drop-shadow(0 0 6px #ed2830)" }}
+        />
+      )}
     </svg>
   );
 }
 
-function LoopStepCard({ step, label, desc, Icon, inView, delay, rtl = false }: {
-  step: string; label: string; desc: string;
+function LoopStepCard({
+  step,
+  label,
+  desc,
+  Icon,
+  inView,
+  isActive,
+  onSelect,
+  delay,
+  rtl = false,
+  reducedMotion = false,
+}: {
+  step: string;
+  label: string;
+  desc: string;
   Icon: (p: { className?: string }) => ReactElement;
-  inView: boolean; delay: number; rtl?: boolean;
+  inView: boolean;
+  isActive: boolean;
+  onSelect: () => void;
+  delay: number;
+  rtl?: boolean;
+  reducedMotion?: boolean;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5"
+    <motion.button
+      type="button"
+      onClick={onSelect}
+      onMouseEnter={onSelect}
+      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+      animate={
+        inView
+          ? {
+              opacity: 1,
+              y: 0,
+              scale: isActive && !reducedMotion ? 1.02 : 1,
+            }
+          : {}
+      }
+      transition={{ duration: 0.45, delay: inView ? 0 : delay, ease: EASE }}
+      className={`group relative w-full overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 ${
+        isActive
+          ? "border-[var(--accent)]/60 bg-white/[0.07] shadow-[0_12px_36px_rgba(237,40,48,0.14)]"
+          : "border-white/[0.1] bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.05]"
+      }`}
     >
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)] via-[var(--accent)]/60 to-transparent transition-opacity duration-300 ${
+          isActive ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div className={`flex items-start gap-3 ${rtl ? "flex-row-reverse" : ""}`}>
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/[0.08] ring-1 ring-accent/15">
-          <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
+        <div
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 transition-all duration-300 ${
+            isActive
+              ? "bg-[var(--accent)]/20 ring-[var(--accent)]/50"
+              : "bg-[var(--accent)]/[0.08] ring-[var(--accent)]/20"
+          }`}
+        >
+          <Icon className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
         </div>
         <div className={rtl ? "text-right" : ""}>
-          <p className="text-[9px] font-extrabold uppercase tracking-[0.25em] text-accent/55">{step}</p>
-          <p className="font-heading text-[15px] font-black uppercase leading-tight text-white/85">{label}</p>
+          <p className="font-heading text-[10px] font-extrabold uppercase tracking-[0.25em] text-[var(--accent)]">
+            {step}
+          </p>
+          <p className="font-heading text-[16px] font-black uppercase leading-tight text-white">
+            {label}
+          </p>
         </div>
       </div>
-      <p className={`mt-3.5 text-[12.5px] leading-[1.6] text-white/32 ${rtl ? "text-right" : ""}`}>
+      <p
+        className={`mt-3.5 text-[13px] leading-[1.6] transition-colors duration-300 ${
+          rtl ? "text-right" : ""
+        } ${isActive ? "text-white/85" : "text-white/60"}`}
+      >
         {desc}
       </p>
-    </motion.div>
+    </motion.button>
   );
 }
 
-function LoopCenterHub({ inView }: { inView: boolean }) {
+function LoopCenterHub({
+  inView,
+  activeStep,
+  reducedMotion = false,
+}: {
+  inView: boolean;
+  activeStep: number;
+  reducedMotion?: boolean;
+}) {
+  const quadrantAngles = [-45, 45, 135, 225];
+  const targetAngle = quadrantAngles[activeStep % 4];
+
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.5 }}
+      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.6 }}
       animate={inView ? { opacity: 1, scale: 1 } : {}}
-      transition={{ duration: 0.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="relative flex h-[68px] w-[68px] items-center justify-center"
+      transition={{ duration: 0.5, delay: 0.3, ease: EASE }}
+      className="relative flex h-[76px] w-[76px] items-center justify-center"
       aria-hidden="true"
     >
       <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-        className="absolute inset-0 rounded-full border border-dashed border-accent/22"
+        animate={reducedMotion ? undefined : { rotate: 360 }}
+        transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+        className="absolute inset-0 rounded-full border border-dashed border-[var(--accent)]/35"
       />
-      <div className="relative flex h-[50px] w-[50px] items-center justify-center rounded-full border border-accent/12 bg-accent/[0.05]">
-        <span className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-accent/55">LOOP</span>
+      <motion.div
+        animate={reducedMotion ? undefined : { rotate: targetAngle }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className="absolute inset-1 rounded-full"
+      >
+        <span
+          className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)]"
+          style={{ boxShadow: "0 0 10px #ed2830" }}
+        />
+      </motion.div>
+      <div className="relative flex h-[54px] w-[54px] flex-col items-center justify-center rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/[0.08]">
+        <span className="font-heading text-[8.5px] font-extrabold uppercase tracking-[0.16em] text-white/75">
+          LOOP
+        </span>
+        <span className="font-heading text-[10px] font-black tabular-nums text-[var(--accent)]">
+          0{(activeStep % 4) + 1}
+        </span>
       </div>
     </motion.div>
   );
 }
 
-function DataLoopInfographic({ steps }: {
+function DataLoopInfographic({
+  steps,
+}: {
   steps: { step: string; label: string; desc: string }[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
+  const prefersReducedMotion = useReducedMotion();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [hovered, setHovered] = useState(false);
+
   const Icons = [MonitorIcon, ChartIcon, TargetIcon, BoltIcon] as const;
+
+  useEffect(() => {
+    if (!inView || hovered || prefersReducedMotion || steps.length === 0) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % steps.length);
+    }, 2200);
+    return () => clearInterval(timer);
+  }, [inView, hovered, prefersReducedMotion, steps.length]);
+
   // Grid layout (clockwise cycle):
   //   TL = steps[0] = 01 Collect     TR = steps[1] = 02 Analyse
   //   BL = steps[3] = 04 Test        BR = steps[2] = 03 Decide
 
   return (
-    <div ref={ref} className="mt-16">
-      {/* Mobile: vertical list */}
-      <div className="flex flex-col gap-3 sm:hidden">
+    <div
+      ref={ref}
+      className="mt-16"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {/* Mobile: vertical animated list */}
+      <div className="flex flex-col gap-2 sm:hidden">
         {steps.map(({ step, label, desc }, i) => {
           const Icon = Icons[i];
+          const isActive = activeIdx === i;
           return (
-            <motion.div key={step}
-              initial={{ opacity: 0, x: -14 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.55, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-start gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5"
-            >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/[0.08] ring-1 ring-accent/15">
-                <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-[9px] font-extrabold uppercase tracking-[0.25em] text-accent/55">{step}</p>
-                <p className="font-heading text-[15px] font-black uppercase text-white/85">{label}</p>
-                <p className="mt-1.5 text-[12.5px] leading-[1.6] text-white/32">{desc}</p>
-              </div>
-            </motion.div>
+            <div key={step} className="flex flex-col items-center">
+              <motion.button
+                type="button"
+                onClick={() => setActiveIdx(i)}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -14 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
+                className={`flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-all duration-300 ${
+                  isActive
+                    ? "border-[var(--accent)]/60 bg-white/[0.07]"
+                    : "border-white/[0.1] bg-white/[0.03]"
+                }`}
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)]/15 ring-1 ring-[var(--accent)]/30">
+                  <Icon className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-heading text-[10px] font-extrabold uppercase tracking-[0.25em] text-[var(--accent)]">
+                    {step}
+                  </p>
+                  <p className="font-heading text-[15px] font-black uppercase text-white">
+                    {label}
+                  </p>
+                  <p className="mt-1.5 text-[13px] leading-[1.6] text-white/75">
+                    {desc}
+                  </p>
+                </div>
+              </motion.button>
+              {i < steps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className={`my-1 text-sm font-bold transition-colors ${
+                    isActive ? "text-[var(--accent)]" : "text-white/25"
+                  }`}
+                >
+                  ↓
+                </span>
+              )}
+            </div>
           );
         })}
       </div>
 
-      {/* Desktop: 2×2 cycle grid with animated arrows */}
+      {/* Desktop: 2×2 clockwise cycle grid with live animated signals */}
       <div
         className="hidden sm:grid mx-auto"
         style={{
@@ -2003,33 +2166,99 @@ function DataLoopInfographic({ steps }: {
         }}
       >
         {/* Row 1: Collect | → | Analyse */}
-        <LoopStepCard step={steps[0].step} label={steps[0].label} desc={steps[0].desc}
-          Icon={Icons[0]} inView={inView} delay={0.05} />
+        <LoopStepCard
+          step={steps[0].step}
+          label={steps[0].label}
+          desc={steps[0].desc}
+          Icon={Icons[0]}
+          inView={inView}
+          isActive={activeIdx === 0}
+          onSelect={() => setActiveIdx(0)}
+          delay={0.05}
+          reducedMotion={Boolean(prefersReducedMotion)}
+        />
         <div className="flex items-center justify-center">
-          <LoopArrow dir="right" inView={inView} delay={0.25} />
+          <LoopArrow
+            dir="right"
+            inView={inView}
+            isActive={activeIdx === 0}
+            delay={0.2}
+            reducedMotion={Boolean(prefersReducedMotion)}
+          />
         </div>
-        <LoopStepCard step={steps[1].step} label={steps[1].label} desc={steps[1].desc}
-          Icon={Icons[1]} inView={inView} delay={0.15} rtl />
+        <LoopStepCard
+          step={steps[1].step}
+          label={steps[1].label}
+          desc={steps[1].desc}
+          Icon={Icons[1]}
+          inView={inView}
+          isActive={activeIdx === 1}
+          onSelect={() => setActiveIdx(1)}
+          delay={0.12}
+          rtl
+          reducedMotion={Boolean(prefersReducedMotion)}
+        />
 
         {/* Row 2: ↑ | HUB | ↓ */}
         <div className="flex items-center justify-center">
-          <LoopArrow dir="up" inView={inView} delay={0.75} />
+          <LoopArrow
+            dir="up"
+            inView={inView}
+            isActive={activeIdx === 3}
+            delay={0.5}
+            reducedMotion={Boolean(prefersReducedMotion)}
+          />
         </div>
         <div className="flex items-center justify-center">
-          <LoopCenterHub inView={inView} />
+          <LoopCenterHub
+            inView={inView}
+            activeStep={activeIdx}
+            reducedMotion={Boolean(prefersReducedMotion)}
+          />
         </div>
         <div className="flex items-center justify-center">
-          <LoopArrow dir="down" inView={inView} delay={0.45} />
+          <LoopArrow
+            dir="down"
+            inView={inView}
+            isActive={activeIdx === 1}
+            delay={0.3}
+            reducedMotion={Boolean(prefersReducedMotion)}
+          />
         </div>
 
         {/* Row 3: Test | ← | Decide */}
-        <LoopStepCard step={steps[3].step} label={steps[3].label} desc={steps[3].desc}
-          Icon={Icons[3]} inView={inView} delay={0.65} />
+        <LoopStepCard
+          step={steps[3].step}
+          label={steps[3].label}
+          desc={steps[3].desc}
+          Icon={Icons[3]}
+          inView={inView}
+          isActive={activeIdx === 3}
+          onSelect={() => setActiveIdx(3)}
+          delay={0.4}
+          reducedMotion={Boolean(prefersReducedMotion)}
+        />
         <div className="flex items-center justify-center">
-          <LoopArrow dir="left" inView={inView} delay={0.55} />
+          <LoopArrow
+            dir="left"
+            inView={inView}
+            isActive={activeIdx === 2}
+            delay={0.4}
+            reducedMotion={Boolean(prefersReducedMotion)}
+          />
         </div>
-        <LoopStepCard step={steps[2].step} label={steps[2].label} desc={steps[2].desc}
-          Icon={Icons[2]} inView={inView} delay={0.55} rtl />
+        <LoopStepCard
+          step={steps[2].step}
+          label={steps[2].label}
+          desc={steps[2].desc}
+          Icon={Icons[2]}
+          inView={inView}
+          isActive={activeIdx === 2}
+          onSelect={() => setActiveIdx(2)}
+          delay={0.32}
+          rtl
+          reducedMotion={Boolean(prefersReducedMotion)}
+        />
       </div>
     </div>
   );
