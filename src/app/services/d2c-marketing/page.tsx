@@ -590,6 +590,273 @@ function ToolEcosystemExplorer() {
   );
 }
 
+// ─── Creative Testing Lab ─────────────────────────────────────────────────────
+
+function CreativeTestingLab() {
+  const prefersReducedMotion = useReducedMotion();
+  const { testingColA, testingColB, testingColC, testingRows } = useT();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [autoAdvance, setAutoAdvance] = useState(true);
+  const [hovered, setHovered] = useState(false);
+
+  const count = testingRows.length;
+
+  useEffect(() => {
+    if (!autoAdvance || hovered || prefersReducedMotion || count === 0) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % count);
+    }, 4200);
+    return () => clearInterval(timer);
+  }, [autoAdvance, hovered, prefersReducedMotion, count]);
+
+  if (count === 0) return null;
+
+  const safeIdx = activeIdx % count;
+  const [variable, whatWeTest, weMeasure] = testingRows[safeIdx];
+
+  const variantsList = whatWeTest
+    .split(/\s+vs\.?\s+|\s*,\s*/i)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const metricsList = weMeasure
+    .split(/\s*,\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  return (
+    <div
+      className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-stretch"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {/* Left Variable Selector Rail */}
+      <div className="lg:col-span-5 rounded-2xl border border-black/8 bg-black/[0.025] p-3">
+        <div className="flex items-center justify-between px-3 pb-2.5 pt-1 border-b border-black/6">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">
+            {testingColA}
+          </span>
+          <span className="font-heading text-[11px] font-bold tabular-nums text-black/30">
+            {String(safeIdx + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+          </span>
+        </div>
+
+        <div className="mt-2 space-y-1">
+          {testingRows.map(([rowVar, , rowMeasure], idx) => {
+            const isActive = idx === safeIdx;
+            return (
+              <button
+                key={rowVar}
+                type="button"
+                onClick={() => {
+                  setActiveIdx(idx);
+                  setAutoAdvance(false);
+                }}
+                aria-pressed={isActive}
+                className={`group flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 ${
+                  isActive
+                    ? "bg-black text-white shadow-sm"
+                    : "text-black/65 hover:bg-black/[0.04] hover:text-black"
+                }`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className={`font-heading text-[11px] font-bold tracking-wider tabular-nums ${
+                      isActive ? "text-[var(--accent)]" : "text-black/25 group-hover:text-black/45"
+                    }`}
+                  >
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span className="truncate font-heading text-[15px] font-bold tracking-tight">
+                    {rowVar}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <span
+                    className={`hidden sm:inline text-[11px] font-medium ${
+                      isActive ? "text-white/55" : "text-black/35"
+                    }`}
+                  >
+                    {rowMeasure}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`text-xs transition-transform duration-200 ${
+                      isActive
+                        ? "translate-x-0.5 text-[var(--accent)]"
+                        : "text-black/20 group-hover:translate-x-0.5 group-hover:text-black/45"
+                    }`}
+                  >
+                    →
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Right Experiment Spotlight Card */}
+      <div className="lg:col-span-7 relative flex flex-col justify-between overflow-hidden rounded-2xl border border-black bg-black p-6 sm:p-8 text-white shadow-[0_24px_60px_rgba(0,0,0,0.12)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)] via-[var(--accent)]/60 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(237,40,48,0.18) 0%, transparent 70%)",
+          }}
+        />
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={variable}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: EASE }}
+            className="relative flex flex-1 flex-col justify-between"
+          >
+            <div>
+              {/* Header */}
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-heading text-xs font-bold tracking-[0.2em] text-[var(--accent)]">
+                    {String(safeIdx + 1).padStart(2, "0")}
+                  </span>
+                  <span aria-hidden="true" className="text-white/20">/</span>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">
+                    {testingColA}
+                  </span>
+                </div>
+                <span className="font-heading text-[11px] font-bold tracking-widest text-white/30">
+                  A / B / N
+                </span>
+              </div>
+
+              <h3 className="mt-5 font-heading text-3xl font-black tracking-tight text-white sm:text-4xl">
+                {variable}
+              </h3>
+
+              {/* What We Test Variants */}
+              <div className="mt-7">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">
+                  {testingColB}
+                </p>
+                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  {variantsList.map((variant, vIdx) => (
+                    <motion.div
+                      key={variant}
+                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.22,
+                        ease: EASE,
+                        delay: prefersReducedMotion ? 0 : vIdx * 0.04,
+                      }}
+                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3"
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/[0.07] font-heading text-[11px] font-bold text-[var(--accent)]">
+                        {String.fromCharCode(65 + vIdx)}
+                      </span>
+                      <span className="text-[14px] font-medium text-white/85">
+                        {variant}
+                      </span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Animated Signal Flow Divider */}
+              <div className="relative my-6 flex items-center gap-3" aria-hidden="true">
+                <div className="relative h-px flex-1 overflow-hidden bg-white/10">
+                  {!prefersReducedMotion && (
+                    <motion.div
+                      initial={{ x: "-30%" }}
+                      animate={{ x: "130%" }}
+                      transition={{ duration: 1.8, ease: "easeInOut", repeat: Infinity }}
+                      className="h-full w-20 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"
+                    />
+                  )}
+                </div>
+                <span className="text-xs font-bold text-[var(--accent)]">↓</span>
+                <div className="h-px flex-1 bg-white/10" />
+              </div>
+
+              {/* Metrics Tracked */}
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+                  {testingColC}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {metricsList.map((metric) => (
+                    <div
+                      key={metric}
+                      className="flex items-center gap-2.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-4 py-2.5"
+                    >
+                      <span className="text-xs font-bold text-emerald-400">✓</span>
+                      <span className="font-heading text-[15px] font-bold tracking-tight text-white">
+                        {metric}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Progress Bar + Prev/Next Controls */}
+            <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
+              <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  key={`progress-${safeIdx}-${autoAdvance && !hovered ? "run" : "idle"}`}
+                  initial={{ scaleX: autoAdvance && !hovered && !prefersReducedMotion ? 0 : 1 }}
+                  animate={{ scaleX: 1 }}
+                  transition={
+                    autoAdvance && !hovered && !prefersReducedMotion
+                      ? { duration: 4.2, ease: "linear" }
+                      : { duration: 0.25, ease: EASE }
+                  }
+                  style={{ originX: 0 }}
+                  className="h-full w-full bg-[var(--accent)]"
+                />
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  aria-label="Previous variable"
+                  onClick={() => {
+                    setActiveIdx((prev) => (prev - 1 + count) % count);
+                    setAutoAdvance(false);
+                  }}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-sm text-white/70 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next variable"
+                  onClick={() => {
+                    setActiveIdx((prev) => (prev + 1) % count);
+                    setAutoAdvance(false);
+                  }}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-sm text-white/70 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
 // ─── Motion UX 01 Revenue Engine ───────────────────────────────────────────
 
 function RevenueEngine() {
@@ -3323,38 +3590,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             </motion.p>
           </motion.div>
 
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
-            className="mt-12 overflow-x-auto rounded-2xl border border-black/8"
-          >
-            <div className="min-w-[520px]">
-            <div className="grid grid-cols-3 border-b border-black/8 bg-black/[0.02] px-6 py-4 sm:px-8">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-black/35">{t.testingColA}</p>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-black/35">{t.testingColB}</p>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-black/35">{t.testingColC}</p>
-            </div>
-            {t.testingRows.map(([variable, test, measure], i) => (
-              <motion.div
-                key={i}
-                variants={fadeUp}
-                className="grid grid-cols-3 border-b border-black/5 last:border-b-0"
-              >
-                <div className="px-6 py-3.5 sm:px-8">
-                  <span className="font-heading text-sm font-bold text-black/75">{variable}</span>
-                </div>
-                <div className="px-6 py-3.5 sm:px-8">
-                  <span className="text-[13px] text-black/50">{test}</span>
-                </div>
-                <div className="px-6 py-3.5 sm:px-8">
-                  <span className="text-[13px] font-medium text-[var(--accent)]">{measure}</span>
-                </div>
-              </motion.div>
-            ))}
-            </div>
-          </motion.div>
+          <CreativeTestingLab />
         </div>
       </section>
 
