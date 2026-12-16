@@ -2907,7 +2907,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
       </section>
 
       {/* ── 05 SERVER-SIDE TRACKING + DATA PIPELINE ────────────────────── */}
-      <section id="tracking-pipeline" className="bg-black py-20 sm:py-28">
+      <section id="tracking-pipeline" className="bg-black pt-20 pb-10 sm:pt-28 sm:pb-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[1fr_360px]">
             <motion.div
@@ -3084,7 +3084,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
       </section>
 
       {/* ── 06 TOOL ECOSYSTEM (Interactive Connected Stack Explorer) ─────── */}
-      <section className="overflow-hidden bg-black py-20 sm:py-28">
+      <section className="overflow-hidden bg-black pt-10 pb-20 sm:pt-12 sm:pb-28">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={container}
