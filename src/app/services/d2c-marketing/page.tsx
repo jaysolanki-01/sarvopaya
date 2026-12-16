@@ -3533,7 +3533,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             </motion.h2>
             <motion.p
               variants={item}
-              className="mt-5 text-lg leading-8 text-white/45"
+              className="mt-5 text-lg leading-8 text-white/65"
             >
               {t.creativeBody}
             </motion.p>
@@ -3546,19 +3546,35 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             viewport={{ once: true, amount: 0.2 }}
             className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {t.creativeSteps.map(({ step, label, desc }) => (
+            {t.creativeSteps.map(({ step, label, desc }, idx) => (
               <motion.div
                 key={step}
                 variants={fadeUp}
-                className="rounded-2xl border border-white/8 bg-white/[0.03] p-6"
+                className="group relative overflow-hidden rounded-2xl border border-white/14 bg-white/[0.05] p-6 transition-all duration-200 hover:border-[var(--accent)]/45 hover:bg-white/[0.08]"
               >
-                <p className="font-heading text-4xl font-black text-white/8">
-                  {step}
-                </p>
-                <p className="mt-3 font-heading text-lg font-bold uppercase text-white/80">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)]/70 via-[var(--accent)]/25 to-transparent opacity-80"
+                />
+                <div className="flex items-center justify-between">
+                  <p className="font-heading text-3xl font-black tabular-nums tracking-tight text-[var(--accent)]">
+                    {step}
+                  </p>
+                  {idx < t.creativeSteps.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden text-sm font-bold text-white/30 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] lg:inline"
+                    >
+                      →
+                    </span>
+                  )}
+                </div>
+                <p className="mt-4 font-heading text-lg font-bold uppercase tracking-wide text-white">
                   {label}
                 </p>
-                <p className="mt-2 text-[13px] leading-6 text-white/38">{desc}</p>
+                <p className="mt-2.5 text-[14px] leading-relaxed text-white/75">
+                  {desc}
+                </p>
               </motion.div>
             ))}
           </motion.div>
