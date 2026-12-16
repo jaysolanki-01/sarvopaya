@@ -274,23 +274,318 @@ function IcMerchantCenter() {
   );
 }
 
-type MarqueeTool = { name: string; color: string; icon?: React.ReactNode };
+type StackTool = {
+  name: string;
+  role: string;
+  icon: React.ReactNode;
+};
 
-function ToolChip({ tool }: { tool: MarqueeTool }) {
+type StackStage = {
+  id: string;
+  num: string;
+  title: string;
+  subtitle: string;
+  color: string;
+  tools: StackTool[];
+};
+
+function IcSystemTool({ d }: { d: string }) {
   return (
-    <div className="flex shrink-0 items-center gap-2.5 rounded-full border border-white/8 bg-white/[0.04] px-4 py-2">
-      {tool.icon ? (
-        <span aria-hidden="true" className="shrink-0 flex h-4 w-4 items-center justify-center">
-          {tool.icon}
-        </span>
-      ) : (
-        <span
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
+function ToolEcosystemExplorer() {
+  const prefersReducedMotion = useReducedMotion();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const stages: StackStage[] = [
+    {
+      id: "tracking",
+      num: "01",
+      title: "Tracking & Measurement",
+      subtitle: "First-party event capture, CAPI & signal deduplication",
+      color: "#ed2830",
+      tools: [
+        { name: "Server-Side GTM", role: "First-party cloud event routing", icon: <IcGTM /> },
+        { name: "Meta Conversions API", role: "Server-to-server purchase signals", icon: <IcMetaPNG /> },
+        { name: "Google Tag Manager", role: "Clean web container orchestration", icon: <IcGTM /> },
+        { name: "Meta Pixel", role: "Browser engagement & event match", icon: <IcMetaPNG /> },
+        { name: "GA4 Ecommerce", role: "Item-level checkout telemetry", icon: <IcGoogleAnalytics /> },
+        { name: "Enhanced Conversions", role: "Hashed first-party Google match", icon: <IcGoogleAds /> },
+        { name: "Microsoft Clarity", role: "Heatmaps & session replay diagnostics", icon: <IcClarity /> },
+        { name: "Event Deduplication", role: "Zero double-counted purchase firing", icon: <IcSystemTool d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /> },
+        { name: "UTM & Data Layer", role: "Unified cross-channel naming taxonomy", icon: <IcSystemTool d="M4 7h16M4 12h16M4 17h10" /> },
+      ],
+    },
+    {
+      id: "paid-media",
+      num: "02",
+      title: "Paid Media Platforms",
+      subtitle: "Full-funnel demand creation & high-intent capture",
+      color: "#3b82f6",
+      tools: [
+        { name: "Meta Ads Manager", role: "Creative-led prospecting & scale", icon: <IcMetaPNG /> },
+        { name: "Advantage+ Shopping", role: "Algorithmic broad buyer discovery", icon: <IcMetaPNG /> },
+        { name: "Google Shopping", role: "High-intent SKU feed visibility", icon: <IcGoogleAds /> },
+        { name: "Performance Max", role: "Cross-network Google inventory", icon: <IcGoogleAds /> },
+        { name: "YouTube Ads", role: "Mid-funnel founder & demo storytelling", icon: <IcYouTube /> },
+        { name: "Google Search Ads", role: "Brand defense & category capture", icon: <IcGoogleAds /> },
+        { name: "Google Merchant Center", role: "Clean feed attributes & margin labels", icon: <IcMerchantCenter /> },
+        { name: "Instagram Reels Ads", role: "Thumb-stop UGC & creator hooks", icon: <IcInstagram /> },
+        { name: "Dynamic Catalog Ads", role: "Automated SKU retargeting recovery", icon: <IcSystemTool d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /> },
+      ],
+    },
+    {
+      id: "analytics",
+      num: "03",
+      title: "Analytics & Reporting",
+      subtitle: "Bankable MER, cohort LTV & real contribution margin",
+      color: "#22c55e",
+      tools: [
+        { name: "Looker Studio", role: "Live founder & CM3 executive views", icon: <IcLookerStudio /> },
+        { name: "BigQuery", role: "Raw GA4 + order warehouse joins", icon: <IcBigQuery /> },
+        { name: "GA4 Funnel Reporting", role: "Stage-by-stage drop-off diagnostics", icon: <IcGoogleAnalytics /> },
+        { name: "MER & Blended ROAS", role: "True store revenue vs. total ad spend", icon: <IcSystemTool d="M3 17l6-6 4 4 8-8" /> },
+        { name: "Cohort LTV Tracking", role: "30/60/90-day payback visibility", icon: <IcSystemTool d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /> },
+        { name: "CAC & Margin Audits", role: "SKU-level profit after COGS & shipping", icon: <IcSystemTool d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" /> },
+        { name: "Attribution Modelling", role: "Post-purchase + multi-touch sanity", icon: <IcSystemTool d="M18 20V10M12 20V4M6 20v-6" /> },
+        { name: "Webhook Pipelines", role: "Confirmed order & COD RTO sync", icon: <IcSystemTool d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /> },
+        { name: "Automated Pacing", role: "Daily spend & CPA guardrail alerts", icon: <IcSystemTool d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" /> },
+      ],
+    },
+    {
+      id: "cro",
+      num: "04",
+      title: "Ecommerce & CRO",
+      subtitle: "High-converting storefronts & compounding retention flows",
+      color: "#a855f7",
+      tools: [
+        { name: "Shopify Plus", role: "Fast theme & checkout extensibility", icon: <IcShopify /> },
+        { name: "WooCommerce", role: "Custom WordPress store performance", icon: <IcWooCommerce /> },
+        { name: "Klaviyo", role: "Behavioral email & SMS lifecycle flows", icon: <IcKlaviyo /> },
+        { name: "Advertorial Landers", role: "Angle-matched pre-sell pages", icon: <IcSystemTool d="M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 9h16" /> },
+        { name: "Checkout Optimization", role: "Prepaid nudges & COD friction cuts", icon: <IcSystemTool d="M6 6h15l-1.5 9h-12zM6 6L5 3H2" /> },
+        { name: "Structured A/B Testing", role: "Offer, bundle & PDP hypothesis tests", icon: <IcSystemTool d="M16 3h5v5M8 3H3v5M3 16v5h5M16 21h5v-5" /> },
+        { name: "Product Feed Hygiene", role: "Title, image & custom label enrichment", icon: <IcMerchantCenter /> },
+        { name: "Cart & Browse Recovery", role: "Multi-step WhatsApp + email winback", icon: <IcSystemTool d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" /> },
+        { name: "Bundle & AOV Architecture", role: "Tiered cart upsells & gift thresholds", icon: <IcSystemTool d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /> },
+      ],
+    },
+  ];
+
+  useEffect(() => {
+    if (!autoPlay || isHovered || prefersReducedMotion) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % stages.length);
+    }, 4800);
+    return () => clearInterval(timer);
+  }, [autoPlay, isHovered, prefersReducedMotion, stages.length]);
+
+  const current = stages[activeIdx];
+
+  return (
+    <div
+      className="mx-auto mt-12 max-w-5xl px-4 sm:px-6 lg:px-8"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* 4-Stage Pipeline Navigation */}
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        {stages.map((stage, idx) => {
+          const isActive = idx === activeIdx;
+          return (
+            <button
+              key={stage.id}
+              type="button"
+              onClick={() => {
+                setActiveIdx(idx);
+                setAutoPlay(false);
+              }}
+              aria-pressed={isActive}
+              className={`group relative overflow-hidden rounded-xl border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+                isActive
+                  ? "border-white/25 bg-white/[0.07]"
+                  : "border-white/8 bg-white/[0.02] hover:border-white/15 hover:bg-white/[0.04]"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span
+                  className="font-heading text-[11px] font-bold tracking-[0.18em]"
+                  style={{ color: isActive ? stage.color : "rgba(255,255,255,0.3)" }}
+                >
+                  {stage.num}
+                </span>
+                <span className="text-[11px] tabular-nums text-white/30">
+                  {stage.tools.length} tools
+                </span>
+              </div>
+              <p
+                className={`mt-2 font-heading text-[15px] font-bold tracking-tight transition-colors ${
+                  isActive ? "text-white" : "text-white/60 group-hover:text-white/85"
+                }`}
+              >
+                {stage.title}
+              </p>
+              <p className="mt-1 line-clamp-1 text-[12px] text-white/38">
+                {stage.subtitle}
+              </p>
+
+              {/* Bottom indicator bar (animated fill on active when auto-playing) */}
+              <div
+                aria-hidden="true"
+                className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]"
+              >
+                {isActive && (
+                  <motion.div
+                    key={`bar-${stage.id}-${autoPlay && !isHovered ? "run" : "idle"}`}
+                    initial={{ scaleX: autoPlay && !isHovered && !prefersReducedMotion ? 0 : 1 }}
+                    animate={{ scaleX: 1 }}
+                    transition={
+                      autoPlay && !isHovered && !prefersReducedMotion
+                        ? { duration: 4.8, ease: "linear" }
+                        : { duration: 0.25, ease: EASE }
+                    }
+                    style={{
+                      originX: 0,
+                      background: stage.color,
+                    }}
+                    className="h-full w-full"
+                  />
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Connected Signal Track */}
+      <div
+        aria-hidden="true"
+        className="relative my-4 hidden h-5 items-center justify-between px-12 lg:flex"
+      >
+        <div className="absolute inset-x-12 top-1/2 h-px -translate-y-1/2 bg-white/10" />
+        {!prefersReducedMotion && (
+          <motion.div
+            key={`pulse-${current.id}`}
+            initial={{ x: "-10%", opacity: 0 }}
+            animate={{ x: "110%", opacity: [0, 1, 1, 0] }}
+            transition={{ duration: 2.2, ease: "easeInOut", repeat: Infinity }}
+            className="pointer-events-none absolute left-12 top-1/2 h-[2px] w-24 -translate-y-1/2 rounded-full"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${current.color}, transparent)`,
+            }}
+          />
+        )}
+        {stages.map((s, idx) => (
+          <span
+            key={s.id}
+            className="relative z-10 flex h-2.5 w-2.5 items-center justify-center rounded-full border transition-transform duration-300"
+            style={{
+              borderColor: idx === activeIdx ? s.color : "rgba(255,255,255,0.2)",
+              background: idx === activeIdx ? s.color : "#000",
+              transform: idx === activeIdx ? "scale(1.25)" : "scale(1)",
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Active Stage Tool Grid */}
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-8">
+        <div
           aria-hidden="true"
-          className="h-2 w-2 shrink-0 rounded-full"
-          style={{ background: tool.color, boxShadow: `0 0 6px ${tool.color}80` }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-colors duration-500"
+          style={{
+            background: `linear-gradient(90deg, ${current.color}, ${current.color}55 55%, transparent)`,
+          }}
         />
-      )}
-      <span className="text-[13px] font-medium text-white/65">{tool.name}</span>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-20 blur-3xl transition-colors duration-500"
+          style={{ background: current.color }}
+        />
+
+        <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/8 pb-4">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span
+                className="font-heading text-xs font-bold tracking-[0.2em]"
+                style={{ color: current.color }}
+              >
+                STAGE {current.num}
+              </span>
+              <span aria-hidden="true" className="text-white/20">/</span>
+              <h3 className="font-heading text-lg font-bold tracking-tight text-white">
+                {current.title}
+              </h3>
+            </div>
+            <p className="mt-1 text-sm text-white/45">{current.subtitle}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setAutoPlay((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:border-white/20 hover:text-white whitespace-nowrap shrink-0"
+          >
+            <span aria-hidden="true">{autoPlay ? "⏸" : "▶"}</span>
+            <span>{autoPlay ? "Pause cycle" : "Auto-cycle"}</span>
+          </button>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: EASE }}
+            className="relative mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {current.tools.map((tool, toolIdx) => (
+              <motion.div
+                key={tool.name}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.25,
+                  ease: EASE,
+                  delay: prefersReducedMotion ? 0 : toolIdx * 0.03,
+                }}
+                className="group flex items-start gap-3.5 rounded-xl border border-white/[0.07] bg-black/50 p-4 transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.04]"
+              >
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-white/75 transition-transform duration-200 group-hover:scale-105"
+                  style={{ boxShadow: `inset 0 1px 0 rgba(255,255,255,0.06)` }}
+                >
+                  {tool.icon}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate font-heading text-[14px] font-semibold tracking-tight text-white">
+                    {tool.name}
+                  </p>
+                  <p className="mt-0.5 text-[12px] leading-snug text-white/45">
+                    {tool.role}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
@@ -2788,7 +3083,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
         </div>
       </section>
 
-      {/* ── 06 TOOL ECOSYSTEM (animated marquee) ───────────────────────── */}
+      {/* ── 06 TOOL ECOSYSTEM (Interactive Connected Stack Explorer) ─────── */}
       <section className="overflow-hidden bg-black py-20 sm:py-28">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -2814,133 +3109,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
           </motion.div>
         </div>
 
-        {/* Category legend */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: EASE, delay: 0.15 }}
-          className="mx-auto mt-10 flex max-w-5xl flex-wrap gap-4 px-4 sm:px-6 lg:px-8"
-        >
-          {[
-            { label: "Tracking & Measurement", color: "#ed2830" },
-            { label: "Paid Media Platforms", color: "#3b82f6" },
-            { label: "Analytics & Reporting", color: "#22c55e" },
-            { label: "Ecommerce & CRO", color: "#a855f7" },
-          ].map(({ label, color }) => (
-            <div key={label} className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full"
-                style={{ background: color }}
-              />
-              <span className="text-[12px] text-white/38">{label}</span>
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Animated rows */}
-        <div className="relative mt-10 flex flex-col gap-3">
-          {/* Fade edges */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 sm:w-32"
-            style={{ background: "linear-gradient(to right, #000 0%, transparent 100%)" }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 sm:w-32"
-            style={{ background: "linear-gradient(to left, #000 0%, transparent 100%)" }}
-          />
-
-          {/* Row 1 Tracking (→ 32s) */}
-          <div className="flex w-max animate-marquee items-center gap-3">
-            {([...Array(2)] as unknown[]).flatMap((_v, _a) =>
-              ([
-                { name: "Google Tag Manager", color: "#ed2830", icon: <IcGTM /> },
-                { name: "Meta Pixel", color: "#ed2830", icon: <IcMetaPNG /> },
-                { name: "GA4 Ecommerce", color: "#ed2830", icon: <IcGoogleAnalytics /> },
-                { name: "Meta Conversions API", color: "#ed2830", icon: <IcMetaPNG /> },
-                { name: "GTM Server Container", color: "#ed2830", icon: <IcGTM /> },
-                { name: "Google Ads Conversions", color: "#ed2830", icon: <IcGoogleAds /> },
-                { name: "Enhanced Conversions", color: "#ed2830", icon: <IcGoogleAds /> },
-                { name: "Event Deduplication", color: "#ed2830" },
-                { name: "UTM Architecture", color: "#ed2830" },
-                { name: "Data Layer", color: "#ed2830" },
-                { name: "Server-Side GTM", color: "#ed2830", icon: <IcGTM /> },
-                { name: "Microsoft Clarity", color: "#ed2830", icon: <IcClarity /> },
-              ] as MarqueeTool[]).map((tool, i) => (
-                <ToolChip key={`r1-${tool.name}-${i}`} tool={tool} />
-              ))
-            )}
-          </div>
-
-          {/* Row 2 Paid Media (← 26s) */}
-          <div className="flex w-max animate-marquee-r items-center gap-3">
-            {([...Array(2)] as unknown[]).flatMap((_v, _a) =>
-              ([
-                { name: "Meta Ads Manager", color: "#3b82f6", icon: <IcMetaPNG /> },
-                { name: "Google Shopping", color: "#3b82f6", icon: <IcGoogleAds /> },
-                { name: "Performance Max", color: "#3b82f6", icon: <IcGoogleAds /> },
-                { name: "YouTube Ads", color: "#3b82f6", icon: <IcYouTube /> },
-                { name: "Google Search Ads", color: "#3b82f6", icon: <IcGoogleAds /> },
-                { name: "Advantage+ Shopping", color: "#3b82f6", icon: <IcMetaPNG /> },
-                { name: "Dynamic Product Ads", color: "#3b82f6", icon: <IcMetaPNG /> },
-                { name: "Google Merchant Center", color: "#3b82f6", icon: <IcMerchantCenter /> },
-                { name: "Retargeting Campaigns", color: "#3b82f6" },
-                { name: "Catalog Ads", color: "#3b82f6" },
-                { name: "Instagram Ads", color: "#3b82f6", icon: <IcInstagram /> },
-                { name: "Facebook Ads", color: "#3b82f6", icon: <IcMetaPNG /> },
-              ] as MarqueeTool[]).map((tool, i) => (
-                <ToolChip key={`r2-${tool.name}-${i}`} tool={tool} />
-              ))
-            )}
-          </div>
-
-          {/* Row 3 Analytics & Reporting (→ 38s) */}
-          <div className="flex w-max animate-marquee-s items-center gap-3">
-            {([...Array(2)] as unknown[]).flatMap((_v, _a) =>
-              ([
-                { name: "Looker Studio", color: "#22c55e", icon: <IcLookerStudio /> },
-                { name: "BigQuery", color: "#22c55e", icon: <IcBigQuery /> },
-                { name: "GA4 Reporting", color: "#22c55e", icon: <IcGoogleAnalytics /> },
-                { name: "Custom Dashboards", color: "#22c55e" },
-                { name: "Attribution Modelling", color: "#22c55e" },
-                { name: "Cohort Analysis", color: "#22c55e" },
-                { name: "MER Tracking", color: "#22c55e" },
-                { name: "LTV Reporting", color: "#22c55e" },
-                { name: "Funnel Analysis", color: "#22c55e" },
-                { name: "Webhook Integrations", color: "#22c55e" },
-                { name: "CAC Reporting", color: "#22c55e" },
-                { name: "Blended ROAS", color: "#22c55e" },
-              ] as MarqueeTool[]).map((tool, i) => (
-                <ToolChip key={`r3-${tool.name}-${i}`} tool={tool} />
-              ))
-            )}
-          </div>
-
-          {/* Row 4 Ecommerce & CRO (← 34s) */}
-          <div className="flex w-max animate-marquee-rs items-center gap-3">
-            {([...Array(2)] as unknown[]).flatMap((_v, _a) =>
-              ([
-                { name: "Shopify", color: "#a855f7", icon: <IcShopify /> },
-                { name: "WooCommerce", color: "#a855f7", icon: <IcWooCommerce /> },
-                { name: "Klaviyo", color: "#a855f7", icon: <IcKlaviyo /> },
-                { name: "Landing Pages", color: "#a855f7" },
-                { name: "Checkout Optimization", color: "#a855f7" },
-                { name: "A/B Testing", color: "#a855f7" },
-                { name: "Product Feed Optimization", color: "#a855f7" },
-                { name: "Cart Recovery", color: "#a855f7" },
-                { name: "Email Retention Flows", color: "#a855f7" },
-                { name: "CRO Audits", color: "#a855f7" },
-                { name: "Mobile UX", color: "#a855f7" },
-                { name: "Google Merchant Center", color: "#a855f7", icon: <IcMerchantCenter /> },
-              ] as MarqueeTool[]).map((tool, i) => (
-                <ToolChip key={`r4-${tool.name}-${i}`} tool={tool} />
-              ))
-            )}
-          </div>
-        </div>
+        <ToolEcosystemExplorer />
       </section>
 
       {/* ── 07 D2C FUNNEL ──────────────────────────────────────────────── */}
