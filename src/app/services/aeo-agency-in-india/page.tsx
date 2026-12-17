@@ -1131,7 +1131,7 @@ export default function AeoAgencyInIndiaPage() {
                 >
                   Search has changed. 60% of queries now end without a click, answered directly by
                   Google AI Overviews, ChatGPT, Claude, Gemini, and Perplexity. As a specialised AEO Agency
-                  and AI SEO Agency, we combine SEO with AI so your brand is the answer — on every platform, every time.
+                  and AI SEO Agency, we combine SEO with AI so your brand is the answer on every platform, every time.
                 </motion.p>
               </div>
 
