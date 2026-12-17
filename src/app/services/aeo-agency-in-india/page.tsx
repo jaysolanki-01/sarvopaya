@@ -74,7 +74,7 @@ const aeoServices = [
   {
     no: "06",
     title: "AI Search Visibility",
-    desc: "We build the content signals (entity clarity, topical authority, structured answers) that make your brand more likely to be referenced by ChatGPT, Gemini, and Perplexity.",
+    desc: "As a dedicated AI SEO Agency, we pair SEO with AI signals (entity clarity, topical authority, structured answers) so your brand is referenced by ChatGPT, Claude, Gemini, and Perplexity.",
     outcome: "Brands with strong AEO foundations are 3× more likely to appear in AI-generated answers.",
   },
 ];
@@ -121,7 +121,7 @@ const faqData = [
   },
   {
     q: "How is AEO different from SEO?",
-    a: "SEO primarily focuses on improving rankings in traditional search results pages. AEO focuses on structuring content to satisfy direct questions and appear in answer-based search features. AEO is a subset and extension of SEO: the best strategies integrate both.",
+    a: "SEO primarily focuses on improving rankings in traditional search results pages. AEO focuses on structuring content to satisfy direct questions and appear in answer-based search features. An experienced AEO Agency integrates SEO with AI so traditional rankings and answer-engine citations strengthen one another.",
   },
   {
     q: "Can AEO help my brand appear in ChatGPT or Google AI Overviews?",
@@ -137,7 +137,7 @@ const faqData = [
   },
   {
     q: "Does Sarvopaya handle both AEO and SEO?",
-    a: "Yes. We build integrated search visibility systems combining technical SEO, on-page SEO, AEO (answer engine optimization), and GEO (generative engine optimization) under one strategy. Each discipline reinforces the others.",
+    a: "Yes. As both an AEO Agency and an AI SEO Agency, we build integrated search visibility systems combining technical SEO with AI, AEO (answer engine optimization), and GEO (generative engine optimization) under one strategy.",
   },
 ];
 
@@ -1036,7 +1036,7 @@ function RotatingAiWord() {
   }, []);
 
   return (
-    <span className="inline-flex h-[1.15em] items-center overflow-hidden align-bottom text-accent">
+    <span className="inline-flex items-baseline overflow-hidden align-baseline font-heading font-bold leading-[1.1] text-accent">
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={AI_PLATFORMS[index]}
@@ -1044,7 +1044,7 @@ function RotatingAiWord() {
           animate={{ opacity: 1, y: "0%" }}
           exit={{ opacity: 0, y: "-55%" }}
           transition={{ duration: 0.36, ease: EASE }}
-          className="inline-block"
+          className="inline-block font-heading font-bold"
         >
           {AI_PLATFORMS[index]}
         </motion.span>
@@ -1068,12 +1068,12 @@ export default function AeoAgencyInIndiaPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "AEO Agency in India — Answer Engine Optimization",
+            name: "AEO Agency & AI SEO Agency — Answer Engine Optimization",
             provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
             description:
-              "Answer Engine Optimization services for global brands. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
+              "A specialised AEO Agency and AI SEO Agency delivering SEO with AI for global brands. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Claude, Gemini, and Perplexity.",
             areaServed: "Worldwide",
-            serviceType: "Answer Engine Optimization",
+            serviceType: "Answer Engine Optimization & AI SEO",
           }),
         }}
       />
@@ -1119,19 +1119,19 @@ export default function AeoAgencyInIndiaPage() {
                 </motion.div>
                 <motion.h1
                   variants={item}
-                  className="mt-6 text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[2.2rem] xl:text-[2.65rem] text-balance"
+                  className="mt-6 font-heading text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[2.1rem] xl:text-[2.5rem]"
                 >
-                  #1 AEO Agency Helping Brands<br className="hidden xl:inline" />{" "}
-                  Get Discovered on<br className="hidden xl:inline" />{" "}
-                  <RotatingAiWord />
+                  #1 AEO Agency<br className="hidden xl:inline" />{" "}
+                  Helping Brands Get Discovered<br className="hidden xl:inline" />{" "}
+                  <span className="whitespace-nowrap">on <RotatingAiWord /></span>
                 </motion.h1>
                 <motion.p
                   variants={item}
                   className="mt-6 text-base leading-7 text-white/60 sm:text-lg"
                 >
                   Search has changed. 60% of queries now end without a click, answered directly by
-                  Google AI Overviews, ChatGPT, Gemini, and Perplexity. As a specialised AEO Agency,
-                  we structure your content so your brand is the answer — on every AI platform, every time.
+                  Google AI Overviews, ChatGPT, Claude, Gemini, and Perplexity. As a specialised AEO Agency
+                  and AI SEO Agency, we combine SEO with AI so your brand is the answer — on every platform, every time.
                 </motion.p>
               </div>
 
@@ -1234,8 +1234,8 @@ export default function AeoAgencyInIndiaPage() {
               <span className="text-accent">It's about being the answer.</span>
             </motion.h2>
             <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
-              The way people get information has fundamentally shifted. AI search tools don't serve ten blue links.
-              they give a single, direct answer. If your content isn't structured to be that answer, your competitors' content is.
+              The way people get information has fundamentally shifted. AI search tools don&apos;t serve ten blue links —
+              they give a single, direct answer. Partnering with an AEO Agency and AI SEO Agency to power your SEO with AI ensures your brand becomes that trusted answer.
             </motion.p>
           </motion.div>
 
@@ -1301,7 +1301,7 @@ export default function AeoAgencyInIndiaPage() {
               variants={item}
               className="mt-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
             >
-              AEO services that turn your content
+              AEO Agency services that turn content
               <br />
               into <span className="text-accent">AI-ready answers.</span>
             </motion.h2>
@@ -1352,6 +1352,9 @@ export default function AeoAgencyInIndiaPage() {
             <span className="text-accent">=</span>{" "}
             The best AEO
           </motion.h2>
+          <p className="mt-4 text-center text-sm text-white/50 sm:text-base">
+            Modern SEO with AI bridges traditional search rankings and answer-engine visibility.
+          </p>
         </div>
       </section>
 
@@ -1377,8 +1380,8 @@ export default function AeoAgencyInIndiaPage() {
                 <span className="text-accent">actually appear.</span>
               </motion.h2>
               <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
-                AEO isn't a single tactic. It's how you appear across every surface where your audience is
-                looking for answers, before they ever visit a website.
+                Working with an AEO Agency isn&apos;t about a single tactic. It&apos;s how you scale SEO with AI
+                to appear across every surface where your audience searches for answers, before they ever visit a website.
               </motion.p>
               <motion.div variants={item} className="mt-8 flex flex-col gap-3">
                 {[
@@ -1528,7 +1531,7 @@ export default function AeoAgencyInIndiaPage() {
           >
             {[
               { title: "Global Search Intelligence", desc: "We understand how audiences across markets search: the question formats, conversational patterns, and intent behind queries in every major search engine and AI platform." },
-              { title: "Integrated SEO + AEO + GEO", desc: "AEO without SEO foundations is wasted effort. We build an integrated search strategy where every discipline strengthens the others." },
+              { title: "Integrated SEO + AEO + GEO", desc: "AEO without search foundations is wasted effort. As a full-stack AI SEO Agency, we align technical SEO with AI workflows so every discipline strengthens the others." },
               { title: "Implementation-Led", desc: "We don't just audit and advise. We write, restructure, and implement the content changes ourselves, with measurable outcomes." },
               { title: "Schema Expertise", desc: "Deep technical expertise in FAQPage, HowTo, QAPage, and Speakable schema: the markup that tells answer engines what to extract." },
               { title: "AI Search Native", desc: "We've been tracking AI search behaviour since it emerged. Our AEO strategies are built for the search environment of now, not 2019." },
@@ -1847,8 +1850,8 @@ export default function AeoAgencyInIndiaPage() {
                 <span className="text-accent">AEO, answered.</span>
               </motion.h2>
               <motion.p variants={item} className="mt-4 text-base leading-7 text-black/60">
-                Still not sure if working with an AEO Agency is right for your business? Talk to our
-                strategists: we'll audit your current content and show you exactly where you're missing
+                Still not sure if working with an AEO Agency or AI SEO Agency is right for your business? Talk to our
+                strategists: we&apos;ll audit your current content and show you how SEO with AI captures missed
                 answer opportunities.
               </motion.p>
               <motion.div variants={item} className="mt-8">
@@ -1900,8 +1903,8 @@ export default function AeoAgencyInIndiaPage() {
               <span className="text-accent">your industry&apos;s most-cited brand?</span>
             </motion.h2>
             <motion.p variants={item} className="mt-6 text-base leading-7 text-white/60 max-w-2xl mx-auto">
-              We'll audit your content, map your answer gaps, and show you a clear plan to
-              dominate AI-powered search in your category. No retainer required to start.
+              Partner with an AEO Agency and AI SEO Agency to audit your content, elevate SEO with AI,
+              and get a clear plan to dominate AI-powered search in your category. No retainer required to start.
             </motion.p>
             <motion.div
               variants={item}

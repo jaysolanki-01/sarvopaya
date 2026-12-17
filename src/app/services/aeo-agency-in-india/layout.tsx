@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AEO Agency in India | Answer Engine Optimization | Sarvopaya",
+  title: "AEO Agency in India | AI SEO Agency & Answer Engine Optimization",
   description:
-    "Sarvopaya is a leading AEO Agency in India. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Gemini, and Perplexity.",
+    "Sarvopaya is a leading AEO Agency and AI SEO Agency helping brands scale SEO with AI. Structure your content to appear in AI-generated answers across ChatGPT, Claude, Gemini, and Perplexity.",
   keywords: [
     "AEO Agency",
+    "AI SEO Agency",
+    "SEO with AI",
     "AEO Agency in India",
     "Answer Engine Optimization Agency",
     "AEO services India",
@@ -16,9 +18,9 @@ export const metadata: Metadata = {
     canonical: "https://www.sarvopaya.com/services/aeo-agency-in-india",
   },
   openGraph: {
-    title: "AEO Agency in India | Sarvopaya",
+    title: "AEO Agency & AI SEO Agency in India | Sarvopaya",
     description:
-      "India's AEO Agency that structures your content to win AI-generated answers on Google, ChatGPT, Gemini, and Perplexity.",
+      "A specialised AEO Agency and AI SEO Agency uniting SEO with AI so your brand wins citations across ChatGPT, Claude, Gemini, and Google AI Overviews.",
     url: "https://www.sarvopaya.com/services/aeo-agency-in-india",
   },
 };
