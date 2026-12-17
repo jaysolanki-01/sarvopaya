@@ -1086,11 +1086,11 @@ export default function AeoAgencyInIndiaPage() {
                 </motion.div>
                 <motion.h1
                   variants={item}
-                  className="mt-6 text-4xl font-bold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-7xl"
+                  className="mt-6 text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[2.2rem] xl:text-[2.65rem] text-balance"
                 >
-                  Your Answers.<br />
-                  Every AI.{" "}
-                  <span className="text-accent">Every Search.</span>
+                  #1 AEO Agency Helping Brands<br className="hidden xl:inline" />{" "}
+                  Get Discovered on<br className="hidden xl:inline" />{" "}
+                  <span className="text-accent">ChatGPT, Claude &amp; Gemini</span>
                 </motion.h1>
                 <motion.p
                   variants={item}
