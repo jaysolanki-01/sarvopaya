@@ -1291,7 +1291,7 @@ export default function AeoAgencyInIndiaPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 -top-4 font-heading text-[5rem] font-bold leading-none text-white/[0.04]"
+                  className="pointer-events-none absolute right-4 top-3 select-none font-heading text-[3.5rem] font-bold leading-none tabular-nums text-white/25 transition-colors duration-300 group-hover:text-accent/55"
                 >
                   {svc.no}
                 </span>
