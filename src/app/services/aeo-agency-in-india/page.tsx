@@ -977,7 +977,7 @@ function AeoAuditPopup() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setOpen(true);
-    }, 800);
+    }, 9000);
     return () => clearTimeout(timer);
   }, []);
 
