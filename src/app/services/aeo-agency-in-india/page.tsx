@@ -1020,6 +1020,39 @@ function AeoAuditPopup() {
   );
 }
 
+// ─── Rotating AI Platform Word ────────────────────────────────────────────────
+
+const AI_PLATFORMS = ["ChatGPT", "Claude", "Gemini"] as const;
+
+function RotatingAiWord() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % AI_PLATFORMS.length);
+    }, 2200);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <span className="inline-flex h-[1.15em] items-center overflow-hidden align-bottom text-accent">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={AI_PLATFORMS[index]}
+          initial={{ opacity: 0, y: "55%" }}
+          animate={{ opacity: 1, y: "0%" }}
+          exit={{ opacity: 0, y: "-55%" }}
+          transition={{ duration: 0.36, ease: EASE }}
+          className="inline-block"
+        >
+          {AI_PLATFORMS[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function AeoAgencyInIndiaPage() {
@@ -1090,7 +1123,7 @@ export default function AeoAgencyInIndiaPage() {
                 >
                   #1 AEO Agency Helping Brands<br className="hidden xl:inline" />{" "}
                   Get Discovered on<br className="hidden xl:inline" />{" "}
-                  <span className="text-accent">ChatGPT, Claude &amp; Gemini</span>
+                  <RotatingAiWord />
                 </motion.h1>
                 <motion.p
                   variants={item}
