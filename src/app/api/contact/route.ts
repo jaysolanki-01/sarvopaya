@@ -1,4 +1,5 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { validateWorkEmail } from "@/lib/workEmail";
 
 const BREVO_LIST_ID = 5;
 const BREVO_BASE = "https://api.brevo.com/v3";
@@ -87,22 +88,29 @@ function notificationEmail(name: string, email: string, phone: string, service: 
 }
 
 export async function POST(req: NextRequest) {
-  const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ error: "Server misconfiguration." }, { status: 500 });
-  }
-
-  let body: { name?: string; email?: string; phone?: string; service?: string; note?: string; recaptchaToken?: string };
+  let body: { name?: string; email?: string; phone?: string; service?: string; note?: string; recaptchaToken?: string; requireWorkEmail?: boolean };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const { name, email, phone, service, note } = body;
+  const { name, email, phone, service, note, requireWorkEmail } = body;
 
   if (!name || !email) {
     return NextResponse.json({ error: "Name and email are required." }, { status: 400 });
+  }
+
+  if (requireWorkEmail) {
+    const workEmailCheck = validateWorkEmail(email);
+    if (!workEmailCheck.valid) {
+      return NextResponse.json({ error: workEmailCheck.error }, { status: 400 });
+    }
+  }
+
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json({ error: "Server misconfiguration." }, { status: 500 });
   }
 
   // Create custom attributes if they don't already exist (idempotent).

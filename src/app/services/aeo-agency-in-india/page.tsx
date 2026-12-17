@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CTAButton from "@/components/CTAButton";
 import dynamic from "next/dynamic";
+import { validateWorkEmail } from "@/lib/workEmail";
 
 const BookingCalendar = dynamic(() => import("@/components/booking/BookingCalendar"), { ssr: false });
 
@@ -764,82 +765,258 @@ function MobileStickyBar() {
 
 // ─── Lead Form ────────────────────────────────────────────────────────────────
 
-function LeadForm({ dark = false }: { dark?: boolean }) {
+function LeadForm({
+  dark = false,
+  popup = false,
+  onClose,
+}: {
+  dark?: boolean;
+  popup?: boolean;
+  onClose?: () => void;
+}) {
   const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [nameError, setNameError] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [submitError, setSubmitError] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setSubmitError("");
+
+    let hasError = false;
+    if (!form.name.trim()) {
+      setNameError("Please enter your name.");
+      hasError = true;
+    } else {
+      setNameError("");
+    }
+
+    const emailCheck = validateWorkEmail(form.email);
+    if (!emailCheck.valid) {
+      setEmailError(emailCheck.error ?? "Please enter a valid work email address.");
+      hasError = true;
+    } else {
+      setEmailError("");
+    }
+
+    if (!form.phone.trim()) {
+      setPhoneError("Please enter your phone number.");
+      hasError = true;
+    } else {
+      setPhoneError("");
+    }
+
+    if (hasError) return;
     setStatus("loading");
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, phone: form.phone, service: "AEO Landing Page" }),
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          service: "AEO Landing Page",
+          note: popup ? "Submitted via AEO entry popup" : undefined,
+          requireWorkEmail: true,
+        }),
       });
-      if (!res.ok) throw new Error();
-      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "conversion", { send_to: "AW-18621153647/xSPpCJiktMcdEO-Coa9F" });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        if (res.status === 400 && data.error) {
+          setEmailError(data.error);
+          setStatus("idle");
+          return;
+        }
+        throw new Error(data.error || "Request failed");
+      }
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "conversion", {
+        send_to: "AW-18621153647/xSPpCJiktMcdEO-Coa9F",
+      });
+      onClose?.();
       router.push("/thank-you");
     } catch {
+      setSubmitError("Something went wrong. Please try again.");
       setStatus("error");
     }
   }
 
-  const inputCls = `w-full rounded-xl px-5 py-[18px] text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 ${
-    dark
-      ? "bg-white/10 border border-white/10 text-white placeholder:text-white/30"
-      : "bg-neutral-50 border border-black/10 text-black placeholder:text-black/30"
-  }`;
+  const inputBaseCls = dark
+    ? "bg-white/[0.08] text-white placeholder:text-white/40"
+    : "bg-neutral-50 text-black placeholder:text-black/30";
+
+  const getInputCls = (hasErr = false) =>
+    `w-full rounded-xl px-5 py-[18px] text-sm border transition-colors focus:outline-none ${inputBaseCls} ${
+      hasErr
+        ? "border-red-500 ring-1 ring-red-500/50 focus:border-red-500 focus:ring-red-500/60"
+        : dark
+          ? "border-white/10 focus:border-accent focus:ring-1 focus:ring-accent/50"
+          : "border-black/10 focus:ring-2 focus:ring-accent/50"
+    }`;
 
   return (
     <form
       onSubmit={handleSubmit}
-      className={`rounded-2xl p-10 ${dark ? "border border-white/10 bg-white/5 backdrop-blur-sm" : "border border-black/10 bg-white shadow-sm"}`}
+      noValidate
+      className={`relative rounded-2xl p-8 sm:p-10 ${
+        popup
+          ? "border border-white/12 bg-[#0d0d0d] shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
+          : dark
+            ? "border border-white/10 bg-white/5 backdrop-blur-sm"
+            : "border border-black/10 bg-white shadow-sm"
+      }`}
     >
-      <p className={`mb-6 text-xs font-bold uppercase tracking-widest ${dark ? "text-white/40" : "text-black/40"}`}>
+      {popup && onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close popup"
+          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-white/45 transition-colors hover:border-white/25 hover:text-white"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      )}
+
+      <p className={`mb-6 pr-8 text-xs font-bold uppercase tracking-widest ${dark ? "text-white/50" : "text-black/40"}`}>
         Get Your Free AEO Audit
       </p>
       <div className="flex flex-col gap-4">
-        <input
-          type="text"
-          placeholder="Your name"
-          value={form.name}
-          onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-          required
-          className={inputCls}
-        />
-        <input
-          type="email"
-          placeholder="Work email"
-          value={form.email}
-          onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-          required
-          className={inputCls}
-        />
-        <input
-          type="tel"
-          placeholder="Phone number"
-          value={form.phone}
-          onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-          required
-          className={inputCls}
-        />
+        <div>
+          <input
+            type="text"
+            placeholder="Your name"
+            value={form.name}
+            onChange={(e) => {
+              setForm((f) => ({ ...f, name: e.target.value }));
+              if (nameError) setNameError("");
+            }}
+            aria-invalid={Boolean(nameError)}
+            required
+            className={getInputCls(Boolean(nameError))}
+          />
+          {nameError && (
+            <p role="alert" className="mt-2 text-xs font-medium text-red-400">
+              {nameError}
+            </p>
+          )}
+        </div>
+        <div>
+          <input
+            type="email"
+            placeholder="Work email"
+            value={form.email}
+            onChange={(e) => {
+              const val = e.target.value;
+              setForm((f) => ({ ...f, email: val }));
+              if (emailError) setEmailError("");
+            }}
+            onBlur={() => {
+              if (form.email.trim()) {
+                const check = validateWorkEmail(form.email);
+                setEmailError(check.valid ? "" : check.error ?? "");
+              }
+            }}
+            aria-invalid={Boolean(emailError)}
+            required
+            className={getInputCls(Boolean(emailError))}
+          />
+          {emailError && (
+            <p role="alert" className="mt-2 text-xs font-medium text-red-400">
+              {emailError}
+            </p>
+          )}
+        </div>
+        <div>
+          <input
+            type="tel"
+            placeholder="Phone number"
+            value={form.phone}
+            onChange={(e) => {
+              setForm((f) => ({ ...f, phone: e.target.value }));
+              if (phoneError) setPhoneError("");
+            }}
+            aria-invalid={Boolean(phoneError)}
+            required
+            className={getInputCls(Boolean(phoneError))}
+          />
+          {phoneError && (
+            <p role="alert" className="mt-2 text-xs font-medium text-red-400">
+              {phoneError}
+            </p>
+          )}
+        </div>
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full rounded-full bg-accent px-6 py-5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="w-full rounded-full bg-accent px-6 py-4 sm:py-5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {status === "loading" ? "Sending…" : "Get in Touch →"}
         </button>
       </div>
       {status === "error" && (
-        <p className="mt-3 text-xs text-red-400">Something went wrong. Please try again.</p>
+        <p className="mt-3 text-xs text-red-400">{submitError || "Something went wrong. Please try again."}</p>
       )}
-      <p className={`mt-3 text-center text-[10px] ${dark ? "text-white/25" : "text-black/30"}`}>
+      <p className={`mt-4 text-center text-[11px] ${dark ? "text-white/35" : "text-black/30"}`}>
         No spam · Response within 24 hours
       </p>
     </form>
+  );
+}
+
+// ─── Entry Popup Modal ────────────────────────────────────────────────────────
+
+function AeoAuditPopup() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setOpen(true);
+    }, 800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="aeo-audit-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-[95] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
+        >
+          <motion.div
+            key="aeo-audit-modal"
+            initial={{ opacity: 0, scale: 0.94, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 14 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="w-full max-w-md"
+          >
+            <LeadForm dark popup onClose={() => setOpen(false)} />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -850,6 +1027,7 @@ export default function AeoAgencyInIndiaPage() {
 
   return (
     <>
+      <AeoAuditPopup />
       {/* Schema — Service */}
       <script
         type="application/ld+json"

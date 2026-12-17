@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 const STORAGE_KEY = "sarvopaya_lead_popup_shown";
 
 export default function LeadPopup() {
+  const pathname = usePathname();
+  const isDedicatedAeoPage = pathname === "/services/aeo-agency-in-india";
   const [visible, setVisible] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
+    if (isDedicatedAeoPage) return;
+
     try {
       if (localStorage.getItem(STORAGE_KEY)) return;
     } catch {
@@ -23,7 +28,9 @@ export default function LeadPopup() {
     }, 15000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isDedicatedAeoPage]);
+
+  if (isDedicatedAeoPage) return null;
 
   function close() { setVisible(false); }
 
