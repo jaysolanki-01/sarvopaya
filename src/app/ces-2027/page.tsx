@@ -1,0 +1,1034 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+
+// ─── Palette ───────────────────────────────────────────────────────────────
+const C = {
+  bg: "#F4F1EA",
+  blue: "#315BFF",
+  navy: "#101426",
+  lime: "#D5FF36",
+  silver: "#C9CDD5",
+  charcoal: "#202020",
+  white: "#FFFFFF",
+};
+
+// ─── Types ──────────────────────────────────────────────────────────────────
+interface GalleryItem {
+  id: string;
+  title: string;
+  description: string | null;
+  image_url: string;
+  media_type: string;
+  link_url: string | null;
+  is_featured: boolean;
+  sort_order: number;
+}
+
+interface FormState {
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  goals: string;
+  budget: string;
+}
+
+// ─── Data ───────────────────────────────────────────────────────────────────
+const SERVICES = [
+  { n: "01", title: "Brand Film & Launch Video", desc: "Cinematic launch narratives that command attention on the CES floor and beyond." },
+  { n: "02", title: "Product Demo Experience", desc: "Interactive, story-driven demos that make your technology feel inevitable." },
+  { n: "03", title: "AI Campaign Strategy", desc: "Precision positioning and content built to dominate AI search and analyst feeds." },
+  { n: "04", title: "Booth Experience Design", desc: "Spatial design and motion direction that stops foot traffic and starts conversations." },
+  { n: "05", title: "PR & Thought Leadership", desc: "Analyst briefings, media kits, and narrative frameworks that earn coverage." },
+  { n: "06", title: "Post-CES Demand Generation", desc: "Performance campaigns that convert CES buzz into pipeline and revenue." },
+];
+
+const STATS = [
+  { value: "3,200+", label: "Exhibiting Companies" },
+  { value: "170+", label: "Countries Represented" },
+  { value: "132,000+", label: "Annual Attendees" },
+  { value: "$500B+", label: "In Deals Influenced" },
+];
+
+const WHY = [
+  {
+    icon: "◈",
+    title: "Creative + Performance",
+    desc: "We don't separate brand and demand. Every CES asset we build is designed to both win rooms and win clicks.",
+  },
+  {
+    icon: "◉",
+    title: "AI-Native Studio",
+    desc: "From AEO strategy to generative production, our tools work at a speed the week before CES actually demands.",
+  },
+  {
+    icon: "◇",
+    title: "End-to-End Delivery",
+    desc: "One partner from brief to booth to follow-up campaign. No agency handoffs. No execution gaps.",
+  },
+];
+
+// ─── Helpers ────────────────────────────────────────────────────────────────
+function useCesMono() {
+  return "var(--font-ces-mono), 'IBM Plex Mono', monospace";
+}
+
+function MonoLabel({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+  const mono = useCesMono();
+  return (
+    <span
+      className={`text-xs tracking-widest uppercase ${className}`}
+      style={{ fontFamily: mono, ...style }}
+    >
+      {children}
+    </span>
+  );
+}
+
+function useScrolled(threshold = 60) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > threshold);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [threshold]);
+  return scrolled;
+}
+
+// ─── Nav ────────────────────────────────────────────────────────────────────
+function CampaignNav() {
+  const scrolled = useScrolled();
+  const mono = useCesMono();
+
+  return (
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 py-5 transition-all duration-500"
+      style={{
+        background: scrolled ? "rgba(16,20,38,0.88)" : "transparent",
+        backdropFilter: scrolled ? "blur(16px)" : "none",
+        borderBottom: scrolled ? "1px solid rgba(201,205,213,0.12)" : "none",
+      }}
+    >
+      <a href="/ces-2027" className="flex items-center gap-2 group">
+        <span
+          className="text-sm font-bold tracking-wider text-white"
+          style={{ fontFamily: "Space Grotesk, sans-serif" }}
+        >
+          SARVOPAYA
+        </span>
+        <span style={{ color: C.silver, fontFamily: mono, fontSize: "0.7rem" }}>× CES&apos;27</span>
+      </a>
+
+      <div className="flex items-center gap-5">
+        <a
+          href="#contact"
+          className="hidden md:inline-block text-sm font-medium transition-colors"
+          style={{ color: C.silver, fontFamily: "Inter, sans-serif" }}
+          onMouseEnter={e => ((e.target as HTMLElement).style.color = "#fff")}
+          onMouseLeave={e => ((e.target as HTMLElement).style.color = C.silver)}
+        >
+          Contact
+        </a>
+        <a
+          href="#contact"
+          className="inline-block px-5 py-2.5 text-sm font-bold rounded-sm transition-all duration-200"
+          style={{
+            background: C.lime,
+            color: C.navy,
+            fontFamily: "Space Grotesk, sans-serif",
+            letterSpacing: "0.01em",
+          }}
+        >
+          Get the Brief
+        </a>
+      </div>
+    </nav>
+  );
+}
+
+// ─── Hero ───────────────────────────────────────────────────────────────────
+function HeroSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const mono = useCesMono();
+
+  const headline = ["BEYOND", "INNOVATION."];
+
+  return (
+    <section
+      ref={ref}
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
+      style={{ background: C.navy }}
+    >
+      {/* Grain overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")`,
+          opacity: 0.045,
+          zIndex: 1,
+        }}
+      />
+
+      {/* Decorative "2027" */}
+      <div
+        className="absolute bottom-0 right-0 leading-none pointer-events-none select-none"
+        style={{
+          fontSize: "clamp(120px, 24vw, 400px)",
+          fontFamily: "Space Grotesk, sans-serif",
+          fontWeight: 700,
+          color: "rgba(255,255,255,0.03)",
+          lineHeight: 0.85,
+          zIndex: 1,
+        }}
+      >
+        2027
+      </div>
+
+      {/* Coordinates */}
+      <div
+        className="absolute top-24 right-10 text-right pointer-events-none"
+        style={{ color: "rgba(201,205,213,0.3)", fontFamily: mono, fontSize: "0.65rem" }}
+      >
+        <div>36.1699° N</div>
+        <div>115.1398° W</div>
+        <div className="mt-1">LAS VEGAS · JAN 2027</div>
+      </div>
+
+      {/* Blue accent bar */}
+      <div
+        className="absolute left-0 top-0 bottom-0 w-1"
+        style={{ background: `linear-gradient(to bottom, transparent, ${C.blue}, transparent)`, opacity: 0.6 }}
+      />
+
+      <motion.div
+        className="relative z-10 px-6 md:px-16 lg:px-24 max-w-[1400px] mx-auto w-full"
+        style={{ y, opacity }}
+      >
+        {/* Label */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mb-8 md:mb-12"
+        >
+          <MonoLabel className="inline-flex items-center gap-3" style={{ color: C.lime } as React.CSSProperties}>
+            <span className="inline-block w-8 h-px bg-current" />
+            Campaign 2027
+          </MonoLabel>
+        </motion.div>
+
+        {/* Headline */}
+        <div>
+          {headline.map((word, wi) => (
+            <div key={wi} className="overflow-hidden">
+              <motion.h1
+                className="block font-bold leading-none"
+                style={{
+                  fontFamily: "Space Grotesk, sans-serif",
+                  fontSize: "clamp(56px, 11.5vw, 180px)",
+                  color: wi === 0 ? C.white : C.lime,
+                  letterSpacing: "-0.02em",
+                }}
+                initial={{ y: "110%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.9, delay: 0.3 + wi * 0.18, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {word}
+              </motion.h1>
+            </div>
+          ))}
+        </div>
+
+        {/* Subline */}
+        <motion.p
+          className="mt-8 md:mt-10 max-w-lg"
+          style={{ color: C.silver, fontFamily: mono, fontSize: "0.85rem", lineHeight: 1.7 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.85, ease: "easeOut" }}
+        >
+          Your creative and technology partner for CES 2027.
+          <br />
+          Brand films, AI campaigns, booth experiences — delivered.
+        </motion.p>
+
+        {/* CTA row */}
+        <motion.div
+          className="mt-12 flex flex-wrap gap-4 items-center"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.05, ease: "easeOut" }}
+        >
+          <a
+            href="#contact"
+            className="inline-block px-8 py-4 font-bold text-sm rounded-sm transition-all duration-200 hover:scale-[1.02]"
+            style={{
+              background: C.lime,
+              color: C.navy,
+              fontFamily: "Space Grotesk, sans-serif",
+              letterSpacing: "0.01em",
+            }}
+          >
+            Start the Conversation
+          </a>
+          <a
+            href="#gallery"
+            className="inline-block px-8 py-4 text-sm font-medium rounded-sm border transition-all duration-200"
+            style={{
+              borderColor: "rgba(201,205,213,0.25)",
+              color: C.silver,
+              fontFamily: "Inter, sans-serif",
+            }}
+            onMouseEnter={e => {
+              const el = e.currentTarget;
+              el.style.borderColor = "rgba(255,255,255,0.4)";
+              el.style.color = "#fff";
+            }}
+            onMouseLeave={e => {
+              const el = e.currentTarget;
+              el.style.borderColor = "rgba(201,205,213,0.25)";
+              el.style.color = C.silver;
+            }}
+          >
+            See Our Work
+          </a>
+        </motion.div>
+      </motion.div>
+
+      {/* Scroll cue */}
+      <motion.div
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.4 }}
+        transition={{ delay: 1.6, duration: 0.8 }}
+      >
+        <MonoLabel style={{ color: C.silver, fontSize: "0.6rem" } as React.CSSProperties}>Scroll</MonoLabel>
+        <motion.div
+          className="w-px h-10 bg-gradient-to-b from-transparent to-current"
+          style={{ color: C.silver }}
+          animate={{ scaleY: [1, 0.4, 1] }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+        />
+      </motion.div>
+    </section>
+  );
+}
+
+// ─── Manifesto ──────────────────────────────────────────────────────────────
+function ManifestoSection() {
+  const mono = useCesMono();
+  return (
+    <section style={{ background: C.bg }} className="py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-16 md:gap-24 items-start">
+          {/* Stats */}
+          <div className="grid grid-cols-2 gap-8">
+            {STATS.map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+              >
+                <div
+                  className="text-4xl md:text-5xl font-bold mb-1 leading-none"
+                  style={{ fontFamily: "Space Grotesk, sans-serif", color: C.navy }}
+                >
+                  {s.value}
+                </div>
+                <MonoLabel style={{ color: "rgba(16,20,38,0.45)" } as React.CSSProperties}>{s.label}</MonoLabel>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Copy */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+          >
+            <MonoLabel className="mb-6 block" style={{ color: C.blue } as React.CSSProperties}>
+              Manifesto
+            </MonoLabel>
+            <p
+              className="text-2xl md:text-3xl font-bold leading-tight mb-6"
+              style={{ fontFamily: "Space Grotesk, sans-serif", color: C.navy }}
+            >
+              CES is the most watched stage in technology. Every January, 132,000 decision-makers convene in Las Vegas to decide what the next year looks like.
+            </p>
+            <p
+              className="text-lg leading-relaxed mb-6"
+              style={{ color: "rgba(16,20,38,0.65)", fontFamily: "Inter, sans-serif" }}
+            >
+              Your competitors will show up with a booth and a press release. The brands that break through arrive with a creative system — a story that starts before the doors open and continues long after they close.
+            </p>
+            <p
+              className="text-lg leading-relaxed"
+              style={{ color: "rgba(16,20,38,0.65)", fontFamily: "Inter, sans-serif" }}
+            >
+              Sarvopaya builds that system. From brand films to AI search positioning to post-show demand generation — we design for the full arc of a CES moment.
+            </p>
+            <div className="mt-10 h-px" style={{ background: `linear-gradient(to right, ${C.blue}, transparent)` }} />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Gallery ─────────────────────────────────────────────────────────────────
+const FILTERS = ["All", "Design", "Video", "Motion", "Image"] as const;
+type Filter = typeof FILTERS[number];
+
+const PLACEHOLDER_GRADIENTS = [
+  { bg: "linear-gradient(135deg, #315BFF 0%, #101426 100%)", span: "col-span-1 row-span-2" },
+  { bg: "linear-gradient(135deg, #D5FF36 0%, #315BFF 100%)", span: "col-span-1 row-span-1" },
+  { bg: "linear-gradient(135deg, #202020 0%, #315BFF 100%)", span: "col-span-1 row-span-1" },
+  { bg: "linear-gradient(135deg, #101426 0%, #D5FF36 60%, #315BFF 100%)", span: "col-span-2 row-span-1" },
+  { bg: "linear-gradient(135deg, #315BFF 0%, #202020 100%)", span: "col-span-1 row-span-1" },
+  { bg: "linear-gradient(135deg, #D5FF36 0%, #101426 100%)", span: "col-span-1 row-span-1" },
+];
+
+function GallerySection() {
+  const [filter, setFilter] = useState<Filter>("All");
+  const [items, setItems] = useState<GalleryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const mono = useCesMono();
+
+  useEffect(() => {
+    async function fetchGallery() {
+      setLoading(true);
+      try {
+        const { supabase: sb } = await import("@/lib/supabase");
+        if (!sb) { setLoading(false); return; }
+        const { data } = await sb
+          .from("ces2027_gallery")
+          .select("*")
+          .order("sort_order", { ascending: true });
+        setItems((data as GalleryItem[]) ?? []);
+      } catch {
+        // silent fail — show placeholder
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchGallery();
+  }, []);
+
+  const filtered = filter === "All"
+    ? items
+    : items.filter(i => i.media_type.toLowerCase() === filter.toLowerCase());
+
+  const hasItems = filtered.length > 0;
+
+  return (
+    <section id="gallery" style={{ background: C.charcoal }} className="py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <MonoLabel className="mb-4 block" style={{ color: C.lime } as React.CSSProperties}>
+              Creative Playground
+            </MonoLabel>
+            <h2
+              className="text-4xl md:text-5xl font-bold leading-tight"
+              style={{ fontFamily: "Space Grotesk, sans-serif", color: C.white }}
+            >
+              Work that earns<br />the room.
+            </h2>
+          </div>
+          {/* Filter */}
+          <div className="flex flex-wrap gap-2">
+            {FILTERS.map(f => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className="px-4 py-2 text-xs rounded-sm border transition-all duration-200"
+                style={{
+                  fontFamily: mono,
+                  letterSpacing: "0.08em",
+                  borderColor: filter === f ? C.lime : "rgba(201,205,213,0.2)",
+                  color: filter === f ? C.navy : C.silver,
+                  background: filter === f ? C.lime : "transparent",
+                }}
+              >
+                {f.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Grid */}
+        {loading ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4" style={{ gridAutoRows: "240px" }}>
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="rounded-sm animate-pulse" style={{ background: "rgba(255,255,255,0.05)" }} />
+            ))}
+          </div>
+        ) : hasItems ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4" style={{ gridAutoRows: "280px" }}>
+            {filtered.map(item => (
+              <motion.div
+                key={item.id}
+                className="relative overflow-hidden rounded-sm group cursor-pointer"
+                style={{ gridRow: item.is_featured ? "span 2" : "span 1" }}
+                initial={{ opacity: 0, scale: 0.97 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <img
+                  src={item.image_url}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 flex flex-col justify-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ background: "linear-gradient(to top, rgba(16,20,38,0.95) 0%, transparent 60%)" }}
+                >
+                  <MonoLabel style={{ color: C.lime, marginBottom: "4px" } as React.CSSProperties}>
+                    {item.media_type.toUpperCase()}
+                  </MonoLabel>
+                  <p className="text-white font-bold" style={{ fontFamily: "Space Grotesk, sans-serif" }}>
+                    {item.title}
+                  </p>
+                  {item.description && (
+                    <p className="text-sm mt-1" style={{ color: C.silver, fontFamily: "Inter, sans-serif" }}>
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          /* Placeholder grid */
+          <div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4" style={{ gridAutoRows: "280px" }}>
+              {PLACEHOLDER_GRADIENTS.map((g, i) => (
+                <div
+                  key={i}
+                  className="rounded-sm relative overflow-hidden"
+                  style={{ background: g.bg }}
+                >
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <MonoLabel style={{ color: "rgba(255,255,255,0.15)" } as React.CSSProperties}>
+                      COMING SOON
+                    </MonoLabel>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p
+              className="text-center mt-10 text-sm"
+              style={{ color: "rgba(201,205,213,0.5)", fontFamily: mono }}
+            >
+              Portfolio work loading — check back soon or{" "}
+              <a href="#contact" style={{ color: C.lime }}>
+                get in touch
+              </a>
+              .
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// ─── Services ────────────────────────────────────────────────────────────────
+function ServicesSection() {
+  const mono = useCesMono();
+  return (
+    <section style={{ background: C.bg }} className="py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-16"
+        >
+          <MonoLabel className="mb-5 block" style={{ color: C.blue } as React.CSSProperties}>
+            For CES 2027
+          </MonoLabel>
+          <h2
+            className="text-4xl md:text-6xl font-bold leading-tight max-w-2xl"
+            style={{ fontFamily: "Space Grotesk, sans-serif", color: C.navy }}
+          >
+            Every piece of your CES moment.
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px" style={{ background: "rgba(16,20,38,0.12)" }}>
+          {SERVICES.map((s, i) => (
+            <motion.div
+              key={i}
+              className="p-8 md:p-10 group relative overflow-hidden"
+              style={{ background: C.bg }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+            >
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ background: C.navy }}
+              />
+              <div className="relative z-10">
+                <MonoLabel className="mb-5 block transition-colors duration-300" style={{ color: C.blue } as React.CSSProperties}>
+                  {s.n}
+                </MonoLabel>
+                <h3
+                  className="text-xl font-bold mb-3 transition-colors duration-300 group-hover:text-white"
+                  style={{ fontFamily: "Space Grotesk, sans-serif", color: C.navy }}
+                >
+                  {s.title}
+                </h3>
+                <p
+                  className="text-sm leading-relaxed transition-colors duration-300"
+                  style={{ color: "rgba(16,20,38,0.6)", fontFamily: "Inter, sans-serif" }}
+                >
+                  {s.desc}
+                </p>
+                <div
+                  className="mt-6 w-8 h-px transition-all duration-500 group-hover:w-16"
+                  style={{ background: C.lime }}
+                />
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Why Sarvopaya ──────────────────────────────────────────────────────────
+function WhySection() {
+  const mono = useCesMono();
+  return (
+    <section style={{ background: C.navy }} className="py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-16"
+        >
+          <MonoLabel className="mb-5 block" style={{ color: C.lime } as React.CSSProperties}>
+            Why Sarvopaya
+          </MonoLabel>
+          <h2
+            className="text-4xl md:text-5xl font-bold leading-tight max-w-xl"
+            style={{ fontFamily: "Space Grotesk, sans-serif", color: C.white }}
+          >
+            One studio. The whole arc.
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 mb-20">
+          {WHY.map((w, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.12 }}
+            >
+              <div
+                className="text-3xl mb-6"
+                style={{ color: C.lime }}
+              >
+                {w.icon}
+              </div>
+              <h3
+                className="text-xl font-bold mb-3"
+                style={{ fontFamily: "Space Grotesk, sans-serif", color: C.white }}
+              >
+                {w.title}
+              </h3>
+              <p
+                className="text-sm leading-relaxed"
+                style={{ color: "rgba(201,205,213,0.65)", fontFamily: "Inter, sans-serif" }}
+              >
+                {w.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Quote */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="border-l-2 pl-8"
+          style={{ borderColor: C.lime }}
+        >
+          <p
+            className="text-2xl md:text-3xl font-bold leading-snug mb-4 max-w-2xl"
+            style={{ fontFamily: "Space Grotesk, sans-serif", color: C.white }}
+          >
+            "Sarvopaya built our entire CES content system in three weeks. The campaign ran through CES and kept generating inbound for months."
+          </p>
+          <MonoLabel style={{ color: C.silver } as React.CSSProperties}>
+            Director of Marketing, Series-B Technology Brand
+          </MonoLabel>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Contact ─────────────────────────────────────────────────────────────────
+const BUDGET_OPTIONS = [
+  "Under $5,000",
+  "$5,000 – $15,000",
+  "$15,000 – $30,000",
+  "$30,000+",
+  "Not sure yet",
+];
+
+function ContactSection() {
+  const mono = useCesMono();
+  const [form, setForm] = useState<FormState>({
+    name: "",
+    company: "",
+    email: "",
+    phone: "",
+    goals: "",
+    budget: "",
+  });
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!form.name || !form.email) return;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/ces-2027/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error("failed");
+      setStatus("done");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const inputStyle: React.CSSProperties = {
+    background: "rgba(16,20,38,0.04)",
+    border: "1px solid rgba(16,20,38,0.15)",
+    borderRadius: "2px",
+    padding: "14px 16px",
+    width: "100%",
+    fontSize: "0.95rem",
+    fontFamily: "Inter, sans-serif",
+    color: C.navy,
+    outline: "none",
+  };
+
+  return (
+    <section id="contact" style={{ background: C.bg }} className="py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-16 md:gap-24 items-start">
+          {/* Left copy */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <MonoLabel className="mb-6 block" style={{ color: C.blue } as React.CSSProperties}>
+              Start the conversation
+            </MonoLabel>
+            <h2
+              className="text-4xl md:text-5xl font-bold leading-tight mb-6"
+              style={{ fontFamily: "Space Grotesk, sans-serif", color: C.navy }}
+            >
+              Let&apos;s make CES 2027 unforgettable.
+            </h2>
+            <p
+              className="text-lg leading-relaxed mb-10"
+              style={{ color: "rgba(16,20,38,0.6)", fontFamily: "Inter, sans-serif" }}
+            >
+              Tell us about your brand, your goals, and what CES means for you. We&apos;ll come back with a creative brief and a clear plan.
+            </p>
+            <div className="space-y-5">
+              {[
+                { icon: "→", text: "Response within 24 hours" },
+                { icon: "→", text: "Free strategic brief included" },
+                { icon: "→", text: "No lock-in, no retainer to start" },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-4">
+                  <span style={{ color: C.blue, fontFamily: mono, fontSize: "1rem" }}>{item.icon}</span>
+                  <span style={{ color: "rgba(16,20,38,0.65)", fontFamily: "Inter, sans-serif", fontSize: "0.95rem" }}>{item.text}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-14 pt-10 border-t" style={{ borderColor: "rgba(16,20,38,0.1)" }}>
+              <MonoLabel className="block mb-2" style={{ color: "rgba(16,20,38,0.4)" } as React.CSSProperties}>
+                Direct contact
+              </MonoLabel>
+              <a
+                href="mailto:jay@sarvopaya.com"
+                className="text-lg font-medium"
+                style={{ color: C.navy, fontFamily: "Space Grotesk, sans-serif" }}
+              >
+                jay@sarvopaya.com
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+          >
+            <AnimatePresence mode="wait">
+              {status === "done" ? (
+                <motion.div
+                  key="success"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex flex-col items-center justify-center text-center py-20 px-10 rounded-sm border"
+                  style={{ borderColor: "rgba(16,20,38,0.1)", background: "rgba(16,20,38,0.03)" }}
+                >
+                  <div className="text-5xl mb-6" style={{ color: C.blue }}>◈</div>
+                  <h3
+                    className="text-2xl font-bold mb-3"
+                    style={{ fontFamily: "Space Grotesk, sans-serif", color: C.navy }}
+                  >
+                    Brief received.
+                  </h3>
+                  <p style={{ color: "rgba(16,20,38,0.6)", fontFamily: "Inter, sans-serif" }}>
+                    We&apos;ll be in touch within 24 hours with a strategic plan for your CES moment.
+                  </p>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="form"
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                >
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block mb-1.5">
+                        <MonoLabel style={{ color: "rgba(16,20,38,0.5)" } as React.CSSProperties}>Name *</MonoLabel>
+                      </label>
+                      <input
+                        name="name"
+                        value={form.name}
+                        onChange={handleChange}
+                        required
+                        placeholder="Your name"
+                        style={inputStyle}
+                        onFocus={e => (e.target.style.borderColor = C.blue)}
+                        onBlur={e => (e.target.style.borderColor = "rgba(16,20,38,0.15)")}
+                      />
+                    </div>
+                    <div>
+                      <label className="block mb-1.5">
+                        <MonoLabel style={{ color: "rgba(16,20,38,0.5)" } as React.CSSProperties}>Company</MonoLabel>
+                      </label>
+                      <input
+                        name="company"
+                        value={form.company}
+                        onChange={handleChange}
+                        placeholder="Brand or company"
+                        style={inputStyle}
+                        onFocus={e => (e.target.style.borderColor = C.blue)}
+                        onBlur={e => (e.target.style.borderColor = "rgba(16,20,38,0.15)")}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block mb-1.5">
+                        <MonoLabel style={{ color: "rgba(16,20,38,0.5)" } as React.CSSProperties}>Email *</MonoLabel>
+                      </label>
+                      <input
+                        name="email"
+                        type="email"
+                        value={form.email}
+                        onChange={handleChange}
+                        required
+                        placeholder="you@company.com"
+                        style={inputStyle}
+                        onFocus={e => (e.target.style.borderColor = C.blue)}
+                        onBlur={e => (e.target.style.borderColor = "rgba(16,20,38,0.15)")}
+                      />
+                    </div>
+                    <div>
+                      <label className="block mb-1.5">
+                        <MonoLabel style={{ color: "rgba(16,20,38,0.5)" } as React.CSSProperties}>Phone</MonoLabel>
+                      </label>
+                      <input
+                        name="phone"
+                        value={form.phone}
+                        onChange={handleChange}
+                        placeholder="+1 000 000 0000"
+                        style={inputStyle}
+                        onFocus={e => (e.target.style.borderColor = C.blue)}
+                        onBlur={e => (e.target.style.borderColor = "rgba(16,20,38,0.15)")}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block mb-1.5">
+                      <MonoLabel style={{ color: "rgba(16,20,38,0.5)" } as React.CSSProperties}>CES Goals</MonoLabel>
+                    </label>
+                    <textarea
+                      name="goals"
+                      value={form.goals}
+                      onChange={handleChange}
+                      rows={4}
+                      placeholder="Tell us about your brand, what you want to achieve at CES 2027, and any creative ideas you have in mind..."
+                      style={{ ...inputStyle, resize: "none" }}
+                      onFocus={e => (e.target.style.borderColor = C.blue)}
+                      onBlur={e => (e.target.style.borderColor = "rgba(16,20,38,0.15)")}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block mb-1.5">
+                      <MonoLabel style={{ color: "rgba(16,20,38,0.5)" } as React.CSSProperties}>Budget Range</MonoLabel>
+                    </label>
+                    <select
+                      name="budget"
+                      value={form.budget}
+                      onChange={handleChange}
+                      style={{ ...inputStyle, cursor: "pointer" }}
+                    >
+                      <option value="">Select budget range</option>
+                      {BUDGET_OPTIONS.map(opt => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {status === "error" && (
+                    <p className="text-sm text-red-600" style={{ fontFamily: "Inter, sans-serif" }}>
+                      Something went wrong. Try emailing us directly at jay@sarvopaya.com
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="w-full py-4 font-bold text-sm rounded-sm transition-all duration-200 hover:scale-[1.01] disabled:opacity-60"
+                    style={{
+                      background: C.navy,
+                      color: C.white,
+                      fontFamily: "Space Grotesk, sans-serif",
+                      letterSpacing: "0.01em",
+                    }}
+                    onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = C.blue)}
+                    onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = C.navy)}
+                  >
+                    {status === "sending" ? "Sending..." : "Send Brief →"}
+                  </button>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Footer ──────────────────────────────────────────────────────────────────
+function CampaignFooter() {
+  const mono = useCesMono();
+  return (
+    <footer style={{ background: C.navy }} className="py-14">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <div
+            className="text-lg font-bold tracking-wide mb-1"
+            style={{ fontFamily: "Space Grotesk, sans-serif", color: C.white }}
+          >
+            SARVOPAYA
+          </div>
+          <p style={{ color: "rgba(201,205,213,0.5)", fontFamily: mono, fontSize: "0.7rem" }}>
+            Creative. Technology. AI. — CES 2027 Partner
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-6 items-center">
+          <a
+            href="https://www.sarvopaya.com"
+            className="text-sm transition-colors"
+            style={{ color: "rgba(201,205,213,0.5)", fontFamily: "Inter, sans-serif" }}
+            onMouseEnter={e => ((e.target as HTMLElement).style.color = C.silver)}
+            onMouseLeave={e => ((e.target as HTMLElement).style.color = "rgba(201,205,213,0.5)")}
+          >
+            sarvopaya.com
+          </a>
+          <a
+            href="https://www.linkedin.com/company/sarvopaya/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm transition-colors"
+            style={{ color: "rgba(201,205,213,0.5)", fontFamily: "Inter, sans-serif" }}
+            onMouseEnter={e => ((e.target as HTMLElement).style.color = C.silver)}
+            onMouseLeave={e => ((e.target as HTMLElement).style.color = "rgba(201,205,213,0.5)")}
+          >
+            LinkedIn
+          </a>
+          <a
+            href="/privacy-policy"
+            className="text-sm transition-colors"
+            style={{ color: "rgba(201,205,213,0.5)", fontFamily: "Inter, sans-serif" }}
+            onMouseEnter={e => ((e.target as HTMLElement).style.color = C.silver)}
+            onMouseLeave={e => ((e.target as HTMLElement).style.color = "rgba(201,205,213,0.5)")}
+          >
+            Privacy
+          </a>
+        </div>
+
+        <div style={{ color: "rgba(201,205,213,0.3)", fontFamily: mono, fontSize: "0.65rem" }}>
+          © {new Date().getFullYear()} Sarvopaya Private Limited
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ─── Page ────────────────────────────────────────────────────────────────────
+export default function Ces2027Page() {
+  return (
+    <main style={{ fontFamily: "Inter, sans-serif" }}>
+      <CampaignNav />
+      <HeroSection />
+      <ManifestoSection />
+      <GallerySection />
+      <ServicesSection />
+      <WhySection />
+      <ContactSection />
+      <CampaignFooter />
+    </main>
+  );
+}
