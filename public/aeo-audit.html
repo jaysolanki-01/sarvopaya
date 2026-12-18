@@ -683,6 +683,17 @@
       .wa-text-link { display: none; }
       .form-card { padding: 28px 20px 24px; }
     }
+
+    /* ── Scroll animations ─────────────────────────────── */
+    .anim-hidden {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .55s ease-out, transform .55s ease-out;
+    }
+    .anim-show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-hidden { transform: none; transition: opacity .3s ease-out; }
+    }
   </style>
 </head>
 <body>
@@ -693,8 +704,7 @@
   <header class="lp-header" role="banner">
     <div class="wrap">
       <a href="https://www.sarvopaya.com" class="lp-logo" aria-label="Sarvopaya home">
-        <span class="lp-logo-dot" aria-hidden="true"></span>
-        Sarvopaya
+        <img src="/images/Logo_black.png" alt="Sarvopaya" height="28" style="width:auto;display:block" />
       </a>
       <div class="header-right">
         <a href="https://wa.me/919265503415" class="wa-text-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us">
@@ -1108,12 +1118,19 @@
 
   // ── Client logos (injected; fail-silent on 404) ───────────────────
   var logoSrcs = [
-    ['/images/clients/urban-money.webp',   'Urban Money'],
-    ['/images/clients/luniva.webp',         'Luniva'],
-    ['/images/clients/kareliya.webp',       'Kareliya'],
-    ['/images/clients/hkt-consultancy.webp','HKT Consultancy'],
-    ['/images/clients/capital-flux.webp',   'Capital Flux'],
-    ['/images/clients/jp-consultancy.webp', 'JP Consultancy'],
+    ['/images/clients/urban-money.webp',          'Urban Money'],
+    ['/images/clients/luniva.webp',                'Luniva'],
+    ['/images/clients/kareliya.webp',              'Kareliya'],
+    ['/images/clients/hkt-consultancy.webp',       'HKT Consultancy'],
+    ['/images/clients/capital-flux.webp',          'Capital Flux'],
+    ['/images/clients/jp-consultancy.webp',        'JP Consultancy'],
+    ['/images/clients/kaleen-baba.webp',           'Kaleen Baba'],
+    ['/images/clients/fair-print-solutions.webp',  'Fair Print Solutions'],
+    ['/images/clients/thea.webp',                  'Thea'],
+    ['/images/clients/sander-dickkopp.webp',       'Sander Dickkopp'],
+    ['/images/clients/shreedhar-sales.webp',       'Shreedhar Sales'],
+    ['/images/clients/shreedhar-spacecraft.webp',  'Shreedhar Spacecraft'],
+    ['/images/clients/raj-tandoor.webp',           'Raj Tandoor'],
   ];
   var row = document.getElementById('logos-row');
   logoSrcs.forEach(function(logo) {
@@ -1217,6 +1234,61 @@
       errMsg.style.display = 'block';
     });
   });
+
+  // ── Scroll-triggered animations ──────────────────────
+  (function initAnimations() {
+    // Assign stagger delays within each grid before observing
+    ['.stats-grid', '.services-grid', '.steps-grid', '.testimonials-grid', '.pricing-grid'].forEach(function(gridSel) {
+      var grid = document.querySelector(gridSel);
+      if (!grid) return;
+      Array.from(grid.children).forEach(function(child, i) { child.dataset.animDelay = i * 85; });
+    });
+    var targets = [];
+    ['.stat-card', '.svc-card', '.step', '.testi-card', '.price-card', '.sec-head', '.stats-intro', '.pricing-intro', '.faq-intro'].forEach(function(sel) {
+      document.querySelectorAll(sel).forEach(function(el) { targets.push(el); });
+    });
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var delay = parseInt(entry.target.dataset.animDelay || '0', 10);
+        var t = entry.target;
+        setTimeout(function() { t.classList.remove('anim-hidden'); t.classList.add('anim-show'); }, delay);
+        io.unobserve(t);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+    targets.forEach(function(el) { el.classList.add('anim-hidden'); io.observe(el); });
+  })();
+
+  // ── Stat counter animation ───────────────────────────
+  (function initCounters() {
+    var nums = document.querySelectorAll('.stats-grid .stat-num');
+    if (nums.length < 3) return;
+    var data = [
+      { el: nums[0], to: 59,  prefix: '~', suffix: '%' },
+      { el: nums[1], to: 1,   prefix: '',  suffix: 'B+' },
+      { el: nums[2], to: 300, prefix: '',  suffix: 'M+' },
+    ];
+    var fired = {};
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var idx = data.findIndex(function(d) { return d.el === entry.target; });
+        if (idx < 0 || fired[idx]) return;
+        fired[idx] = true;
+        io.unobserve(entry.target);
+        var c = data[idx], dur = 1100, t0 = null;
+        (function tick(ts) {
+          if (!t0) t0 = ts;
+          var prog = Math.min((ts - t0) / dur, 1);
+          var ease = 1 - Math.pow(1 - prog, 3);
+          c.el.textContent = c.prefix + Math.round(c.to * ease) + c.suffix;
+          if (prog < 1) requestAnimationFrame(tick);
+        })(performance.now());
+      });
+    }, { threshold: 0.35 });
+    data.forEach(function(c) { io.observe(c.el); });
+  })();
+
   </script>
 </body>
 </html>
