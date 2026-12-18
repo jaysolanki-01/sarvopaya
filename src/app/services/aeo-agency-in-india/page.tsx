@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
@@ -698,54 +698,13 @@ function AeoAuditPopup() {
   );
 }
 
-// ─── Scramble / Decode Word Animation ────────────────────────────────────────
+// ─── Rotating AI Platform Word ────────────────────────────────────────────────
 
 const AI_PLATFORMS = ["ChatGPT", "Claude", "Gemini", "Perplexity"] as const;
-const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#$@&%*";
-
-function ScrambleWord({ word }: { word: string }) {
-  const [display, setDisplay] = useState(word);
-  const prevRef = useRef(word);
-
-  useEffect(() => {
-    if (word === prevRef.current) return;
-    prevRef.current = word;
-
-    // Skip scramble for users who prefer reduced motion
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(word);
-      return;
-    }
-
-    let frame = 0;
-    const totalFrames = 16;
-    const timer = setInterval(() => {
-      const resolved = Math.floor((frame / totalFrames) * word.length);
-      setDisplay(
-        word
-          .split("")
-          .map((char, i) =>
-            i < resolved
-              ? char
-              : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
-          )
-          .join("")
-      );
-      frame++;
-      if (frame > totalFrames) {
-        setDisplay(word);
-        clearInterval(timer);
-      }
-    }, 42);
-
-    return () => clearInterval(timer);
-  }, [word]);
-
-  return <>{display}</>;
-}
 
 function RotatingAiWord() {
   const [index, setIndex] = useState(0);
+  const word = AI_PLATFORMS[index];
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -756,12 +715,25 @@ function RotatingAiWord() {
   }, []);
 
   return (
-    <span
-      className="inline-block font-heading font-bold text-accent"
-      style={{ fontVariantNumeric: "tabular-nums" }}
-    >
-      <ScrambleWord word={AI_PLATFORMS[index]} />
-    </span>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span
+        key={word}
+        className="inline-flex font-heading font-bold text-accent"
+        exit={{ opacity: 0, y: -6, filter: "blur(4px)", transition: { duration: 0.18 } }}
+      >
+        {word.split("").map((char, i) => (
+          <motion.span
+            key={i}
+            initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.32, delay: i * 0.045, ease: EASE }}
+            style={{ display: "inline-block" }}
+          >
+            {char}
+          </motion.span>
+        ))}
+      </motion.span>
+    </AnimatePresence>
   );
 }
 
