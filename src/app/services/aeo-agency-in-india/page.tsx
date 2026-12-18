@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
@@ -698,35 +698,69 @@ function AeoAuditPopup() {
   );
 }
 
-// ─── Rotating AI Platform Word ────────────────────────────────────────────────
+// ─── Scramble / Decode Word Animation ────────────────────────────────────────
 
-const AI_PLATFORMS = ["ChatGPT", "Claude", "Gemini"] as const;
+const AI_PLATFORMS = ["ChatGPT", "Claude", "Gemini", "Perplexity"] as const;
+const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#$@&%*";
+
+function ScrambleWord({ word }: { word: string }) {
+  const [display, setDisplay] = useState(word);
+  const prevRef = useRef(word);
+
+  useEffect(() => {
+    if (word === prevRef.current) return;
+    prevRef.current = word;
+
+    // Skip scramble for users who prefer reduced motion
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplay(word);
+      return;
+    }
+
+    let frame = 0;
+    const totalFrames = 16;
+    const timer = setInterval(() => {
+      const resolved = Math.floor((frame / totalFrames) * word.length);
+      setDisplay(
+        word
+          .split("")
+          .map((char, i) =>
+            i < resolved
+              ? char
+              : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+          )
+          .join("")
+      );
+      frame++;
+      if (frame > totalFrames) {
+        setDisplay(word);
+        clearInterval(timer);
+      }
+    }, 42);
+
+    return () => clearInterval(timer);
+  }, [word]);
+
+  return <>{display}</>;
+}
 
 function RotatingAiWord() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % AI_PLATFORMS.length);
-    }, 2200);
+    }, 3000);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <span className="inline-flex items-baseline overflow-hidden align-baseline font-heading font-bold leading-[1.1] text-accent">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={AI_PLATFORMS[index]}
-          initial={{ opacity: 0, y: "55%" }}
-          animate={{ opacity: 1, y: "0%" }}
-          exit={{ opacity: 0, y: "-55%" }}
-          transition={{ duration: 0.36, ease: EASE }}
-          className="inline-block font-heading font-bold"
-        >
-          {AI_PLATFORMS[index]}
-        </motion.span>
-      </AnimatePresence>
+    <span
+      className="inline-block font-heading font-bold text-accent"
+      style={{ fontVariantNumeric: "tabular-nums" }}
+    >
+      <ScrambleWord word={AI_PLATFORMS[index]} />
     </span>
   );
 }
@@ -828,8 +862,7 @@ export default function AeoAgencyInIndiaPage() {
                 variants={item}
                 className="mt-6 font-heading text-[clamp(2rem,5vw,3.2rem)] font-bold leading-[1.1] tracking-tight text-black"
               >
-                AEO Agency in India — Get Your Brand Cited by{" "}
-                <RotatingAiWord />, Gemini &amp; Perplexity
+                AEO Agency in India — Get Your Brand Cited by <RotatingAiWord />
               </motion.h1>
 
               <motion.p variants={item} className="mt-5 text-base leading-7 text-black/60 max-w-[530px]">
