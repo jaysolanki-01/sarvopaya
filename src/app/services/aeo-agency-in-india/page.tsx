@@ -1187,28 +1187,60 @@ export default function AeoAgencyInIndiaPage() {
         >
           Brands That Trust Sarvopaya
         </motion.p>
-        <div className="relative overflow-hidden">
+        <div
+          className="relative overflow-hidden"
+          style={{
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
+            maskImage: "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
+          }}
+        >
           <motion.div
             animate={{ x: ["0%", "-50%"] }}
             transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
             className="flex items-center w-max"
-            style={{ gap: "6rem" }}
+            style={{ gap: "5rem" }}
           >
             {[...clientLogos, ...clientLogos].map((logo, i) => (
               <div
                 key={`${logo.alt}-${i}`}
-                className="flex flex-shrink-0 items-center justify-center opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+                className="flex flex-shrink-0 items-center justify-center opacity-45 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
               >
                 <Image
                   src={logo.src}
                   alt={logo.alt}
                   width={220}
                   height={90}
-                  className="h-14 w-auto object-contain sm:h-20"
+                  className="h-[72px] w-auto object-contain"
                 />
               </div>
             ))}
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── Stats Strip ──────────────────────────────────────────────────────── */}
+      <section className="w-full bg-white py-10 sm:py-14 border-b border-black/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {[
+              { stat: "~59%", label: "of Google searches end with zero clicks", source: "SparkToro + Datos, 2024" },
+              { stat: "1B+", label: "monthly users now reach Google AI Overviews", source: "Google, October 2024" },
+              { stat: "300M+", label: "weekly active ChatGPT users ask product questions", source: "OpenAI, 2025" },
+            ].map((s, i) => (
+              <motion.div
+                key={s.stat}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
+                className="rounded-2xl border border-black/10 bg-neutral-50 p-8 text-center"
+              >
+                <span className="font-heading text-5xl font-bold text-accent">{s.stat}</span>
+                <p className="mt-3 text-sm font-semibold text-black leading-snug">{s.label}</p>
+                <p className="mt-2 text-[11px] text-black/30">Source: {s.source}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1760,13 +1792,20 @@ export default function AeoAgencyInIndiaPage() {
             variants={container}
             className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3"
           >
-            {/* Tier 1 */}
+            {/* Tier 1 — AEO Sprint */}
             <motion.div variants={item} className="flex flex-col rounded-2xl border border-black/10 bg-neutral-50 p-8">
               <p className="text-xs font-bold uppercase tracking-widest text-black/40">One-Time</p>
-              <h3 className="mt-3 font-heading text-xl font-bold text-black">AEO Starter Audit</h3>
-              <p className="mt-1 text-3xl font-heading font-bold text-black">from <span className="text-accent">$497</span></p>
+              <h3 className="mt-3 font-heading text-xl font-bold text-black">AEO Sprint</h3>
+              <p className="mt-1 text-3xl font-heading font-bold text-black"><span className="text-accent">₹60,000</span></p>
+              <p className="mt-0.5 text-xs text-black/40">approx. $715 USD</p>
               <ul className="mt-6 flex flex-col gap-3 text-sm text-black/60">
-                {["Full content audit for answer opportunities", "Answer gap analysis vs. top competitors", "Schema markup health check", "Priority action report"].map((f) => (
+                {[
+                  "Full content audit for answer opportunities",
+                  "Answer gap analysis vs. top competitors",
+                  "Schema markup implementation",
+                  "10–20 answer-optimised content pieces",
+                  "Priority action report",
+                ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <svg className="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                     {f}
@@ -1778,14 +1817,21 @@ export default function AeoAgencyInIndiaPage() {
               </a>
             </motion.div>
 
-            {/* Tier 2 — featured */}
+            {/* Tier 2 — Monthly Retainer, featured */}
             <motion.div variants={item} className="relative flex flex-col rounded-2xl border-2 border-accent bg-black p-8 shadow-xl shadow-accent/10">
               <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-white">Most Popular</span>
               <p className="text-xs font-bold uppercase tracking-widest text-white/40">Monthly Retainer</p>
-              <h3 className="mt-3 font-heading text-xl font-bold text-white">AEO Growth Plan</h3>
-              <p className="mt-1 text-3xl font-heading font-bold text-white">from <span className="text-accent">$1,200</span><span className="text-base font-normal text-white/40">/mo</span></p>
+              <h3 className="mt-3 font-heading text-xl font-bold text-white">Monthly AEO Retainer</h3>
+              <p className="mt-1 text-3xl font-heading font-bold text-white"><span className="text-accent">₹45,000</span><span className="text-base font-normal text-white/40">/month</span></p>
+              <p className="mt-0.5 text-xs text-white/35">approx. $535/month USD</p>
               <ul className="mt-6 flex flex-col gap-3 text-sm text-white/60">
-                {["Ongoing content optimization", "Schema implementation & monitoring", "AI search visibility tracking", "Monthly performance report", "Dedicated AEO strategist"].map((f) => (
+                {[
+                  "Everything in the AEO Sprint, ongoing",
+                  "4 new answer-optimised pieces per month",
+                  "Monthly schema audit & implementation",
+                  "AI search visibility tracking",
+                  "Dedicated AEO strategist",
+                ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <svg className="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
                     {f}
@@ -1797,11 +1843,12 @@ export default function AeoAgencyInIndiaPage() {
               </a>
             </motion.div>
 
-            {/* Tier 3 */}
+            {/* Tier 3 — Enterprise */}
             <motion.div variants={item} className="flex flex-col rounded-2xl border border-black/10 bg-neutral-50 p-8">
               <p className="text-xs font-bold uppercase tracking-widest text-black/40">Custom</p>
               <h3 className="mt-3 font-heading text-xl font-bold text-black">Enterprise / Full-Stack</h3>
               <p className="mt-1 text-3xl font-heading font-bold text-black"><span className="text-accent">Custom</span> quote</p>
+              <p className="mt-0.5 text-xs text-black/40">scoped to your goals</p>
               <ul className="mt-6 flex flex-col gap-3 text-sm text-black/60">
                 {["AEO + SEO + GEO integration", "Multi-market content strategy", "Full technical implementation", "Executive reporting & attribution", "Dedicated team pod"].map((f) => (
                   <li key={f} className="flex items-start gap-2">
@@ -1823,7 +1870,7 @@ export default function AeoAgencyInIndiaPage() {
             variants={item}
             className="mt-8 text-center text-sm text-black/40"
           >
-            All prices in USD · Cancel anytime · No setup fees
+            INR pricing · USD equivalent shown · Cancel anytime · No setup fees
           </motion.p>
         </div>
       </section>
