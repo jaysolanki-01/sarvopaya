@@ -684,6 +684,52 @@
       .form-card { padding: 28px 20px 24px; }
     }
 
+    /* ── LOGO BELT ─────────────────────────────────────── */
+    .logo-belt {
+      background: var(--subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding-block: 36px;
+      overflow: hidden;
+    }
+    .belt-label {
+      text-align: center;
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+    .belt-track-wrap {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+    .belt-track {
+      display: flex;
+      align-items: center;
+      gap: 52px;
+      width: max-content;
+      animation: belt-scroll 30s linear infinite;
+    }
+    .belt-track:hover { animation-play-state: paused; }
+    @keyframes belt-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .belt-logo {
+      height: 36px;
+      width: auto;
+      max-width: 130px;
+      opacity: .42;
+      filter: grayscale(1);
+      transition: opacity .22s, filter .22s;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .belt-logo:hover { opacity: 1; filter: grayscale(0); }
+
     /* ── Scroll animations ─────────────────────────────── */
     .anim-hidden {
       opacity: 0;
@@ -752,10 +798,7 @@
             </li>
           </ul>
 
-          <div>
-            <p class="logos-label">Trusted by growth-stage brands</p>
-            <div class="logos-row" id="logos-row" aria-label="Client logos"></div>
-          </div>
+          <p class="logos-label" style="color:var(--muted);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Trusted by 13+ growth-stage brands</p>
         </div>
 
         <!-- Right: form -->
@@ -824,6 +867,14 @@
         </div>
 
       </div>
+    </div>
+  </section>
+
+  <!-- ════════════ LOGO BELT ════════════ -->
+  <section class="logo-belt" aria-label="Trusted by growth-stage brands">
+    <div class="belt-label">Trusted by growth-stage brands</div>
+    <div class="belt-track-wrap">
+      <div class="belt-track" id="belt-track" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -1116,7 +1167,7 @@
     return false;
   }
 
-  // ── Client logos (injected; fail-silent on 404) ───────────────────
+  // ── Logo belt (marquee) + hero fallback ─────────────────────────
   var logoSrcs = [
     ['/images/clients/urban-money.webp',          'Urban Money'],
     ['/images/clients/luniva.webp',                'Luniva'],
@@ -1132,14 +1183,18 @@
     ['/images/clients/shreedhar-spacecraft.webp',  'Shreedhar Spacecraft'],
     ['/images/clients/raj-tandoor.webp',           'Raj Tandoor'],
   ];
-  var row = document.getElementById('logos-row');
-  logoSrcs.forEach(function(logo) {
-    var img = new Image();
-    img.src = logo[0]; img.alt = logo[1]; img.width = 110; img.height = 26;
-    img.className = 'client-logo'; img.loading = 'lazy';
-    img.onerror = function() { this.style.display = 'none'; };
-    row.appendChild(img);
-  });
+  // Inject logos into belt track (duplicated for seamless infinite scroll)
+  var beltTrack = document.getElementById('belt-track');
+  if (beltTrack) {
+    var beltSet = logoSrcs.concat(logoSrcs);
+    beltSet.forEach(function(logo) {
+      var img = new Image();
+      img.src = logo[0]; img.alt = logo[1];
+      img.className = 'belt-logo'; img.loading = 'lazy';
+      img.onerror = function() { this.style.display = 'none'; };
+      beltTrack.appendChild(img);
+    });
+  }
 
   // ── Smooth scroll for <details> FAQ icon ────────────────────────
   document.querySelectorAll('details summary').forEach(function(s) {
