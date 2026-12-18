@@ -73,8 +73,8 @@ const aeoServices = [
   },
   {
     no: "06",
-    title: "AI Search Visibility",
-    desc: "We build the entity clarity, topical authority, and answer structure that make AI tools more likely to cite your brand — in ChatGPT, Gemini, and Perplexity.",
+    title: "AI SEO Services",
+    desc: "We build the entity clarity, topical authority, and answer structure that make AI tools more likely to cite your brand — in ChatGPT, Gemini, and Perplexity. Full AI SEO with a measurable citation strategy.",
     outcome: "Stronger entity signals → higher AI citation likelihood",
   },
 ];
@@ -784,12 +784,12 @@ export default function AeoAgencyInIndiaPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "AEO Agency & AI SEO Agency — Answer Engine Optimization",
+            name: "AEO Agency in India — AEO Services & AI SEO Services",
             provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },
             description:
-              "A specialised AEO Agency and AI SEO Agency delivering SEO with AI for global brands. We structure your content to appear in AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Claude, Gemini, and Perplexity.",
-            areaServed: "Worldwide",
-            serviceType: "Answer Engine Optimization & AI SEO",
+              "India's leading AEO Agency delivering full AEO Services and AI SEO Services. We combine SEO with AI to structure your content for AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Claude, Gemini, and Perplexity.",
+            areaServed: ["India", "Worldwide"],
+            serviceType: ["AEO Services", "AI SEO Services", "SEO with AI", "Answer Engine Optimization"],
           }),
         }}
       />
@@ -833,7 +833,7 @@ export default function AeoAgencyInIndiaPage() {
               </motion.h1>
 
               <motion.p variants={item} className="mt-5 text-base leading-7 text-black/60 max-w-[530px]">
-                We write, restructure, and schema-mark your content so AI answer engines choose your brand — not your competitors. First measurable results in 60 days.
+                Our AEO Services combine SEO with AI to write, restructure, and schema-mark your content so AI answer engines choose your brand — not your competitors. First measurable results in 60 days.
               </motion.p>
 
               <motion.ul variants={item} className="mt-7 flex flex-col gap-2.5" role="list">
@@ -983,13 +983,13 @@ export default function AeoAgencyInIndiaPage() {
             className="mb-12"
           >
             <motion.div variants={item}>
-              <SectionLabel>What we do</SectionLabel>
+              <SectionLabel>AEO Services</SectionLabel>
             </motion.div>
             <motion.h2 variants={item} className="mt-4 font-heading text-[clamp(1.75rem,3.8vw,2.65rem)] font-bold tracking-tight text-black">
-              We don&apos;t just audit. We implement.
+              Full-stack AEO Services — audit, strategy &amp; implementation
             </motion.h2>
             <motion.p variants={item} className="mt-3 text-base text-black/55 max-w-[520px]">
-              Most agencies hand you a report and leave you to figure it out. Sarvopaya writes, restructures, and deploys — from the content on the page to the schema in the HTML.
+              Most agencies hand you a report and leave you to figure it out. As a specialist AEO Agency, Sarvopaya writes, restructures, and deploys — from content to schema. Our AI SEO services cover every layer of answer-engine visibility.
             </motion.p>
           </motion.div>
 
@@ -1034,10 +1034,10 @@ export default function AeoAgencyInIndiaPage() {
               <SectionLabel dark>How it works</SectionLabel>
             </motion.div>
             <motion.h2 variants={item} className="mt-4 font-heading text-[clamp(1.75rem,3.8vw,2.65rem)] font-bold tracking-tight text-white">
-              From enquiry to implementation in under 10 days
+              How our AEO Agency delivers results fast
             </motion.h2>
             <motion.p variants={item} className="mt-3 text-base text-white/50 max-w-[520px]">
-              Discovery on day one, audit report in week one, implementation starting week two. No drawn-out onboarding.
+              Discovery on day one, AEO audit report in week one, AI SEO implementation starting week two. No drawn-out onboarding.
             </motion.p>
           </motion.div>
 
@@ -1305,10 +1305,10 @@ export default function AeoAgencyInIndiaPage() {
               variants={item}
               className="font-heading text-[clamp(1.75rem,3.8vw,2.65rem)] font-bold tracking-tight text-white mb-4"
             >
-              Ready to show up where your buyers are searching?
+              India&apos;s AEO Agency is ready to help you show up in AI search
             </motion.h2>
             <motion.p variants={item} className="text-base text-white/80 max-w-[480px] mx-auto mb-9">
-              Get your free AEO audit. We&apos;ll show you exactly which answers you&apos;re missing and how to win them back.
+              Get your free AEO audit. Our AI SEO services team will show you exactly which answers you&apos;re missing and how to win them back — with SEO with AI built in from day one.
             </motion.p>
             <motion.a
               variants={item}
@@ -1343,8 +1343,7 @@ export default function AeoAgencyInIndiaPage() {
                 <span className="text-accent">Your AEO Strategy</span>
               </motion.h2>
               <motion.p variants={item} className="mt-5 text-base leading-7 text-white/60">
-                Book a free 30-minute strategy call. We&apos;ll audit your current content, identify where
-                your brand is missing from AI answers, and show you exactly what it would take to fix it.
+                Book a free 30-minute strategy call with our AEO Agency team. We&apos;ll audit your current content, identify where your brand is missing from AI answers, and walk you through the AEO services and AI SEO roadmap to fix it.
               </motion.p>
               <motion.div variants={item} className="mt-8 space-y-4">
                 {[
