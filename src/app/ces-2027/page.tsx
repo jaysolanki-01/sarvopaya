@@ -1272,7 +1272,7 @@ const PACKAGES = [
   {
     id: "01",
     name: "Pre-CES Brand Presence",
-    price: "$299",
+    price: "$399",
     tagline: "Build anticipation before the event.",
     phase: "PRE-CES",
     phaseColor: C.blue,
@@ -1289,7 +1289,7 @@ const PACKAGES = [
   {
     id: "02",
     name: "CES Event Coverage",
-    price: "$399",
+    price: "$499",
     tagline: "Keep the brand active during CES.",
     phase: "DURING CES",
     phaseColor: "#FF6B35",
@@ -1306,7 +1306,7 @@ const PACKAGES = [
   {
     id: "03",
     name: "Post-CES Brand Momentum",
-    price: "$299",
+    price: "$399",
     tagline: "Convert event attention into lasting brand value.",
     phase: "POST-CES",
     phaseColor: "#9B59B6",
@@ -1461,14 +1461,14 @@ function PricingSection() {
                     className="font-bold"
                     style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "3rem", color: C.lime, lineHeight: 1 }}
                   >
-                    $899
+                    $999
                   </span>
                   <div className="pb-1">
                     <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.75rem", fontFamily: mono, textDecoration: "line-through" }}>
-                      $997
+                      $1,297
                     </div>
                     <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.72rem", fontFamily: mono }}>
-                      Save $98 vs. individual
+                      Save $298 vs. individual
                     </div>
                   </div>
                 </div>
