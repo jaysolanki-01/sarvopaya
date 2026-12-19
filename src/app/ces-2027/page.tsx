@@ -370,13 +370,13 @@ function ManifestoSection() {
               className="text-lg leading-relaxed mb-6"
               style={{ color: "rgba(16,20,38,0.65)", fontFamily: "Inter, sans-serif" }}
             >
-              Your competitors will show up with a booth and a press release. The brands that break through arrive with a creative system — a story that starts before the doors open and continues long after they close.
+              Your competitors will show up with a booth and a press release. The brands that break through arrive with a creative system: a story that starts before the doors open and continues long after they close.
             </p>
             <p
               className="text-lg leading-relaxed"
               style={{ color: "rgba(16,20,38,0.65)", fontFamily: "Inter, sans-serif" }}
             >
-              Sarvopaya builds that system. From brand films to AI search positioning to post-show demand generation — we design for the full arc of a CES moment.
+              Sarvopaya builds that system. From brand films to AI search positioning to post-show demand generation, we design for the full arc of a CES moment.
             </p>
             <div className="mt-10 h-px" style={{ background: `linear-gradient(to right, ${C.blue}, transparent)` }} />
           </motion.div>
@@ -533,7 +533,7 @@ function GallerySection() {
               className="text-center mt-10 text-sm"
               style={{ color: "rgba(201,205,213,0.5)", fontFamily: mono }}
             >
-              Portfolio work loading — check back soon or{" "}
+              Portfolio work loading. Check back soon or{" "}
               <a href="#contact" style={{ color: C.lime }}>
                 get in touch
               </a>
@@ -993,7 +993,7 @@ function CampaignFooter() {
             SARVOPAYA
           </div>
           <p style={{ color: "rgba(201,205,213,0.5)", fontFamily: mono, fontSize: "0.7rem" }}>
-            Creative. Technology. AI. — CES 2027 Partner
+            Creative. Technology. AI. CES 2027 Partner
           </p>
         </div>
 
@@ -1044,7 +1044,7 @@ const PHASES = [
     tag: "60–90 Days Out",
     tagColor: C.blue,
     headline: "The show is won before doors open.",
-    insight: "87% of CES attendees research exhibitors in advance. If your brand isn't visible — in search, in media, in AI recommendations — you don't exist to them yet.",
+    insight: "87% of CES attendees research exhibitors in advance. If your brand isn't visible in search, in media, in AI recommendations, you don't exist to them yet.",
     without: [
       "Generic booth listing with no brand story",
       "Zero pre-show media coverage",
@@ -1060,7 +1060,7 @@ const PHASES = [
   },
   {
     phase: "AFTER",
-    tag: "72 Hours — 6 Months",
+    tag: "72 Hours to 6 Months",
     tagColor: "#FF6B35",
     headline: "Most leads go cold in 72 hours.",
     insight: "CES generates buzz that lasts days. Without a post-show creative system, your investment stops working the moment the lights go off. With the right strategy, one week of CES becomes six months of pipeline.",
@@ -1112,7 +1112,7 @@ function BeforeAfterSection() {
             className="max-w-sm text-sm leading-relaxed md:text-right"
             style={{ color: "#71717a", fontFamily: "Inter, sans-serif" }}
           >
-            132,000 attendees. 3,200 exhibitors. The ones that break through don&apos;t just show up — they show up designed.
+            132,000 attendees. 3,200 exhibitors. The ones that break through don&apos;t just show up. They show up designed.
           </p>
         </motion.div>
 
@@ -1454,7 +1454,7 @@ function PricingSection() {
                   CES 2027 Complete Creative Campaign
                 </h3>
                 <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.9rem", lineHeight: 1.6 }}>
-                  All three campaign phases delivered as one cohesive creative system — from first teaser to final recap.
+                  All three campaign phases delivered as one cohesive creative system, from first teaser to final recap.
                 </p>
                 <div className="mt-6 flex items-end gap-3">
                   <span
