@@ -330,7 +330,7 @@ function ManifestoSection() {
       <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-16 md:gap-24 items-start">
           {/* Stats */}
-          <div className="grid grid-cols-2 gap-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10">
             {STATS.map((s, i) => (
               <motion.div
                 key={i}
@@ -338,10 +338,16 @@ function ManifestoSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
+                style={{ minWidth: 0 }}
               >
                 <div
-                  className="text-4xl md:text-5xl font-bold mb-1 leading-none"
-                  style={{ fontFamily: "Space Grotesk, sans-serif", color: C.navy }}
+                  className="font-bold mb-1 leading-none"
+                  style={{
+                    fontFamily: "Space Grotesk, sans-serif",
+                    color: C.navy,
+                    fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+                    wordBreak: "break-word",
+                  }}
                 >
                   {s.value}
                 </div>
