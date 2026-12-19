@@ -252,7 +252,7 @@ function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.85, ease: "easeOut" }}
         >
-          Your creative and technology partner for CES 2027.
+          Your full-service creative partner for CES 2027.
           <br />
           Brand films, AI campaigns, booth experiences — delivered.
         </motion.p>
