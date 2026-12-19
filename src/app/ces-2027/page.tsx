@@ -200,7 +200,7 @@ function HeroSection() {
       >
         <div>36.1699° N</div>
         <div>115.1398° W</div>
-        <div className="mt-1">LAS VEGAS · JAN 2027</div>
+        <div className="mt-1">JAN 6–9, 2027 · LAS VEGAS</div>
       </div>
 
       {/* Blue accent bar */}
@@ -1069,17 +1069,12 @@ function CampaignFooter() {
 const PHASES = [
   {
     phase: "BEFORE",
-    tag: "60–90 Days Out",
+    num: "01",
+    tag: "Final Push · Jan 6, 2027",
     tagColor: C.blue,
     headline: "The show is won before doors open.",
-    insight: "87% of CES attendees research exhibitors in advance. If your brand isn't visible in search, in media, in AI recommendations, you don't exist to them yet.",
-    without: [
-      "Generic booth listing with no brand story",
-      "Zero pre-show media coverage",
-      "Invisible in AI search & analyst briefings",
-      "Competitors own the narrative first",
-    ],
-    with: [
+    insight: "87% of CES attendees research exhibitors in advance. If your brand isn't visible in search, in media, in AI recommendations, you don't exist to them yet. The window to build that presence closes on January 6.",
+    outcomes: [
       "Teaser film & brand identity locked",
       "PR outreach + analyst briefings underway",
       "AI search & AEO positioning live",
@@ -1088,17 +1083,12 @@ const PHASES = [
   },
   {
     phase: "AFTER",
-    tag: "72 Hours to 6 Months",
+    num: "02",
+    tag: "Jan 9 Onwards · 6 Months",
     tagColor: "#FF6B35",
     headline: "Most leads go cold in 72 hours.",
-    insight: "CES generates buzz that lasts days. Without a post-show creative system, your investment stops working the moment the lights go off. With the right strategy, one week of CES becomes six months of pipeline.",
-    without: [
-      "Lead spreadsheet with no follow-up plan",
-      "Press coverage that fades in a week",
-      "No content to extend the moment",
-      "CES spend with nothing to show for it",
-    ],
-    with: [
+    insight: "CES generates buzz that lasts days. Without a post-show creative system, your investment stops working the moment the lights go off. With the right system, one week in Las Vegas becomes six months of pipeline.",
+    outcomes: [
       "Automated nurture sequences live Day 1",
       "Repurposed content across all channels",
       "Performance campaigns targeting warm leads",
@@ -1111,7 +1101,7 @@ function BeforeAfterSection() {
   const mono = useCesMono();
 
   return (
-    <section style={{ background: "#ffffff" }} className="py-28 md:py-36">
+    <section style={{ background: C.bg }} className="py-28 md:py-36">
       <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
 
         {/* Header */}
@@ -1120,114 +1110,142 @@ function BeforeAfterSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+          className="mb-24"
         >
-          <div>
-            <MonoLabel style={{ color: C.blue }}>The CES Design Equation</MonoLabel>
+          <MonoLabel style={{ color: C.blue }}>The CES Design Equation</MonoLabel>
+          <div className="mt-5 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <h2
-              className="mt-4 font-bold leading-tight"
+              className="font-bold leading-tight"
               style={{
                 fontFamily: "Space Grotesk, sans-serif",
                 fontSize: "clamp(2rem, 4.5vw, 3.8rem)",
                 color: C.navy,
                 letterSpacing: "-0.02em",
+                maxWidth: "32ch",
               }}
             >
               Design is the difference<br />between noticed and ignored.
             </h2>
+            <p
+              className="max-w-xs text-sm leading-relaxed md:text-right"
+              style={{ color: "rgba(16,20,38,0.5)", fontFamily: "Inter, sans-serif" }}
+            >
+              132,000 attendees. 3,200 exhibitors. The ones that break through don&apos;t just show up. They show up designed.
+            </p>
           </div>
-          <p
-            className="max-w-sm text-sm leading-relaxed md:text-right"
-            style={{ color: "#71717a", fontFamily: "Inter, sans-serif" }}
-          >
-            132,000 attendees. 3,200 exhibitors. The ones that break through don&apos;t just show up. They show up designed.
-          </p>
         </motion.div>
 
-        {/* Phase rows */}
-        <div className="flex flex-col gap-0">
+        {/* Phase rows — editorial, no comparison cards */}
+        <div className="flex flex-col">
           {PHASES.map((p, i) => (
             <motion.div
               key={p.phase}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.65, delay: i * 0.1 }}
+              transition={{ duration: 0.7, delay: i * 0.08 }}
+              className="mb-20 md:mb-28"
             >
-              {/* Phase label bar */}
+              {/* Rule + phase bar */}
               <div
-                className="flex items-center gap-4 py-4 mb-8"
-                style={{ borderTop: `2px solid ${C.navy}` }}
+                className="flex items-center justify-between py-5 mb-10 md:mb-14"
+                style={{ borderTop: `1.5px solid ${C.navy}` }}
               >
+                <div className="flex items-center gap-5">
+                  <span
+                    className="font-bold"
+                    style={{
+                      fontFamily: "Space Grotesk, sans-serif",
+                      fontSize: "clamp(2rem, 4vw, 3.5rem)",
+                      color: C.navy,
+                      letterSpacing: "-0.03em",
+                      lineHeight: 1,
+                    }}
+                  >
+                    {p.phase}
+                  </span>
+                  <span
+                    className="hidden sm:inline-block px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase"
+                    style={{ background: p.tagColor, color: "#fff", fontFamily: mono, fontSize: "0.6rem" }}
+                  >
+                    {p.tag}
+                  </span>
+                </div>
                 <span
-                  className="font-bold tracking-tight"
-                  style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(1.6rem, 3vw, 2.4rem)", color: C.navy }}
+                  style={{ color: "rgba(16,20,38,0.2)", fontFamily: mono, fontSize: "0.65rem" }}
                 >
-                  {p.phase}
-                </span>
-                <span
-                  className="px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase"
-                  style={{ background: p.tagColor, color: "#fff", fontFamily: mono }}
-                >
-                  {p.tag}
+                  {p.num} / 02
                 </span>
               </div>
 
-              {/* 3-col grid: headline | without | with */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 md:mb-20 pb-4">
-                {/* Headline + insight */}
+              {/* Editorial 2-col: story left, outcomes right */}
+              <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-10 md:gap-20 items-start">
+                {/* Left: headline + insight */}
                 <div>
                   <h3
-                    className="font-bold leading-tight mb-4"
-                    style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(1.3rem, 2vw, 1.7rem)", color: C.navy }}
+                    className="font-bold leading-tight mb-5"
+                    style={{
+                      fontFamily: "Space Grotesk, sans-serif",
+                      fontSize: "clamp(1.5rem, 2.5vw, 2.1rem)",
+                      color: C.navy,
+                      letterSpacing: "-0.02em",
+                    }}
                   >
                     {p.headline}
                   </h3>
-                  <p style={{ color: "#52525b", fontSize: "0.88rem", lineHeight: 1.7 }}>{p.insight}</p>
+                  <p
+                    style={{
+                      color: "rgba(16,20,38,0.6)",
+                      fontSize: "1rem",
+                      lineHeight: 1.75,
+                      fontFamily: "Inter, sans-serif",
+                    }}
+                  >
+                    {p.insight}
+                  </p>
+                  {/* Mobile tag */}
+                  <span
+                    className="sm:hidden inline-block mt-5 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase"
+                    style={{ background: p.tagColor, color: "#fff", fontFamily: mono, fontSize: "0.6rem" }}
+                  >
+                    {p.tag}
+                  </span>
                 </div>
 
-                {/* Without Design */}
-                <div
-                  className="rounded-2xl p-6"
-                  style={{ background: "#fff5f5", border: "1px solid #fee2e2" }}
-                >
-                  <div
-                    className="text-xs font-bold tracking-widest uppercase mb-5 flex items-center gap-2"
-                    style={{ color: "#ef4444", fontFamily: mono }}
-                  >
-                    <span className="inline-block w-4 h-px" style={{ background: "#ef4444" }} />
-                    Without Design
-                  </div>
-                  <ul className="space-y-3.5">
-                    {p.without.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span style={{ color: "#ef4444", flexShrink: 0, fontSize: "0.8rem", marginTop: "3px", fontWeight: 700 }}>✕</span>
-                        <span style={{ color: "#6b7280", fontSize: "0.84rem", lineHeight: 1.55 }}>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* With Sarvopaya */}
-                <div
-                  className="rounded-2xl p-6"
-                  style={{ background: C.navy }}
-                >
-                  <div
-                    className="text-xs font-bold tracking-widest uppercase mb-5 flex items-center gap-2"
-                    style={{ color: C.lime, fontFamily: mono }}
-                  >
-                    <span className="inline-block w-4 h-px" style={{ background: C.lime }} />
-                    With Sarvopaya
-                  </div>
-                  <ul className="space-y-3.5">
-                    {p.with.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span style={{ color: C.lime, flexShrink: 0, fontSize: "0.8rem", marginTop: "3px", fontWeight: 700 }}>✓</span>
-                        <span style={{ color: C.silver, fontSize: "0.84rem", lineHeight: 1.55 }}>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                {/* Right: numbered outcomes */}
+                <div className="flex flex-col gap-0">
+                  {p.outcomes.map((item, j) => (
+                    <div
+                      key={item}
+                      className="flex items-start gap-5 py-5"
+                      style={{ borderBottom: "1px solid rgba(16,20,38,0.08)" }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: mono,
+                          fontSize: "0.6rem",
+                          color: p.tagColor,
+                          fontWeight: 700,
+                          flexShrink: 0,
+                          marginTop: "4px",
+                          letterSpacing: "0.08em",
+                        }}
+                      >
+                        {String(j + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "Space Grotesk, sans-serif",
+                          fontWeight: 600,
+                          fontSize: "1rem",
+                          color: C.navy,
+                          lineHeight: 1.4,
+                        }}
+                      >
+                        {item}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </motion.div>
