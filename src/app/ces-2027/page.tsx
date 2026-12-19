@@ -345,7 +345,7 @@ function ManifestoSection() {
                   style={{
                     fontFamily: "Space Grotesk, sans-serif",
                     color: C.navy,
-                    fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+                    fontSize: "clamp(2.25rem, 5vw, 3.75rem)",
                     wordBreak: "break-word",
                   }}
                 >
@@ -1023,6 +1023,28 @@ function CampaignFooter() {
             onMouseLeave={e => ((e.target as HTMLElement).style.color = "rgba(201,205,213,0.5)")}
           >
             LinkedIn
+          </a>
+          <a
+            href="https://www.instagram.com/sarvopaya/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm transition-colors"
+            style={{ color: "rgba(201,205,213,0.5)", fontFamily: "Inter, sans-serif" }}
+            onMouseEnter={e => ((e.target as HTMLElement).style.color = C.silver)}
+            onMouseLeave={e => ((e.target as HTMLElement).style.color = "rgba(201,205,213,0.5)")}
+          >
+            Instagram
+          </a>
+          <a
+            href="https://twitter.com/sarvopaya"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm transition-colors"
+            style={{ color: "rgba(201,205,213,0.5)", fontFamily: "Inter, sans-serif" }}
+            onMouseEnter={e => ((e.target as HTMLElement).style.color = C.silver)}
+            onMouseLeave={e => ((e.target as HTMLElement).style.color = "rgba(201,205,213,0.5)")}
+          >
+            Twitter / X
           </a>
           <a
             href="/privacy-policy"
