@@ -1243,6 +1243,262 @@ function BeforeAfterSection() {
   );
 }
 
+// ─── Pricing ─────────────────────────────────────────────────────────────────
+const PACKAGES = [
+  {
+    id: "01",
+    name: "Pre-CES Brand Presence",
+    price: "$299",
+    tagline: "Build anticipation before the event.",
+    phase: "PRE-CES",
+    phaseColor: C.blue,
+    items: [
+      "3 CES announcement creatives",
+      "2 product showcase creatives",
+      "2 countdown creatives",
+      "2 LinkedIn promotional creatives",
+      "3 Instagram story designs",
+      "1 LinkedIn cover / banner",
+    ],
+    total: 13,
+  },
+  {
+    id: "02",
+    name: "CES Event Coverage",
+    price: "$399",
+    tagline: "Keep the brand active during CES.",
+    phase: "DURING CES",
+    phaseColor: "#FF6B35",
+    items: [
+      "3 event announcement creatives",
+      "3 product demonstration creatives",
+      "2 daily event highlights",
+      "2 meeting / networking announcement creatives",
+      "3 Instagram story templates",
+      "2 LinkedIn updates",
+    ],
+    total: 15,
+  },
+  {
+    id: "03",
+    name: "Post-CES Brand Momentum",
+    price: "$299",
+    tagline: "Convert event attention into lasting brand value.",
+    phase: "POST-CES",
+    phaseColor: "#9B59B6",
+    items: [
+      "2 CES highlights creatives",
+      "2 event recap creatives",
+      "2 product innovation showcase creatives",
+      "2 thank-you creatives",
+      "2 partnership / networking announcement creatives",
+      "2 LinkedIn thought-leadership graphics",
+    ],
+    total: 12,
+  },
+];
+
+function PricingSection() {
+  const mono = useCesMono();
+  return (
+    <section style={{ background: C.charcoal }} className="py-28 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
+
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="mb-6"
+        >
+          <MonoLabel style={{ color: C.lime }}>For CES Exhibitors Only</MonoLabel>
+          <h2
+            className="mt-4 font-bold leading-tight"
+            style={{
+              fontFamily: "Space Grotesk, sans-serif",
+              fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
+              color: C.white,
+            }}
+          >
+            Suggested creative packages.
+          </h2>
+          <p className="mt-3 text-sm" style={{ color: "rgba(201,205,213,0.5)", fontFamily: mono }}>
+            Proposed starting prices for CES exhibitors · Subject to scope
+          </p>
+        </motion.div>
+
+        {/* Three packages */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-14">
+          {PACKAGES.map((pkg, i) => (
+            <motion.div
+              key={pkg.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: i * 0.12 }}
+              className="rounded-2xl flex flex-col"
+              style={{ background: "#1a1a1a", border: "1px solid rgba(255,255,255,0.07)" }}
+            >
+              {/* Card top */}
+              <div className="p-7 pb-5" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+                <div className="flex items-center justify-between mb-5">
+                  <span
+                    className="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full"
+                    style={{ background: pkg.phaseColor, color: "#fff", fontFamily: mono, fontSize: "0.65rem" }}
+                  >
+                    {pkg.phase}
+                  </span>
+                  <span style={{ color: "rgba(201,205,213,0.3)", fontFamily: mono, fontSize: "0.65rem" }}>
+                    {pkg.id}
+                  </span>
+                </div>
+                <h3
+                  className="font-bold leading-tight mb-2"
+                  style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "1.2rem", color: C.white }}
+                >
+                  {pkg.name}
+                </h3>
+                <p style={{ color: "rgba(201,205,213,0.55)", fontSize: "0.82rem", lineHeight: 1.5 }}>
+                  {pkg.tagline}
+                </p>
+                <div className="mt-5">
+                  <span
+                    className="font-bold"
+                    style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "2.4rem", color: C.lime }}
+                  >
+                    {pkg.price}
+                  </span>
+                  <span style={{ color: "rgba(201,205,213,0.4)", fontSize: "0.75rem", fontFamily: mono, marginLeft: "6px" }}>
+                    starting
+                  </span>
+                </div>
+              </div>
+
+              {/* Deliverables */}
+              <div className="p-7 flex-1 flex flex-col">
+                <ul className="space-y-3 flex-1">
+                  {pkg.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span style={{ color: C.lime, flexShrink: 0, fontSize: "0.7rem", marginTop: "4px" }}>✦</span>
+                      <span style={{ color: "rgba(201,205,213,0.7)", fontSize: "0.82rem", lineHeight: 1.5 }}>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div
+                  className="mt-6 pt-5 flex items-center justify-between"
+                  style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
+                >
+                  <span style={{ color: "rgba(201,205,213,0.4)", fontFamily: mono, fontSize: "0.65rem" }}>TOTAL ASSETS</span>
+                  <span style={{ color: C.white, fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, fontSize: "1.1rem" }}>
+                    {pkg.total}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Complete Campaign card */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mt-5 rounded-2xl overflow-hidden"
+          style={{ background: C.blue }}
+        >
+          <div className="p-8 md:p-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              {/* Left */}
+              <div>
+                <div className="flex items-center gap-3 mb-5">
+                  <span
+                    className="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full"
+                    style={{ background: C.lime, color: C.navy, fontFamily: mono, fontSize: "0.65rem" }}
+                  >
+                    Recommended
+                  </span>
+                  <span style={{ color: "rgba(255,255,255,0.5)", fontFamily: mono, fontSize: "0.65rem" }}>
+                    One-time project · All three phases
+                  </span>
+                </div>
+                <h3
+                  className="font-bold leading-tight mb-3"
+                  style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(1.6rem, 3vw, 2.4rem)", color: C.white }}
+                >
+                  CES 2027 Complete Creative Campaign
+                </h3>
+                <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                  All three campaign phases delivered as one cohesive creative system — from first teaser to final recap.
+                </p>
+                <div className="mt-6 flex items-end gap-3">
+                  <span
+                    className="font-bold"
+                    style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "3rem", color: C.lime, lineHeight: 1 }}
+                  >
+                    $899
+                  </span>
+                  <div className="pb-1">
+                    <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.75rem", fontFamily: mono, textDecoration: "line-through" }}>
+                      $997
+                    </div>
+                    <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.72rem", fontFamily: mono }}>
+                      Save $98 vs. individual
+                    </div>
+                  </div>
+                </div>
+                <a
+                  href="#contact"
+                  className="inline-block mt-7 px-7 py-3.5 rounded-sm font-bold text-sm transition-transform hover:scale-105"
+                  style={{ background: C.lime, color: C.navy, fontFamily: "Space Grotesk, sans-serif" }}
+                >
+                  Get This Package →
+                </a>
+              </div>
+
+              {/* Right: phase breakdown */}
+              <div className="grid grid-cols-3 gap-3">
+                {[
+                  { label: "Pre-CES", assets: 13 },
+                  { label: "During CES", assets: 15 },
+                  { label: "Post-CES", assets: 12 },
+                ].map((phase) => (
+                  <div
+                    key={phase.label}
+                    className="rounded-xl p-5 text-center"
+                    style={{ background: "rgba(255,255,255,0.12)" }}
+                  >
+                    <div
+                      className="font-bold"
+                      style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "2rem", color: C.white }}
+                    >
+                      {phase.assets}
+                    </div>
+                    <div style={{ color: "rgba(255,255,255,0.6)", fontFamily: mono, fontSize: "0.65rem", marginTop: "4px" }}>
+                      {phase.label}
+                    </div>
+                  </div>
+                ))}
+                <div
+                  className="col-span-3 rounded-xl p-5 flex items-center justify-between"
+                  style={{ background: "rgba(0,0,0,0.2)" }}
+                >
+                  <span style={{ color: "rgba(255,255,255,0.6)", fontFamily: mono, fontSize: "0.7rem" }}>TOTAL DELIVERABLES</span>
+                  <span style={{ color: C.lime, fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, fontSize: "1.4rem" }}>
+                    40 assets
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+}
+
 // ─── Page ────────────────────────────────────────────────────────────────────
 export default function Ces2027Page() {
   return (
@@ -1254,6 +1510,7 @@ export default function Ces2027Page() {
       <GallerySection />
       <ServicesSection />
       <WhySection />
+      <PricingSection />
       <ContactSection />
       <CampaignFooter />
     </main>
