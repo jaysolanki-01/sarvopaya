@@ -1017,6 +1017,212 @@ function CampaignFooter() {
   );
 }
 
+// ─── Before & After Section ──────────────────────────────────────────────────
+const PHASES = [
+  {
+    phase: "BEFORE",
+    tag: "60–90 Days Out",
+    tagColor: C.blue,
+    headline: "The show is won before doors open.",
+    insight: "87% of CES attendees research exhibitors in advance. If your brand isn't visible — in search, in media, in AI recommendations — you don't exist to them yet.",
+    without: [
+      "Generic booth listing with no brand story",
+      "Zero pre-show media coverage",
+      "Invisible in AI search & analyst briefings",
+      "Competitors own the narrative first",
+    ],
+    with: [
+      "Teaser film & brand identity locked",
+      "PR outreach + analyst briefings underway",
+      "AI search & AEO positioning live",
+      "Demand already building before Day 1",
+    ],
+  },
+  {
+    phase: "AFTER",
+    tag: "72 Hours — 6 Months",
+    tagColor: "#FF6B35",
+    headline: "Most leads go cold in 72 hours.",
+    insight: "CES generates buzz that lasts days. Without a post-show creative system, your investment stops working the moment the lights go off. With the right strategy, one week of CES becomes six months of pipeline.",
+    without: [
+      "Lead spreadsheet with no follow-up plan",
+      "Press coverage that fades in a week",
+      "No content to extend the moment",
+      "CES spend with nothing to show for it",
+    ],
+    with: [
+      "Automated nurture sequences live Day 1",
+      "Repurposed content across all channels",
+      "Performance campaigns targeting warm leads",
+      "Measurable pipeline from CES investment",
+    ],
+  },
+];
+
+function BeforeAfterSection() {
+  const mono = useCesMono();
+
+  return (
+    <section style={{ background: C.bg }} className="py-28 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
+
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="mb-20"
+        >
+          <MonoLabel style={{ color: C.blue }}>The CES Design Equation</MonoLabel>
+          <h2
+            className="mt-4 font-bold leading-[1.05] tracking-tight"
+            style={{
+              fontFamily: "Space Grotesk, sans-serif",
+              fontSize: "clamp(2.4rem, 5vw, 4.2rem)",
+              color: C.navy,
+            }}
+          >
+            Design isn&apos;t decoration.<br />
+            <span style={{ color: C.blue }}>It&apos;s your competitive edge.</span>
+          </h2>
+          <p
+            className="mt-5 max-w-2xl leading-relaxed"
+            style={{ fontSize: "1.1rem", color: "#52525b", fontFamily: "Inter, sans-serif" }}
+          >
+            At CES, every exhibitor competes for the same 132,000 pairs of eyes. The ones that break through don&apos;t just show up — they show up designed.
+          </p>
+        </motion.div>
+
+        {/* Phase cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
+          {PHASES.map((p, i) => (
+            <motion.div
+              key={p.phase}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, delay: i * 0.15 }}
+              className="rounded-2xl overflow-hidden"
+              style={{ background: C.navy }}
+            >
+              {/* Phase header */}
+              <div className="px-8 pt-8 pb-6" style={{ borderBottom: `1px solid rgba(255,255,255,0.08)` }}>
+                <div className="flex items-center gap-3 mb-4">
+                  <span
+                    className="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full"
+                    style={{ background: p.tagColor, color: C.navy, fontFamily: mono }}
+                  >
+                    {p.phase}
+                  </span>
+                  <span style={{ color: C.silver, fontFamily: mono, fontSize: "0.7rem" }}>{p.tag}</span>
+                </div>
+                <h3
+                  className="font-bold leading-tight mb-3"
+                  style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "1.5rem", color: C.white }}
+                >
+                  {p.headline}
+                </h3>
+                <p style={{ color: C.silver, fontSize: "0.9rem", lineHeight: 1.65 }}>{p.insight}</p>
+              </div>
+
+              {/* Without / With */}
+              <div className="grid grid-cols-2 divide-x" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+                <div className="p-6">
+                  <div
+                    className="text-xs font-bold tracking-widest uppercase mb-4"
+                    style={{ color: "rgba(255,100,100,0.7)", fontFamily: mono }}
+                  >
+                    Without Design
+                  </div>
+                  <ul className="space-y-3">
+                    {p.without.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span style={{ color: "rgba(255,100,100,0.6)", flexShrink: 0, marginTop: "2px" }}>✕</span>
+                        <span style={{ color: "rgba(201,205,213,0.6)", fontSize: "0.82rem", lineHeight: 1.5 }}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="p-6" style={{ borderLeftColor: "rgba(255,255,255,0.08)" }}>
+                  <div
+                    className="text-xs font-bold tracking-widest uppercase mb-4"
+                    style={{ color: C.lime, fontFamily: mono }}
+                  >
+                    With Sarvopaya
+                  </div>
+                  <ul className="space-y-3">
+                    {p.with.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span style={{ color: C.lime, flexShrink: 0, marginTop: "2px" }}>✓</span>
+                        <span style={{ color: C.silver, fontSize: "0.82rem", lineHeight: 1.5 }}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* How Sarvopaya Helps */}
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7 }}
+          className="rounded-2xl p-10 md:p-14"
+          style={{ background: C.blue }}
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div>
+              <MonoLabel style={{ color: "rgba(255,255,255,0.6)" }}>How Sarvopaya Helps</MonoLabel>
+              <h3
+                className="mt-4 font-bold leading-tight"
+                style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: C.white }}
+              >
+                One partner.<br />The full arc.
+              </h3>
+              <p className="mt-4 leading-relaxed" style={{ color: "rgba(255,255,255,0.75)", fontSize: "1rem" }}>
+                From the first creative brief to the last post-show campaign, Sarvopaya handles every touchpoint — so your CES story stays consistent, your team stays focused, and your investment keeps working long after the event ends.
+              </p>
+              <a
+                href="#contact"
+                className="inline-block mt-8 px-7 py-3.5 rounded-sm font-bold text-sm transition-transform hover:scale-105"
+                style={{ background: C.lime, color: C.navy, fontFamily: "Space Grotesk, sans-serif" }}
+              >
+                Start the Conversation →
+              </a>
+            </div>
+            <div className="grid grid-cols-1 gap-4">
+              {[
+                { label: "Pre-Show", items: "Brand identity · Teaser film · AI & AEO positioning · PR outreach · Media kit" },
+                { label: "At the Show", items: "Booth experience design · Live content · Demo direction · Social coverage" },
+                { label: "Post-Show", items: "Lead nurture campaigns · Content repurposing · Performance ads · Pipeline reporting" },
+              ].map((row) => (
+                <div
+                  key={row.label}
+                  className="rounded-xl px-6 py-4 flex items-start gap-4"
+                  style={{ background: "rgba(255,255,255,0.12)" }}
+                >
+                  <span
+                    className="text-xs font-bold tracking-widest uppercase pt-0.5 whitespace-nowrap"
+                    style={{ color: C.lime, fontFamily: mono, minWidth: "80px" }}
+                  >
+                    {row.label}
+                  </span>
+                  <span style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.85rem", lineHeight: 1.6 }}>{row.items}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+}
+
 // ─── Page ────────────────────────────────────────────────────────────────────
 export default function Ces2027Page() {
   return (
@@ -1024,6 +1230,7 @@ export default function Ces2027Page() {
       <CampaignNav />
       <HeroSection />
       <ManifestoSection />
+      <BeforeAfterSection />
       <GallerySection />
       <ServicesSection />
       <WhySection />
