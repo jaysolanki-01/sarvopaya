@@ -156,7 +156,11 @@ function HeroSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   const mono = useCesMono();
 
-  const headline = ["BEYOND", "INNOVATION."];
+  const headline = [
+    { text: "Your Creative", color: C.white },
+    { text: "Partner for", color: C.white },
+    { text: "CES 2027.", color: C.lime },
+  ];
 
   return (
     <section
@@ -224,21 +228,22 @@ function HeroSection() {
 
         {/* Headline */}
         <div>
-          {headline.map((word, wi) => (
+          {headline.map((line, wi) => (
             <div key={wi} className="overflow-hidden">
               <motion.h1
-                className="block font-bold leading-none"
+                className="block font-bold"
                 style={{
                   fontFamily: "Space Grotesk, sans-serif",
-                  fontSize: "clamp(56px, 11.5vw, 180px)",
-                  color: wi === 0 ? C.white : C.lime,
+                  fontSize: "clamp(44px, 8vw, 130px)",
+                  color: line.color,
                   letterSpacing: "-0.02em",
+                  lineHeight: 1.0,
                 }}
                 initial={{ y: "110%" }}
                 animate={{ y: "0%" }}
                 transition={{ duration: 0.9, delay: 0.3 + wi * 0.18, ease: [0.16, 1, 0.3, 1] }}
               >
-                {word}
+                {line.text}
               </motion.h1>
             </div>
           ))}
@@ -252,8 +257,6 @@ function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.85, ease: "easeOut" }}
         >
-          Your full-service creative partner for CES 2027.
-          <br />
           Brand films, AI campaigns, booth experiences, delivered.
         </motion.p>
 
