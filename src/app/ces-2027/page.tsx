@@ -206,7 +206,7 @@ function HeroSection() {
       />
 
       <motion.div
-        className="relative z-10 px-6 md:px-16 lg:px-24 max-w-[1400px] mx-auto w-full"
+        className="relative z-10 px-6 md:px-16 lg:px-24 max-w-[1400px] mx-auto w-full pt-28 pb-24"
         style={{ y, opacity }}
       >
         {/* Label */}
@@ -254,7 +254,7 @@ function HeroSection() {
         >
           Your full-service creative partner for CES 2027.
           <br />
-          Brand films, AI campaigns, booth experiences — delivered.
+          Brand films, AI campaigns, booth experiences, delivered.
         </motion.p>
 
         {/* CTA row */}
@@ -544,6 +544,57 @@ function GallerySection() {
 }
 
 // ─── Services ────────────────────────────────────────────────────────────────
+function ServiceCard({ s, i }: { s: typeof SERVICES[0]; i: number }) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <motion.div
+      className="p-8 md:p-10 relative overflow-hidden cursor-default"
+      style={{ background: hovered ? C.navy : C.bg, transition: "background 0.3s ease" }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: i * 0.08 }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <MonoLabel
+        className="mb-5 block"
+        style={{ color: hovered ? C.lime : C.blue, transition: "color 0.3s ease" }}
+      >
+        {s.n}
+      </MonoLabel>
+      <h3
+        className="text-xl font-bold mb-3"
+        style={{
+          fontFamily: "Space Grotesk, sans-serif",
+          color: hovered ? C.white : C.navy,
+          transition: "color 0.3s ease",
+        }}
+      >
+        {s.title}
+      </h3>
+      <p
+        className="text-sm leading-relaxed"
+        style={{
+          color: hovered ? C.silver : "rgba(16,20,38,0.6)",
+          fontFamily: "Inter, sans-serif",
+          transition: "color 0.3s ease",
+        }}
+      >
+        {s.desc}
+      </p>
+      <div
+        className="mt-6 h-px"
+        style={{
+          background: C.lime,
+          width: hovered ? "4rem" : "2rem",
+          transition: "width 0.5s ease",
+        }}
+      />
+    </motion.div>
+  );
+}
+
 function ServicesSection() {
   const mono = useCesMono();
   return (
@@ -569,41 +620,7 @@ function ServicesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px" style={{ background: "rgba(16,20,38,0.12)" }}>
           {SERVICES.map((s, i) => (
-            <motion.div
-              key={i}
-              className="p-8 md:p-10 group relative overflow-hidden"
-              style={{ background: C.bg }}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-            >
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: C.navy }}
-              />
-              <div className="relative z-10">
-                <MonoLabel className="mb-5 block transition-colors duration-300" style={{ color: C.blue } as React.CSSProperties}>
-                  {s.n}
-                </MonoLabel>
-                <h3
-                  className="text-xl font-bold mb-3 transition-colors duration-300 group-hover:text-white"
-                  style={{ fontFamily: "Space Grotesk, sans-serif", color: C.navy }}
-                >
-                  {s.title}
-                </h3>
-                <p
-                  className="text-sm leading-relaxed transition-colors duration-300"
-                  style={{ color: "rgba(16,20,38,0.6)", fontFamily: "Inter, sans-serif" }}
-                >
-                  {s.desc}
-                </p>
-                <div
-                  className="mt-6 w-8 h-px transition-all duration-500 group-hover:w-16"
-                  style={{ background: C.lime }}
-                />
-              </div>
-            </motion.div>
+            <ServiceCard key={i} s={s} i={i} />
           ))}
         </div>
       </div>
