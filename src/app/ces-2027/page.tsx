@@ -1083,99 +1083,120 @@ function BeforeAfterSection() {
   const mono = useCesMono();
 
   return (
-    <section style={{ background: C.bg }} className="py-28 md:py-36">
+    <section style={{ background: "#ffffff" }} className="py-28 md:py-36">
       <div className="max-w-[1400px] mx-auto px-6 md:px-16 lg:px-24">
 
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 32 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
-          className="mb-20"
+          transition={{ duration: 0.6 }}
+          className="mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
         >
-          <MonoLabel style={{ color: C.blue }}>The CES Design Equation</MonoLabel>
-          <h2
-            className="mt-4 font-bold leading-[1.05] tracking-tight"
-            style={{
-              fontFamily: "Space Grotesk, sans-serif",
-              fontSize: "clamp(2.4rem, 5vw, 4.2rem)",
-              color: C.navy,
-            }}
-          >
-            Design isn&apos;t decoration.<br />
-            <span style={{ color: C.blue }}>It&apos;s your competitive edge.</span>
-          </h2>
+          <div>
+            <MonoLabel style={{ color: C.blue }}>The CES Design Equation</MonoLabel>
+            <h2
+              className="mt-4 font-bold leading-tight"
+              style={{
+                fontFamily: "Space Grotesk, sans-serif",
+                fontSize: "clamp(2rem, 4.5vw, 3.8rem)",
+                color: C.navy,
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Design is the difference<br />between noticed and ignored.
+            </h2>
+          </div>
           <p
-            className="mt-5 max-w-2xl leading-relaxed"
-            style={{ fontSize: "1.1rem", color: "#52525b", fontFamily: "Inter, sans-serif" }}
+            className="max-w-sm text-sm leading-relaxed md:text-right"
+            style={{ color: "#71717a", fontFamily: "Inter, sans-serif" }}
           >
-            At CES, every exhibitor competes for the same 132,000 pairs of eyes. The ones that break through don&apos;t just show up — they show up designed.
+            132,000 attendees. 3,200 exhibitors. The ones that break through don&apos;t just show up — they show up designed.
           </p>
         </motion.div>
 
-        {/* Phase cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
+        {/* Phase rows */}
+        <div className="flex flex-col gap-0">
           {PHASES.map((p, i) => (
             <motion.div
               key={p.phase}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: i * 0.15 }}
-              className="rounded-2xl overflow-hidden"
-              style={{ background: C.navy }}
+              transition={{ duration: 0.65, delay: i * 0.1 }}
             >
-              {/* Phase header */}
-              <div className="px-8 pt-8 pb-6" style={{ borderBottom: `1px solid rgba(255,255,255,0.08)` }}>
-                <div className="flex items-center gap-3 mb-4">
-                  <span
-                    className="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full"
-                    style={{ background: p.tagColor, color: C.navy, fontFamily: mono }}
-                  >
-                    {p.phase}
-                  </span>
-                  <span style={{ color: C.silver, fontFamily: mono, fontSize: "0.7rem" }}>{p.tag}</span>
-                </div>
-                <h3
-                  className="font-bold leading-tight mb-3"
-                  style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "1.5rem", color: C.white }}
+              {/* Phase label bar */}
+              <div
+                className="flex items-center gap-4 py-4 mb-8"
+                style={{ borderTop: `2px solid ${C.navy}` }}
+              >
+                <span
+                  className="font-bold tracking-tight"
+                  style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(1.6rem, 3vw, 2.4rem)", color: C.navy }}
                 >
-                  {p.headline}
-                </h3>
-                <p style={{ color: C.silver, fontSize: "0.9rem", lineHeight: 1.65 }}>{p.insight}</p>
+                  {p.phase}
+                </span>
+                <span
+                  className="px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase"
+                  style={{ background: p.tagColor, color: "#fff", fontFamily: mono }}
+                >
+                  {p.tag}
+                </span>
               </div>
 
-              {/* Without / With */}
-              <div className="grid grid-cols-2 divide-x" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
-                <div className="p-6">
-                  <div
-                    className="text-xs font-bold tracking-widest uppercase mb-4"
-                    style={{ color: "rgba(255,100,100,0.7)", fontFamily: mono }}
+              {/* 3-col grid: headline | without | with */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 md:mb-20 pb-4">
+                {/* Headline + insight */}
+                <div>
+                  <h3
+                    className="font-bold leading-tight mb-4"
+                    style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(1.3rem, 2vw, 1.7rem)", color: C.navy }}
                   >
+                    {p.headline}
+                  </h3>
+                  <p style={{ color: "#52525b", fontSize: "0.88rem", lineHeight: 1.7 }}>{p.insight}</p>
+                </div>
+
+                {/* Without Design */}
+                <div
+                  className="rounded-2xl p-6"
+                  style={{ background: "#fff5f5", border: "1px solid #fee2e2" }}
+                >
+                  <div
+                    className="text-xs font-bold tracking-widest uppercase mb-5 flex items-center gap-2"
+                    style={{ color: "#ef4444", fontFamily: mono }}
+                  >
+                    <span className="inline-block w-4 h-px" style={{ background: "#ef4444" }} />
                     Without Design
                   </div>
-                  <ul className="space-y-3">
+                  <ul className="space-y-3.5">
                     {p.without.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <span style={{ color: "rgba(255,100,100,0.6)", flexShrink: 0, marginTop: "2px" }}>✕</span>
-                        <span style={{ color: "rgba(201,205,213,0.6)", fontSize: "0.82rem", lineHeight: 1.5 }}>{item}</span>
+                        <span style={{ color: "#ef4444", flexShrink: 0, fontSize: "0.8rem", marginTop: "3px", fontWeight: 700 }}>✕</span>
+                        <span style={{ color: "#6b7280", fontSize: "0.84rem", lineHeight: 1.55 }}>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="p-6" style={{ borderLeftColor: "rgba(255,255,255,0.08)" }}>
+
+                {/* With Sarvopaya */}
+                <div
+                  className="rounded-2xl p-6"
+                  style={{ background: C.navy }}
+                >
                   <div
-                    className="text-xs font-bold tracking-widest uppercase mb-4"
+                    className="text-xs font-bold tracking-widest uppercase mb-5 flex items-center gap-2"
                     style={{ color: C.lime, fontFamily: mono }}
                   >
+                    <span className="inline-block w-4 h-px" style={{ background: C.lime }} />
                     With Sarvopaya
                   </div>
-                  <ul className="space-y-3">
+                  <ul className="space-y-3.5">
                     {p.with.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <span style={{ color: C.lime, flexShrink: 0, marginTop: "2px" }}>✓</span>
-                        <span style={{ color: C.silver, fontSize: "0.82rem", lineHeight: 1.5 }}>{item}</span>
+                        <span style={{ color: C.lime, flexShrink: 0, fontSize: "0.8rem", marginTop: "3px", fontWeight: 700 }}>✓</span>
+                        <span style={{ color: C.silver, fontSize: "0.84rem", lineHeight: 1.55 }}>{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -1191,20 +1212,22 @@ function BeforeAfterSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7 }}
-          className="rounded-2xl p-10 md:p-14"
-          style={{ background: C.blue }}
+          className="rounded-2xl overflow-hidden"
+          style={{ background: C.navy, border: `2px solid ${C.navy}` }}
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-            <div>
-              <MonoLabel style={{ color: "rgba(255,255,255,0.6)" }}>How Sarvopaya Helps</MonoLabel>
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {/* Left copy */}
+            <div className="p-10 md:p-14" style={{ borderRight: "1px solid rgba(255,255,255,0.08)" }}>
+              <MonoLabel style={{ color: "rgba(255,255,255,0.4)" }}>How Sarvopaya Helps</MonoLabel>
               <h3
-                className="mt-4 font-bold leading-tight"
-                style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: C.white }}
+                className="mt-5 font-bold leading-tight"
+                style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", color: C.white }}
               >
-                One partner.<br />The full arc.
+                One partner.<br />
+                <span style={{ color: C.lime }}>The full arc.</span>
               </h3>
-              <p className="mt-4 leading-relaxed" style={{ color: "rgba(255,255,255,0.75)", fontSize: "1rem" }}>
-                From the first creative brief to the last post-show campaign, Sarvopaya handles every touchpoint — so your CES story stays consistent, your team stays focused, and your investment keeps working long after the event ends.
+              <p className="mt-5 leading-relaxed" style={{ color: "rgba(201,205,213,0.7)", fontSize: "0.95rem" }}>
+                From the first creative brief to the last post-show campaign. No handoffs, no gaps, no dropped balls.
               </p>
               <a
                 href="#contact"
@@ -1214,24 +1237,25 @@ function BeforeAfterSection() {
                 Start the Conversation →
               </a>
             </div>
-            <div className="grid grid-cols-1 gap-4">
+            {/* Right: phase rows */}
+            <div className="p-10 md:p-14 flex flex-col justify-center gap-5">
               {[
-                { label: "Pre-Show", items: "Brand identity · Teaser film · AI & AEO positioning · PR outreach · Media kit" },
-                { label: "At the Show", items: "Booth experience design · Live content · Demo direction · Social coverage" },
-                { label: "Post-Show", items: "Lead nurture campaigns · Content repurposing · Performance ads · Pipeline reporting" },
+                { label: "Pre-Show", num: "01", items: "Brand identity · Teaser film · AI & AEO positioning · PR · Media kit" },
+                { label: "At the Show", num: "02", items: "Booth experience · Live content · Demo direction · Social coverage" },
+                { label: "Post-Show", num: "03", items: "Lead nurture · Content repurposing · Performance ads · Pipeline reporting" },
               ].map((row) => (
                 <div
                   key={row.label}
-                  className="rounded-xl px-6 py-4 flex items-start gap-4"
-                  style={{ background: "rgba(255,255,255,0.12)" }}
+                  className="flex items-start gap-5 pb-5"
+                  style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
                 >
-                  <span
-                    className="text-xs font-bold tracking-widest uppercase pt-0.5 whitespace-nowrap"
-                    style={{ color: C.lime, fontFamily: mono, minWidth: "80px" }}
-                  >
-                    {row.label}
+                  <span style={{ color: "rgba(201,205,213,0.2)", fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, fontSize: "1.4rem", lineHeight: 1, flexShrink: 0 }}>
+                    {row.num}
                   </span>
-                  <span style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.85rem", lineHeight: 1.6 }}>{row.items}</span>
+                  <div>
+                    <div style={{ color: C.lime, fontFamily: mono, fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "4px" }}>{row.label}</div>
+                    <div style={{ color: "rgba(201,205,213,0.65)", fontSize: "0.84rem", lineHeight: 1.6 }}>{row.items}</div>
+                  </div>
                 </div>
               ))}
             </div>
