@@ -39,10 +39,10 @@ interface FormState {
 const SERVICES = [
   { n: "01", title: "Brand Film & Launch Video", desc: "Cinematic launch narratives that command attention on the CES floor and beyond." },
   { n: "02", title: "Product Demo Experience", desc: "Interactive, story-driven demos that make your technology feel inevitable." },
-  { n: "03", title: "AI Campaign Strategy", desc: "Precision positioning and content built to dominate AI search and analyst feeds." },
+  { n: "03", title: "Visual Identity System", desc: "Full brand identity: logo, typography, color system, and guidelines built for CES and beyond." },
   { n: "04", title: "Booth Experience Design", desc: "Spatial design and motion direction that stops foot traffic and starts conversations." },
-  { n: "05", title: "PR & Thought Leadership", desc: "Analyst briefings, media kits, and narrative frameworks that earn coverage." },
-  { n: "06", title: "Post-CES Demand Generation", desc: "Performance campaigns that convert CES buzz into pipeline and revenue." },
+  { n: "05", title: "Print & Event Collateral", desc: "Brochures, signage, one-sheets, and display graphics that command attention on the show floor." },
+  { n: "06", title: "Social Media Creatives", desc: "Launch content, story templates, and motion cuts that carry your CES story across every platform." },
 ];
 
 const STATS = [
@@ -55,18 +55,18 @@ const STATS = [
 const WHY = [
   {
     icon: "◈",
-    title: "Creative + Performance",
-    desc: "We don't separate brand and demand. Every CES asset we build is designed to both win rooms and win clicks.",
+    title: "Design-Led Thinking",
+    desc: "Every asset serves both brand clarity and audience impact. No compromise between beautiful and effective.",
   },
   {
     icon: "◉",
-    title: "AI-Native Studio",
-    desc: "From AEO strategy to generative production, our tools work at a speed the week before CES actually demands.",
+    title: "Built for the CES Pace",
+    desc: "Our studio is designed for tight show deadlines. Fast turnarounds, zero quality tradeoffs, every time.",
   },
   {
     icon: "◇",
     title: "End-to-End Delivery",
-    desc: "One partner from brief to booth to follow-up campaign. No agency handoffs. No execution gaps.",
+    desc: "One studio from first brief to final deliverable. No handoffs, no gaps, no dropped balls.",
   },
 ];
 
@@ -257,7 +257,7 @@ function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.85, ease: "easeOut" }}
         >
-          Brand films, AI campaigns, booth experiences, delivered.
+          Booth design, brand films, creative identity, delivered.
         </motion.p>
 
         {/* CTA row */}
@@ -382,7 +382,7 @@ function ManifestoSection() {
               className="text-lg leading-relaxed"
               style={{ color: "rgba(16,20,38,0.65)", fontFamily: "Inter, sans-serif" }}
             >
-              Sarvopaya builds that system. From brand films to AI search positioning to post-show demand generation, we design for the full arc of a CES moment.
+              Sarvopaya builds that system. From brand films to booth identity to social creatives, we design every touchpoint of a CES moment.
             </p>
             <div className="mt-10 h-px" style={{ background: `linear-gradient(to right, ${C.blue}, transparent)` }} />
           </motion.div>
@@ -999,7 +999,7 @@ function CampaignFooter() {
             SARVOPAYA
           </div>
           <p style={{ color: "rgba(201,205,213,0.5)", fontFamily: mono, fontSize: "0.7rem" }}>
-            Creative. Technology. AI. CES 2027 Partner
+            Design. Brand. CES 2027 Creative Partner.
           </p>
         </div>
 
@@ -1073,12 +1073,12 @@ const PHASES = [
     tag: "Final Push · Jan 6, 2027",
     tagColor: C.blue,
     headline: "The show is won before doors open.",
-    insight: "87% of CES attendees research exhibitors in advance. If your brand isn't visible in search, in media, in AI recommendations, you don't exist to them yet. The window to build that presence closes on January 6.",
+    insight: "87% of CES attendees research exhibitors in advance. If your brand isn't memorable on the show floor, in media, and in every touchpoint, you don't exist to them yet. The window to build that presence closes on January 6.",
     outcomes: [
       "Teaser film & brand identity locked",
-      "PR outreach + analyst briefings underway",
-      "AI search & AEO positioning live",
-      "Demand already building before Day 1",
+      "Booth design & spatial direction finalized",
+      "Motion assets & demo graphics completed",
+      "Visual identity live across all touchpoints",
     ],
   },
   {
@@ -1086,13 +1086,13 @@ const PHASES = [
     num: "02",
     tag: "Jan 9 Onwards · 6 Months",
     tagColor: "#FF6B35",
-    headline: "Most leads go cold in 72 hours.",
-    insight: "CES generates buzz that lasts days. Without a post-show creative system, your investment stops working the moment the lights go off. With the right system, one week in Las Vegas becomes six months of pipeline.",
+    headline: "Most brands go dark in 72 hours.",
+    insight: "CES generates visibility that lasts days. Without a post-show creative system, your brand story fades the moment the lights go off. With the right creative output, one week in Las Vegas becomes six months of brand equity.",
     outcomes: [
-      "Automated nurture sequences live Day 1",
-      "Repurposed content across all channels",
-      "Performance campaigns targeting warm leads",
-      "Measurable pipeline from CES investment",
+      "Recap film & show highlights edited and delivered",
+      "Social content repurposed across all platforms",
+      "Print and digital assets adapted for post-show use",
+      "Brand story extended across your next campaign",
     ],
   },
 ];
@@ -1273,7 +1273,7 @@ function BeforeAfterSection() {
                 <span style={{ color: C.lime }}>The full arc.</span>
               </h3>
               <p className="mt-5 leading-relaxed" style={{ color: "rgba(201,205,213,0.7)", fontSize: "0.95rem" }}>
-                From the first creative brief to the last post-show campaign. No handoffs, no gaps, no dropped balls.
+                From the first creative brief to the last post-show deliverable. No handoffs, no gaps, no dropped balls.
               </p>
               <a
                 href="#contact"
@@ -1286,9 +1286,9 @@ function BeforeAfterSection() {
             {/* Right: phase rows */}
             <div className="p-10 md:p-14 flex flex-col justify-center gap-5">
               {[
-                { label: "Pre-Show", num: "01", items: "Brand identity · Teaser film · AI & AEO positioning · PR · Media kit" },
+                { label: "Pre-Show", num: "01", items: "Brand identity · Teaser film · Booth design · Social creatives · Media kit" },
                 { label: "At the Show", num: "02", items: "Booth experience · Live content · Demo direction · Social coverage" },
-                { label: "Post-Show", num: "03", items: "Lead nurture · Content repurposing · Performance ads · Pipeline reporting" },
+                { label: "Post-Show", num: "03", items: "Recap film · Social highlights · Print adaptations · Brand report" },
               ].map((row) => (
                 <div
                   key={row.label}
