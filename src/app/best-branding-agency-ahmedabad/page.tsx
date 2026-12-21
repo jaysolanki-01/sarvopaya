@@ -2,7 +2,7 @@ import CountryPage, { type CountryPageProps } from "@/components/CountryPage";
 
 const data: CountryPageProps = {
   country: "Ahmedabad",
-  flag: "✦",
+  flag: "",
   region: "Branding & Design",
   slug: "best-branding-agency-ahmedabad",
   urlBase: "",

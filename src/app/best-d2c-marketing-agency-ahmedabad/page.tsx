@@ -2,7 +2,7 @@ import CountryPage, { type CountryPageProps } from "@/components/CountryPage";
 
 const data: CountryPageProps = {
   country: "Ahmedabad",
-  flag: "🛍️",
+  flag: "",
   region: "D2C & E-commerce",
   slug: "best-d2c-marketing-agency-ahmedabad",
   urlBase: "",

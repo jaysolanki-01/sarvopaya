@@ -111,7 +111,7 @@ export default function CountryPage({
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div variants={seq} initial="hidden" animate={heroIv ? "show" : "hidden"}>
             <motion.div variants={up} className="mb-4 flex items-center gap-2">
-              <span className="text-2xl" aria-hidden="true">{flag}</span>
+              {flag && <span className="text-2xl" aria-hidden="true">{flag}</span>}
               <SectionLabel>{region}</SectionLabel>
             </motion.div>
             <motion.h1 variants={up}
