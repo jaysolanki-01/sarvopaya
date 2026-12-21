@@ -43,23 +43,23 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName,
-    title: "AI Automation & Growth Marketing Agency India | Sarvopaya",
+    title: "Sarvopaya | Make the Audience Move.",
     description: siteDescription,
     locale: "en_US",
     images: [
       {
-        url: "/images/homepage-og.webp",
-        width: 1512,
-        height: 756,
-        alt: "Sarvopaya — Creative. Technology. AI. Complete digital solutions for ambitious brands.",
+        url: "/images/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Sarvopaya — Make the Audience Move. Creative Media · Technology · AI",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Automation & Growth Marketing Agency India | Sarvopaya",
+    title: "Sarvopaya | Make the Audience Move.",
     description: siteDescription,
-    images: ["/images/homepage-og.webp"],
+    images: ["/images/og-image.webp"],
   },
   icons: {
     icon: [
