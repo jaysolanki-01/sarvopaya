@@ -19,16 +19,28 @@ export const metadata: Metadata = {
     canonical: "https://www.sarvopaya.com/",
   },
   openGraph: {
+    type: "website",
     title: "Sarvopaya | Digital Growth, Marketing & AI Automation Agency",
     description:
       "Sarvopaya is a digital growth partner helping businesses grow through performance marketing, SEO, website development, creative media, AI and automation.",
     url: "https://www.sarvopaya.com/",
+    siteName: "Sarvopaya",
+    locale: "en_US",
+    images: [
+      {
+        url: "/images/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Sarvopaya — Make the Audience Move. Creative Media · Technology · AI",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sarvopaya | Digital Growth, Marketing & AI Automation Agency",
     description:
       "Sarvopaya is a digital growth partner helping businesses grow through performance marketing, SEO, website development, creative media, AI and automation.",
+    images: ["/images/og-image.webp"],
   },
 };
 
