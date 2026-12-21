@@ -56,6 +56,10 @@ export default function CountryPage({
   const faqIv = useInView(faqRef, { once: true, amount: 0.2 });
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  const isCity = urlBase === "";
+  const ctaBackHref = isCity ? "/services" : "/locations";
+  const ctaBackLabel = isCity ? "Explore Our Services" : "All Markets";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -100,7 +104,7 @@ export default function CountryPage({
       {/* ── HERO ── */}
       <section className="relative overflow-hidden bg-white pb-24 pt-32" ref={heroRef}>
         <span aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 select-none font-black uppercase leading-none text-black/[0.025]"
+          className="pointer-events-none absolute right-0 top-0 select-none font-bold uppercase leading-none text-black/[0.025]"
           style={{ fontSize: "clamp(80px,15vw,220px)" }}>
           {country.toUpperCase()}
         </span>
@@ -111,10 +115,10 @@ export default function CountryPage({
               <SectionLabel>{region}</SectionLabel>
             </motion.div>
             <motion.h1 variants={up}
-              className="font-heading text-5xl font-black leading-[1.05] tracking-tight text-black sm:text-6xl lg:text-7xl">
+              className="font-heading text-5xl font-bold uppercase leading-tight tracking-tight text-black sm:text-6xl lg:text-7xl">
               {h1.split("|").map((part, i) => (
                 <span key={i}>
-                  {i > 0 && <><br /><span className="text-[var(--accent)]">{part.trim()}</span></>}
+                  {i > 0 && <><br /><span className="text-accent">{part.trim()}</span></>}
                   {i === 0 && part.trim()}
                 </span>
               ))}
@@ -124,11 +128,11 @@ export default function CountryPage({
             </motion.p>
             <motion.div variants={up} className="mt-10 flex flex-wrap gap-4">
               <Link href="/contact"
-                className="inline-flex h-13 items-center gap-2 rounded-full bg-black px-8 text-sm font-bold text-white transition-colors duration-300 hover:bg-[var(--accent)]">
+                className="group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full bg-black px-8 text-sm font-bold uppercase tracking-wider text-white transition-colors duration-300 hover:bg-accent">
                 Book a Free Consultation <span aria-hidden="true">→</span>
               </Link>
               <Link href="/work"
-                className="inline-flex h-13 items-center gap-2 rounded-full border border-black/15 px-8 text-sm font-bold text-black transition-colors duration-300 hover:border-black/30">
+                className="inline-flex h-14 items-center gap-3 rounded-full border border-black/15 px-8 text-sm font-bold uppercase tracking-wider text-black/70 transition-colors duration-300 hover:border-black/30 hover:text-black">
                 See Our Work
               </Link>
             </motion.div>
@@ -145,7 +149,7 @@ export default function CountryPage({
                 initial={{ opacity: 0, y: 12 }} animate={statsIv ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.12, duration: 0.6, ease: EASE }}
                 className="flex flex-col items-center px-4 text-center sm:px-8">
-                <span className="font-heading text-3xl font-black text-white sm:text-4xl">{s.value}</span>
+                <span className="font-heading text-3xl font-bold text-white sm:text-4xl">{s.value}</span>
                 <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-white/35">{s.label}</span>
               </motion.div>
             ))}
@@ -158,7 +162,7 @@ export default function CountryPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div variants={seq} initial="hidden" animate={whyIv ? "show" : "hidden"} className="mb-16">
             <motion.div variants={up}><SectionLabel>Why Sarvopaya</SectionLabel></motion.div>
-            <motion.h2 variants={up} className="font-heading text-4xl font-black leading-tight tracking-tight text-black sm:text-5xl">
+            <motion.h2 variants={up} className="font-heading text-4xl font-bold uppercase leading-tight tracking-tight text-black sm:text-5xl">
               Why Businesses in {country}
               <br /><span className="text-black/25">Choose Us.</span>
             </motion.h2>
@@ -169,7 +173,7 @@ export default function CountryPage({
                 initial={{ opacity: 0, y: 20 }} animate={whyIv ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.1, duration: 0.6, ease: EASE }}
                 className="rounded-3xl border border-black/8 bg-white p-8">
-                <div className="mb-5 h-1 w-10 rounded-full bg-[var(--accent)]" />
+                <div className="mb-5 h-1 w-10 rounded-full bg-accent" />
                 <h3 className="font-heading text-xl font-bold text-black">{w.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-black/55">{w.body}</p>
               </motion.div>
@@ -183,7 +187,7 @@ export default function CountryPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div variants={seq} initial="hidden" animate={svcsIv ? "show" : "hidden"} className="mb-16">
             <motion.div variants={up}><SectionLabel>Services for {country}</SectionLabel></motion.div>
-            <motion.h2 variants={up} className="font-heading text-4xl font-black leading-tight tracking-tight text-black sm:text-5xl">
+            <motion.h2 variants={up} className="font-heading text-4xl font-bold uppercase leading-tight tracking-tight text-black sm:text-5xl">
               What We Do
               <br /><span className="text-black/25">for Your Market.</span>
             </motion.h2>
@@ -194,13 +198,13 @@ export default function CountryPage({
                 initial={{ opacity: 0 }} animate={svcsIv ? { opacity: 1 } : {}}
                 transition={{ delay: i * 0.08 }}
                 className="border-b border-r border-black/8 bg-white p-8 transition-colors duration-300 hover:bg-black/[0.02]">
-                <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-[var(--accent)]">
+                <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="font-heading text-base font-bold text-black">{svc.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-black/50">{svc.desc}</p>
                 <Link href={svc.href}
-                  className="mt-5 flex items-center gap-1.5 text-xs font-bold text-black/35 transition-colors hover:text-[var(--accent)]">
+                  className="mt-5 flex items-center gap-1.5 text-xs font-bold text-black/35 transition-colors hover:text-accent">
                   Learn more <span aria-hidden="true">→</span>
                 </Link>
               </motion.div>
@@ -214,7 +218,7 @@ export default function CountryPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div variants={seq} initial="hidden" animate={indIv ? "show" : "hidden"}>
             <motion.div variants={up}><SectionLabel>Industries</SectionLabel></motion.div>
-            <motion.h2 variants={up} className="font-heading text-4xl font-black leading-tight tracking-tight text-black sm:text-5xl">
+            <motion.h2 variants={up} className="font-heading text-4xl font-bold uppercase leading-tight tracking-tight text-black sm:text-5xl">
               Sectors We Serve
               <br /><span className="text-black/25">in {country}.</span>
             </motion.h2>
@@ -235,7 +239,7 @@ export default function CountryPage({
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <motion.div variants={seq} initial="hidden" animate={faqIv ? "show" : "hidden"} className="mb-16 text-center">
             <motion.div variants={up}><SectionLabel>FAQ</SectionLabel></motion.div>
-            <motion.h2 variants={up} className="font-heading text-4xl font-black text-black sm:text-5xl">
+            <motion.h2 variants={up} className="font-heading text-4xl font-bold uppercase tracking-tight text-black sm:text-5xl">
               Questions About {country}
             </motion.h2>
           </motion.div>
@@ -263,24 +267,25 @@ export default function CountryPage({
       </section>
 
       {/* ── CTA ── */}
-      <section className="bg-black py-24">
+      <section className="bg-black py-24 sm:py-32">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <SectionLabel>Get Started</SectionLabel>
-          <h2 className="mt-4 font-heading text-4xl font-black text-white sm:text-5xl">
-            Ready to Grow in {country}?
+          <h2 className="mt-8 font-heading text-5xl font-bold uppercase leading-tight tracking-tight text-white sm:text-6xl">
+            Ready to<br />
+            <span className="text-accent">Grow</span> in {country}?
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-white/50">
+          <p className="mt-6 text-lg leading-relaxed text-white/50">
             Book a free 30-minute consultation. We will look at your current digital presence
             and tell you exactly what will move the needle in the {country} market.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/contact"
-              className="inline-flex h-13 items-center gap-2 rounded-full bg-[var(--accent)] px-10 text-sm font-bold text-white transition-opacity hover:opacity-90">
+              className="group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full bg-accent px-10 text-sm font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90">
               Book Free Consultation →
             </Link>
-            <Link href="/locations"
-              className="inline-flex h-13 items-center gap-2 rounded-full border border-white/15 px-10 text-sm font-bold text-white transition-colors hover:border-white/30">
-              All Markets
+            <Link href={ctaBackHref}
+              className="inline-flex h-14 items-center gap-3 rounded-full border border-white/15 px-10 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white/30">
+              {ctaBackLabel}
             </Link>
           </div>
         </div>
