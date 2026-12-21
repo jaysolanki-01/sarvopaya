@@ -33,12 +33,14 @@ export interface CountryPageProps {
   services: ServiceLink[];
   faqs: FAQ[];
   slug: string;
+  urlBase?: string;
+  breadcrumbParent?: { name: string; url: string };
 }
 
 const siteUrl = "https://www.sarvopaya.com";
 
 export default function CountryPage({
-  country, flag, region, h1, intro, whyUs, industries, stats, services, faqs, slug,
+  country, flag, region, h1, intro, whyUs, industries, stats, services, faqs, slug, urlBase = "/locations", breadcrumbParent,
 }: CountryPageProps) {
   const heroRef = useRef<HTMLDivElement>(null);
   const heroIv = useInView(heroRef, { once: true, amount: 0.3 });
@@ -76,8 +78,8 @@ export default function CountryPage({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-          { "@type": "ListItem", position: 2, name: "Locations", item: `${siteUrl}/locations` },
-          { "@type": "ListItem", position: 3, name: country, item: `${siteUrl}/locations/${slug}` },
+          { "@type": "ListItem", position: 2, name: breadcrumbParent?.name ?? "Locations", item: breadcrumbParent?.url ?? `${siteUrl}/locations` },
+          { "@type": "ListItem", position: 3, name: country, item: `${siteUrl}${urlBase ? `${urlBase}/` : "/"}${slug}` },
         ],
       },
       {

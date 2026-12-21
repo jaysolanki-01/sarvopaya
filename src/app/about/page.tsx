@@ -903,6 +903,36 @@ export default function AboutPage() {
                 Explore our services
               </Link>
             </motion.div>
+
+            <motion.div variants={item} className="mt-16 w-full border-t border-black/8 pt-12">
+              <p className="mb-6 text-xs font-bold uppercase tracking-widest text-black/35">Services in Ahmedabad</p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/best-digital-marketing-agency-ahmedabad"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-5 py-2.5 text-sm font-medium text-black/60 transition-colors duration-200 hover:border-black/20 hover:bg-black/[0.06] hover:text-black"
+                >
+                  Digital Marketing Agency
+                </Link>
+                <Link
+                  href="/best-d2c-marketing-agency-ahmedabad"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-5 py-2.5 text-sm font-medium text-black/60 transition-colors duration-200 hover:border-black/20 hover:bg-black/[0.06] hover:text-black"
+                >
+                  D2C Marketing Agency
+                </Link>
+                <Link
+                  href="/best-branding-agency-ahmedabad"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-5 py-2.5 text-sm font-medium text-black/60 transition-colors duration-200 hover:border-black/20 hover:bg-black/[0.06] hover:text-black"
+                >
+                  Branding Agency
+                </Link>
+                <Link
+                  href="/ecommerce-digital-marketing-agency-ahmedabad"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-5 py-2.5 text-sm font-medium text-black/60 transition-colors duration-200 hover:border-black/20 hover:bg-black/[0.06] hover:text-black"
+                >
+                  Ecommerce Marketing Agency
+                </Link>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
