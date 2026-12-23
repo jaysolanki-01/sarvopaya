@@ -565,7 +565,7 @@ function ToolEcosystemExplorer() {
                   ease: EASE,
                   delay: prefersReducedMotion ? 0 : toolIdx * 0.03,
                 }}
-                className="group flex items-start gap-3.5 rounded-xl border border-white/[0.07] bg-black/50 p-4 transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.04]"
+                className="group flex items-start gap-3.5 rounded-xl border border-white/[0.1] bg-black/50 p-4 backdrop-blur-sm transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06]"
               >
                 <div
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-white/75 transition-transform duration-200 group-hover:scale-105"
@@ -889,7 +889,7 @@ function RevenueEngine() {
   return (
     <motion.div
       variants={fadeUp}
-      className="mt-12 overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03]"
+      className="mt-12 overflow-hidden rounded-2xl border border-white/[0.1] bg-white/[0.04] backdrop-blur-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 px-6 py-4 sm:px-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/35">
@@ -1009,10 +1009,10 @@ function RevenueEngine() {
             ].map(({ label, val, accent }) => (
               <div
                 key={label}
-                className={`rounded-xl border p-4 ${
+                className={`rounded-xl border p-4 backdrop-blur-sm ${
                   accent
                     ? "border-[var(--accent)]/30 bg-[var(--accent)]/5"
-                    : "border-white/8 bg-white/[0.03]"
+                    : "border-white/[0.1] bg-white/[0.04]"
                 }`}
               >
                 <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-white/28">
@@ -1029,7 +1029,7 @@ function RevenueEngine() {
             ))}
           </div>
 
-          <div className="mt-5 rounded-xl border border-white/6 bg-white/[0.025] p-4">
+          <div className="mt-5 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 backdrop-blur-sm">
             <p className="text-[11px] leading-5 text-white/22">
               Adjust ROAS from{" "}
               <span className="text-white/45">{roas.toFixed(1)}×</span> to see
@@ -1268,7 +1268,7 @@ function PerformanceStack() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.32, ease: EASE }}
-          className="mt-5 rounded-2xl border border-white/8 bg-white/[0.03] p-6 sm:p-8"
+          className="mt-5 rounded-2xl border border-white/[0.12] bg-white/[0.05] p-6 backdrop-blur-sm sm:p-8"
         >
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
             Phase {phase.num}
@@ -1283,7 +1283,7 @@ function PerformanceStack() {
             {phase.items.map((it) => (
               <div
                 key={it}
-                className="flex items-center gap-2 rounded-lg border border-white/6 bg-white/[0.03] px-3 py-2.5"
+                className="flex items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.05] px-3 py-2.5 backdrop-blur-sm"
               >
                 <span
                   aria-hidden="true"
@@ -1357,7 +1357,7 @@ function D2CFunnel() {
   const { funnelStages, funnelMeasureLabel, funnelOptimizeLabel, funnelRiskLabel } = useT();
 
   return (
-    <div className="mt-10 overflow-hidden rounded-2xl border border-white/8">
+    <div className="mt-10 overflow-hidden rounded-2xl border border-white/[0.12] backdrop-blur-sm">
       {funnelStages.map((stage, i) => {
         const isOpen = active === i;
         const w = 100 - i * 8;
@@ -1989,7 +1989,7 @@ function LoopStepCard({
       className={`group relative w-full overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 ${
         isActive
           ? "border-[var(--accent)]/60 bg-white/[0.07] shadow-[0_12px_36px_rgba(237,40,48,0.14)]"
-          : "border-white/[0.1] bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.05]"
+          : "border-white/[0.1] bg-white/[0.03] backdrop-blur-sm hover:border-white/20 hover:bg-white/[0.06]"
       }`}
     >
       <div
@@ -2120,7 +2120,7 @@ function DataLoopInfographic({
                 initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -14 }}
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
-                className={`flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-all duration-300 ${
+                className={`flex w-full items-start gap-4 rounded-2xl border p-5 text-left backdrop-blur-sm transition-all duration-300 ${
                   isActive
                     ? "border-[var(--accent)]/60 bg-white/[0.07]"
                     : "border-white/[0.1] bg-white/[0.03]"
@@ -2295,7 +2295,7 @@ function UECMetricCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="rounded-xl border border-white/8 bg-white/[0.03] p-4"
+      className="rounded-xl border border-white/[0.1] bg-white/[0.04] p-4 backdrop-blur-sm"
     >
       <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-white/40">{label}</p>
       <p className="mb-2 font-heading text-2xl font-bold leading-none" style={{ color }}>
@@ -2370,7 +2370,7 @@ function UnitEconomicsCalculator() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
       <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
         {/* Inputs */}
-        <div className="space-y-7 rounded-2xl border border-white/8 bg-white/[0.025] p-6 sm:p-8">
+        <div className="space-y-7 rounded-2xl border border-white/[0.12] bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-white/40">Your Numbers</p>
           <UECSlider
             label="Monthly Ad Spend"
@@ -3335,7 +3335,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               <motion.div
                 key={num}
                 variants={item}
-                className={`group relative overflow-hidden rounded-2xl border ${border} bg-white/[0.03] p-6 transition-all duration-300 hover:bg-white/[0.055] hover:scale-[1.02]`}
+                className={`group relative overflow-hidden rounded-2xl border ${border} bg-white/[0.04] p-6 backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.07] hover:scale-[1.02]`}
               >
                 <div className={`absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${accent} opacity-60`} />
                 <div className="relative">
@@ -3359,7 +3359,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.2 }}
-            className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border border-white/8 bg-white/[0.03] px-6 py-5"
+            className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border border-white/[0.1] bg-white/[0.05] px-6 py-5 backdrop-blur-sm"
           >
             {t.whyBadges.map((badge) => (
               <span
@@ -3848,7 +3848,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               <motion.div
                 key={step}
                 variants={fadeUp}
-                className="group relative overflow-hidden rounded-2xl border border-white/14 bg-white/[0.05] p-6 transition-all duration-200 hover:border-[var(--accent)]/45 hover:bg-white/[0.08]"
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 backdrop-blur-sm transition-all duration-200 hover:border-[var(--accent)]/45 hover:bg-white/[0.09]"
               >
                 <div
                   aria-hidden="true"
@@ -4168,7 +4168,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               ] as const).map((href, gi) => {
                 const g = t.retentionGuides[gi];
                 return (
-                  <div key={gi} className="flex flex-col justify-between rounded-xl border border-white/8 bg-black/40 p-5 hover:border-[var(--accent)]/40 transition-colors">
+                  <div key={gi} className="flex flex-col justify-between rounded-xl border border-white/[0.1] bg-black/50 p-5 backdrop-blur-sm transition-colors hover:border-[var(--accent)]/40">
                     <div>
                       <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${gi === 0 ? "bg-[var(--accent)]/15 text-[var(--accent)]" : "bg-white/10 text-white/70"}`}>
                         {g.tag}
