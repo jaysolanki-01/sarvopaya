@@ -96,10 +96,10 @@ function SectionLabel({
   return (
     <motion.span
       variants={fadeUp}
-      className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider ${
+      className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm ${
         light
-          ? "border-black/10 text-black/50"
-          : "border-white/10 text-white/40"
+          ? "border-black/[0.1] bg-black/[0.03] text-black/50"
+          : "border-white/[0.14] bg-white/[0.06] text-white/50"
       }`}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
@@ -2953,12 +2953,13 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
           }}
         />
 
-        <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="xl:flex xl:items-end xl:gap-16">
           <motion.div
             variants={container}
             initial="hidden"
             animate="show"
-            className="max-w-3xl"
+            className="xl:flex-1"
           >
             {/* Visual Semantic Breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-white/45">
@@ -3000,6 +3001,61 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             </motion.div>
 
           </motion.div>
+
+          {/* Glass metrics card — desktop only */}
+          <motion.div
+            initial={{ opacity: 0, x: 20, y: -8 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.65, ease: EASE }}
+            className="mt-10 hidden shrink-0 xl:mt-0 xl:block xl:w-[260px]"
+            aria-hidden="true"
+          >
+            <div
+              className="relative overflow-hidden rounded-2xl border border-white/[0.14] p-5"
+              style={{
+                background: "rgba(0,0,0,0.42)",
+                backdropFilter: "blur(20px) saturate(1.4)",
+                boxShadow: "0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.09)",
+              }}
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px]"
+                style={{ background: "linear-gradient(90deg, #ed2830, rgba(237,40,48,0.4) 60%, transparent)" }}
+              />
+              <p className="mb-4 text-[9px] font-black uppercase tracking-[0.3em] text-white/35">
+                Performance Snapshot
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { v: "7×", l: "Avg ROAS" },
+                  { v: "30+", l: "Brands Scaled" },
+                  { v: "₹5Cr+", l: "Ad Budget" },
+                  { v: "94%", l: "Signal Match" },
+                ].map(({ v, l }) => (
+                  <div
+                    key={l}
+                    className="rounded-xl border border-white/[0.07] p-3"
+                    style={{ background: "rgba(255,255,255,0.03)" }}
+                  >
+                    <p className="font-heading text-xl font-black leading-none text-white">{v}</p>
+                    <p className="mt-1 text-[10px] leading-tight text-white/40">{l}</p>
+                  </div>
+                ))}
+              </div>
+              <div
+                className="mt-3 flex items-center gap-2 rounded-lg border border-white/[0.06] px-3 py-2"
+                style={{ background: "rgba(255,255,255,0.025)" }}
+              >
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                <span className="text-[10px] text-white/40">All Systems Active</span>
+              </div>
+            </div>
+          </motion.div>
+          </div>
 
         </div>
       </section>
@@ -3048,7 +3104,8 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.4 }}
-            className="grid grid-cols-2 gap-px bg-white/8 overflow-hidden rounded-2xl sm:grid-cols-4"
+            className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl sm:grid-cols-4"
+            style={{ background: "rgba(255,255,255,0.07)" }}
           >
             {[
               { value: "7X",     suffix: "",    label: "Average ROAS",            sub: "Return on ad spend",             accent: true  },
@@ -3062,8 +3119,20 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
                   hidden: { opacity: 0, y: 24 },
                   show:   { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 } },
                 }}
-                className="flex flex-col items-center justify-center gap-2 bg-black px-6 py-10 text-center"
+                className="relative flex flex-col items-center justify-center gap-2 overflow-hidden px-6 py-10 text-center"
+                style={{
+                  background: stat.accent
+                    ? "linear-gradient(135deg, rgba(237,40,48,0.1) 0%, rgba(0,0,0,1) 60%)"
+                    : "#000",
+                }}
               >
+                {stat.accent && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px]"
+                    style={{ background: "linear-gradient(90deg, transparent, #ed2830, transparent)" }}
+                  />
+                )}
                 <span
                   className="font-heading text-5xl font-black leading-none tracking-tight sm:text-6xl"
                   style={{ color: stat.accent ? "var(--accent)" : "#ffffff" }}
@@ -3071,10 +3140,10 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
                   {stat.value}
                   <span style={{ color: "var(--accent)" }}>{stat.suffix}</span>
                 </span>
-                <span className="text-sm font-bold uppercase tracking-widest text-white/80 mt-1">
+                <span className="mt-1 text-sm font-bold uppercase tracking-widest text-white/80">
                   {stat.label}
                 </span>
-                <span className="text-xs text-white/35 leading-snug max-w-[140px]">
+                <span className="max-w-[140px] text-xs leading-snug text-white/35">
                   {stat.sub}
                 </span>
               </motion.div>
