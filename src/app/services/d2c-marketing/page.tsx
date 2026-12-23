@@ -84,6 +84,14 @@ function useAnimatedNumber(target: number, duration = 400): number {
   return value;
 }
 
+// Count-up number triggered by scroll into view
+function CountUp({ to, duration = 1600 }: { to: number; duration?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-5% 0px" });
+  const val = useAnimatedNumber(inView ? to : 0, duration);
+  return <span ref={ref}>{Math.round(val)}</span>;
+}
+
 // ─── Shared UI ────────────────────────────────────────────────────────────────
 
 function SectionLabel({
@@ -2981,6 +2989,16 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               {t.heroH1}
             </motion.h1>
 
+            {/* Animated accent underline sweep */}
+            <motion.div
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
+              style={{ originX: 0 }}
+              className="mt-4 h-[3px] w-24 rounded-full bg-[var(--accent)]"
+              aria-hidden="true"
+            />
+
             <motion.p
               variants={item}
               className="mt-7 max-w-2xl text-lg leading-8 text-white/50 sm:text-xl"
@@ -3108,10 +3126,10 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             style={{ background: "rgba(255,255,255,0.07)" }}
           >
             {[
-              { value: "7X",     suffix: "",    label: "Average ROAS",            sub: "Return on ad spend",             accent: true  },
-              { value: "30",     suffix: "+",   label: "D2C Brands Scaled",       sub: "Across categories & markets",    accent: false },
-              { value: "5",      suffix: " Cr+",label: "Ad Budget Managed",       sub: "₹ across Meta, Google & more",   accent: false },
-              { value: "3",      suffix: "+",   label: "Countries Served",        sub: "India · US · UK & beyond",       accent: false },
+              { num: 7,  prefix: "",  suffix: "X",    label: "Average ROAS",            sub: "Return on ad spend",             accent: true  },
+              { num: 30, prefix: "",  suffix: "+",    label: "D2C Brands Scaled",       sub: "Across categories & markets",    accent: false },
+              { num: 5,  prefix: "",  suffix: " Cr+", label: "Ad Budget Managed",       sub: "₹ across Meta, Google & more",   accent: false },
+              { num: 3,  prefix: "",  suffix: "+",    label: "Countries Served",        sub: "India · US · UK & beyond",       accent: false },
             ].map((stat, i) => (
               <motion.div
                 key={i}
@@ -3137,7 +3155,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
                   className="font-heading text-5xl font-black leading-none tracking-tight sm:text-6xl"
                   style={{ color: stat.accent ? "var(--accent)" : "#ffffff" }}
                 >
-                  {stat.value}
+                  {stat.prefix}<CountUp to={stat.num} duration={1800} />
                   <span style={{ color: "var(--accent)" }}>{stat.suffix}</span>
                 </span>
                 <span className="mt-1 text-sm font-bold uppercase tracking-widest text-white/80">
@@ -3335,7 +3353,9 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               <motion.div
                 key={num}
                 variants={item}
-                className={`group relative overflow-hidden rounded-2xl border ${border} bg-white/[0.04] p-6 backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.07] hover:scale-[1.02]`}
+                whileHover={{ y: -6, scale: 1.015, transition: { type: "spring", stiffness: 380, damping: 22 } }}
+                whileTap={{ scale: 0.98 }}
+                className={`group relative overflow-hidden rounded-2xl border ${border} bg-white/[0.04] p-6 backdrop-blur-sm`}
               >
                 <div className={`absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${accent} opacity-60`} />
                 <div className="relative">
@@ -3782,6 +3802,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               <motion.div
                 key={platform}
                 variants={fadeUp}
+                whileHover={{ y: -4, scale: 1.01, transition: { type: "spring", stiffness: 340, damping: 24 } }}
                 className="rounded-2xl border border-black/8 bg-black/[0.02] p-6 sm:p-8"
               >
                 <div className="mb-4 flex items-center gap-3">
@@ -3793,9 +3814,16 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
                     <p className="text-[12px] text-black/40">{sub}</p>
                   </div>
                 </div>
-                <ul className="flex flex-col gap-2">
+                <motion.ul
+                  variants={{ show: { transition: { staggerChildren: 0.045, delayChildren: 0.15 } } }}
+                  className="flex flex-col gap-2"
+                >
                   {items.map((it) => (
-                    <li key={it} className="flex items-start gap-2.5">
+                    <motion.li
+                      key={it}
+                      variants={{ hidden: { opacity: 0, x: -10 }, show: { opacity: 1, x: 0, transition: { duration: 0.35, ease: EASE } } }}
+                      className="flex items-start gap-2.5"
+                    >
                       <span
                         aria-hidden="true"
                         className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
@@ -3803,9 +3831,9 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
                       <span className="text-[14px] leading-6 text-black/60">
                         {it}
                       </span>
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
               </motion.div>
             ))}
           </motion.div>
@@ -3848,7 +3876,9 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               <motion.div
                 key={step}
                 variants={fadeUp}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 backdrop-blur-sm transition-all duration-200 hover:border-[var(--accent)]/45 hover:bg-white/[0.09]"
+                whileHover={{ y: -6, scale: 1.018, transition: { type: "spring", stiffness: 360, damping: 20 } }}
+                whileTap={{ scale: 0.97 }}
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 backdrop-blur-sm hover:border-[var(--accent)]/45 hover:bg-white/[0.09]"
               >
                 <div
                   aria-hidden="true"
@@ -4229,6 +4259,8 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               <motion.div
                 key={label}
                 variants={fadeUp}
+                whileHover={{ y: -5, scale: 1.012, transition: { type: "spring", stiffness: 360, damping: 22 } }}
+                whileTap={{ scale: 0.98 }}
                 className="flex flex-col rounded-2xl border border-black/8 bg-black/[0.02] p-6"
               >
                 <p className="font-heading text-base font-bold text-black">
@@ -4417,6 +4449,7 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               <motion.div
                 key={num}
                 variants={fadeUp}
+                whileHover={{ x: 4, transition: { type: "spring", stiffness: 400, damping: 28 } }}
                 className="grid gap-4 rounded-2xl border border-black/8 p-6 sm:grid-cols-[56px_120px_1fr] sm:items-start sm:gap-6 sm:p-7"
               >
                 <span className="font-heading text-3xl font-black text-black/8">
