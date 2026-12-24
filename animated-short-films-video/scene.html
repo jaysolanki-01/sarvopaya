@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1280" height="720"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1280,H=720;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=x=>1-Math.pow(1-cl(x),3), sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+function txt(s,x,y,size,col,al='center',w=700,alpha=1){g.globalAlpha=alpha;g.fillStyle=col;g.font=`${w} ${size}px "DejaVu Sans",sans-serif`;g.textAlign=al;g.fillText(s,x,y);g.globalAlpha=1}
+function rnd(n){const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)}
+function stars(t,a){for(let i=0;i<70;i++){const x=rnd(i)*W,y=rnd(i+99)*H*.7,tw=.5+.5*Math.sin(t*2+i);g.globalAlpha=a*tw*.8;g.fillStyle='#fff';g.fillRect(x,y,2,2)}g.globalAlpha=1}
+function bg(c1,c2){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fillRect(0,0,W,H)}
+function bat(x,y,s,f){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#120a1e';const fl=Math.sin(f*14)*.5;
+ for(const d of[-1,1]){g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(d*25,-20-fl*25,d*50,-5+fl*15);g.quadraticCurveTo(d*35,5,d*25,2);g.quadraticCurveTo(d*15,10,0,6);g.fill()}
+ g.beginPath();g.arc(0,0,7,0,7);g.fill();g.restore()}
+function pumpkin(x,y,r,t){g.save();g.translate(x,y);g.rotate(Math.sin(t*2)*.05);g.fillStyle='#f28a1c';
+ for(const k of[-.55,0,.55]){g.beginPath();g.ellipse(k*r,0,r*.55,r*.85,0,0,7);g.fill()}
+ g.fillStyle='#3b7a2a';g.fillRect(-6,-r*.95,12,-18);g.fillStyle='#2a1200';
+ for(const d of[-1,1]){g.beginPath();g.moveTo(d*r*.4,-r*.2);g.lineTo(d*r*.15,-r*.5);g.lineTo(d*r*.65,-r*.5);g.fill()}
+ g.beginPath();g.moveTo(-r*.5,r*.2);for(let i=0;i<6;i++)g.lineTo(-r*.5+i*r/5,r*(i%2?.2:.5));g.lineTo(r*.5,r*.2);g.fill();g.restore()}
+function intro(t){bg('#14162b','#0a0b14');stars(t,1);
+ for(let i=0;i<6;i++){const p=ease(seg(t,.1+i*.08,1.2+i*.08));g.fillStyle=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#b388ff','#ff9f1c'][i];
+  g.beginPath();g.arc(W/2-250+i*100,H/2-130+Math.sin(t*3+i)*10,(10+6*(i%3))*p,0,7);g.fill()}
+ const a=ease(seg(t,.5,1.4));txt('ANIMATED',W/2,H/2+10-(1-a)*40,92,'#fff','center',800,a);
+ const b=ease(seg(t,.8,1.7));txt('SHORT FILMS',W/2,H/2+100-(1-b)*40,92,'#ffd166','center',800,b);
+ txt('A hand-picked list, with credits',W/2,H/2+165,28,'#aab',  'center',400,ease(seg(t,1.8,2.6)))}
+function film1(t){bg('#2a1250','#0d0618');stars(t,1);
+ const mx=W-300,my=170;g.fillStyle='#fff3c4';g.shadowColor='#fff3c4';g.shadowBlur=60;g.beginPath();g.arc(mx,my,70,0,7);g.fill();g.shadowBlur=0;
+ g.fillStyle='#0d0618';g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=40)g.lineTo(x,H-90-60*Math.abs(Math.sin(x*.013)));g.lineTo(W,H);g.fill();
+ pumpkin(W-250+0,H-110,60,t);pumpkin(210,H-95,40,t+1);
+ for(let i=0;i<4;i++){const x=((t*120+i*340)%(W+200))-100;bat(W-x,120+i*55+Math.sin(t*3+i)*20,.9,t+i)}
+ const a=ease(seg(t,.2,1));txt('01',130,200,120,'#ff9f1c','left',800,a);
+ txt('Missing Halloween',130,300,64,'#fff','left',800,ease(seg(t,.4,1.2)));
+ txt('Mike Inel  ·  2015  ·  10:08',130,360,30,'#d9c8ff','left',400,ease(seg(t,.9,1.7)))}
+function film2(t){bg('#ffb36b','#ff6f91');const sy=300+30*(1-ease(seg(t,0,1.5)));g.fillStyle='#fff3b0';g.beginPath();g.arc(W/2+250,sy,90,0,7);g.fill();
+ for(let k=0;k<3;k++){g.fillStyle=['#1fa8b8','#128597','#0b6577'][k];g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=10)g.lineTo(x,H-170+k*45+Math.sin(x*.012+t*(1.5+k*.4)+k)*14);g.lineTo(W,H);g.fill()}
+ function palm(x,s,ph){g.save();g.translate(x,H-120);g.strokeStyle='#5b3a1e';g.lineWidth=14*s;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(30*s,-130*s,10*s,-250*s);g.stroke();g.translate(10*s,-250*s);
+  g.fillStyle='#1b7a3a';for(let i=0;i<6;i++){g.save();g.rotate(-Math.PI/2+(i-2.5)*.55+Math.sin(t*2+ph)*.05);g.beginPath();g.ellipse(70*s,0,75*s,14*s,0,0,7);g.fill();g.restore()}g.restore()}
+ palm(W-170,1,0);palm(W-60,.7,2);
+ for(const d of[-1,1]){const bob=Math.sin(t*2.5+d)*8;g.fillStyle=d<0?'#ffe0bd':'#f1c27d';g.beginPath();g.arc(W/2+d*50-130,H-210+bob,26,0,7);g.fill();g.fillStyle='#3a2a20';g.beginPath();g.arc(W/2+d*50-130,H-218+bob,26,Math.PI,0);g.fill()}
+ txt('02',130,200,120,'#fff','left',800,ease(seg(t,.2,1)));
+ txt('Twins in Paradise',130,300,64,'#2b1a3a','left',800,ease(seg(t,.4,1.2)));
+ txt('vewn  ·  2020  ·  9:30',130,360,30,'#5a2a4a','left',400,ease(seg(t,.9,1.7)))}
+function credits(t){bg('#101622','#080b12');
+ txt('Credits, with provenance',W/2,130,56,'#fff','center',800,ease(seg(t,0,.7)));
+ const rows=[['Title · channel · length','from the YouTube page'],['Credits','as creators wrote them'],['Genre','only if the creator says so'],['Checked','2026-09-30']];
+ rows.forEach((r,i)=>{const p=ease(seg(t,.5+i*.35,1.1+i*.35)),y=250+i*80;g.globalAlpha=p;g.fillStyle='#1b2438';g.fillRect(260-(1-p)*80,y-42,760,60);g.globalAlpha=1;
+  txt(r[0],290-(1-p)*80,y,26,'#ffd166','left',700,p);txt(r[1],990-(1-p)*80,y,24,'#cfd6e6','right',400,p)});
+ const sc=seg(t,0,3);g.fillStyle='#4cc9f0';g.fillRect(0,H-6,W*sc,6)}
+function outro(t){bg('#14162b','#0a0b14');stars(t,1);
+ const a=ease(seg(t,.1,.9));txt('Hand-picked. Credited.',W/2,H/2-20,66,'#fff','center',800,a);
+ txt('Watch on YouTube.',W/2,H/2+60,66,'#ffd166','center',800,ease(seg(t,.5,1.3)));
+ txt('didvc.github.io/animated-short-films',W/2,H/2+140,28,'#aab','center',400,ease(seg(t,1.1,1.8)))}
+const S=[[0,3,intro],[3,7,film1],[7,11,film2],[11,14,credits],[14,17,outro]];
+window.draw=function(T){g.clearRect(0,0,W,H);for(const[a,b,f]of S){if(T>=a&&T<b){f(T-a);const fi=seg(T,a,a+.4),fo=1-seg(T,b-.4,b);const al=a===0?fo:Math.min(fi,fo);g.fillStyle='#000';g.globalAlpha=1-al;g.fillRect(0,0,W,H);g.globalAlpha=1}}};
+draw(0);
+</script></body></html>
