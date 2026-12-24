@@ -608,196 +608,234 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Mobile menu */}
-      <div
-        className={`overflow-y-auto border-t transition-[max-height,background-color] duration-300 ease-in-out lg:hidden ${
-          scrolled ? "border-white/10 bg-black" : "border-black/10 bg-white"
-        } ${mobileOpen ? "max-h-[calc(100dvh-4rem)]" : "max-h-0"}`}
-      >
-        <ul className="flex flex-col gap-1 px-4 py-4">
-          {navigation.map((item) => (
-            <li key={item.label}>
-              {item.services ? (
-                <>
-                  <button
-                    type="button"
-                    className={`flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-base font-bold transition-colors duration-300 hover:text-accent ${
-                      scrolled ? "text-white" : "text-black"
-                    }`}
-                    aria-expanded={mobileSubOpen === item.label}
-                    onClick={() =>
-                      setMobileSubOpen((current) =>
-                        current === item.label ? null : item.label,
-                      )
-                    }
-                  >
-                    {item.label}
-                    <ChevronIcon open={mobileSubOpen === item.label} />
-                  </button>
-                  <div
-                    className={`overflow-hidden pl-3 transition-[max-height] duration-300 ease-in-out ${
-                      mobileSubOpen === item.label ? "max-h-[999px]" : "max-h-0"
-                    }`}
-                  >
-                    <ul
-                      className={`flex flex-col gap-1 border-l pb-2 pl-3 ${
-                        scrolled ? "border-white/10" : "border-black/10"
-                      }`}
-                    >
-                      {item.services.map((category) =>
-                        category.external ? (
-                          <li key={category.href}>
-                            <a
-                              href={category.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setMobileOpen(false)}
-                              className={`flex items-center gap-2 rounded-md px-2 py-2 text-sm font-bold transition-colors duration-300 hover:text-accent ${
-                                scrolled ? "text-white" : "text-black"
-                              }`}
-                            >
-                              <category.icon
-                                className={`h-4 w-4 shrink-0 ${scrolled ? "text-white/70" : "text-black/70"}`}
-                              />
-                              <span className="flex-1">{category.label}</span>
-                              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                              <span aria-hidden="true" className={scrolled ? "text-white/70" : "text-black/70"}>
-                                &#8599;
-                              </span>
-                            </a>
-                          </li>
-                        ) : (
-                          <li key={category.href}>
-                            <div className="flex items-center">
-                              <Link
-                                href={category.href}
-                                onClick={() => setMobileOpen(false)}
-                                className={`flex flex-1 items-center gap-2 rounded-md px-2 py-2 text-sm font-bold transition-colors duration-300 hover:text-accent ${
-                                  scrolled ? "text-white" : "text-black"
-                                }`}
-                              >
-                                <category.icon
-                                  className={`h-4 w-4 shrink-0 ${scrolled ? "text-white/70" : "text-black/70"}`}
-                                />
-                                {category.label}
-                              </Link>
-                              {category.sublinks && (
-                                <button
-                                  type="button"
-                                  aria-expanded={mobileServiceOpen === category.label}
-                                  aria-label={`Toggle ${category.label} services`}
-                                  onClick={() =>
-                                    setMobileServiceOpen((current) =>
-                                      current === category.label ? null : category.label,
-                                    )
-                                  }
-                                  className={`rounded-md p-2 ${scrolled ? "text-white/60" : "text-black/60"}`}
-                                >
-                                  <ChevronIcon open={mobileServiceOpen === category.label} />
-                                </button>
-                              )}
-                            </div>
-                            {category.sublinks && (
-                              <div
-                                className={`overflow-hidden pl-6 transition-[max-height] duration-300 ease-in-out ${
-                                  mobileServiceOpen === category.label ? "max-h-96" : "max-h-0"
-                                }`}
-                              >
-                                <ul
-                                  className={`flex flex-col gap-1 border-l pb-2 pl-3 ${
-                                    scrolled ? "border-white/10" : "border-black/10"
-                                  }`}
-                                >
-                                  {category.sublinks.map((sub) => (
-                                    <li key={sub.href}>
-                                      <Link
-                                        href={sub.href}
-                                        onClick={() => setMobileOpen(false)}
-                                        className={`block rounded-md px-2 py-1.5 text-xs font-medium transition-colors duration-300 hover:text-accent ${
-                                          scrolled ? "text-white/70" : "text-black/70"
-                                        }`}
-                                      >
-                                        {sub.label}
-                                      </Link>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-                          </li>
-                        ),
-                      )}
-                    </ul>
-                  </div>
-                </>
-              ) : item.items ? (
-                <>
-                  <button
-                    type="button"
-                    className={`flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-base font-bold transition-colors duration-300 hover:text-accent ${
-                      scrolled ? "text-white" : "text-black"
-                    }`}
-                    aria-expanded={mobileSubOpen === item.label}
-                    onClick={() =>
-                      setMobileSubOpen((current) =>
-                        current === item.label ? null : item.label,
-                      )
-                    }
-                  >
-                    {item.label}
-                    <ChevronIcon open={mobileSubOpen === item.label} />
-                  </button>
-                  <div
-                    className={`overflow-hidden pl-3 transition-[max-height] duration-300 ease-in-out ${
-                      mobileSubOpen === item.label ? "max-h-96" : "max-h-0"
-                    }`}
-                  >
-                    <ul
-                      className={`flex flex-col gap-1 border-l pb-2 pl-3 ${
-                        scrolled ? "border-white/10" : "border-black/10"
-                      }`}
-                    >
-                      {item.items.map((sub) => (
-                        <li key={sub.href}>
-                          <Link
-                            href={sub.href}
-                            className={`block rounded-md px-2 py-2 text-sm font-medium transition-colors duration-300 hover:text-accent ${
-                              scrolled ? "text-white/80" : "text-black/80"
-                            }`}
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {sub.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </>
-              ) : (
-                <Link
-                  href={item.href}
-                  className={`block rounded-md px-3 py-3 text-base font-bold transition-colors duration-300 hover:text-accent ${
-                    scrolled ? "text-white" : "text-black"
-                  }`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              )}
-            </li>
-          ))}
-          <li className="mt-2">
-            <CTAButton
-              href="/contact"
-              variant={scrolled ? "inverted" : "primary"}
-              fullWidth
-              onClick={() => setMobileOpen(false)}
+      {/* Full-screen mobile overlay */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed inset-0 z-40 bg-black lg:hidden"
+            aria-modal="true"
+          >
+            {/* Background decorative text */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden select-none"
             >
-              Contact Us
-            </CTAButton>
-          </li>
-        </ul>
-      </div>
+              <span className="absolute -right-6 top-1/2 -translate-y-1/2 font-heading text-[22vw] font-black uppercase leading-none tracking-tighter text-white/[0.03]">
+                SARVO
+              </span>
+            </div>
+
+            {/* Top bar matching the sticky header */}
+            <div className="flex h-16 items-center justify-between border-b border-white/10 px-4 sm:px-6">
+              <Link href="/" onClick={() => setMobileOpen(false)}>
+                <Logo variant="light" />
+              </Link>
+              <button
+                type="button"
+                className="flex items-center justify-center rounded-md p-2 text-white"
+                aria-label="Close menu"
+                onClick={() => setMobileOpen(false)}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Nav list */}
+            <div className="overflow-y-auto" style={{ height: "calc(100dvh - 4rem)" }}>
+              <ul className="flex flex-col px-4 pb-8 pt-4 sm:px-6">
+                {navigation.map((item, navIndex) => (
+                  <motion.li
+                    key={item.label}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: navIndex * 0.055, ease: [0.16, 1, 0.3, 1] }}
+                    className="border-b border-white/[0.08]"
+                  >
+                    {item.services ? (
+                      <>
+                        <button
+                          type="button"
+                          className="flex w-full items-center justify-between py-4 text-left font-heading text-2xl font-bold text-white transition-colors hover:text-accent"
+                          aria-expanded={mobileSubOpen === item.label}
+                          onClick={() =>
+                            setMobileSubOpen((current) =>
+                              current === item.label ? null : item.label,
+                            )
+                          }
+                        >
+                          {item.label}
+                          <span className={`text-white/40 transition-transform duration-300 ${mobileSubOpen === item.label ? "rotate-45" : ""}`}>+</span>
+                        </button>
+                        <AnimatePresence>
+                          {mobileSubOpen === item.label && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <ul className="flex flex-col gap-1 pb-4 pl-2">
+                                {item.services.map((category, ci) => (
+                                  <motion.li
+                                    key={category.href}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ duration: 0.25, delay: ci * 0.04 }}
+                                  >
+                                    {category.external ? (
+                                      <a
+                                        href={category.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => setMobileOpen(false)}
+                                        className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-semibold text-white/70 transition-colors hover:bg-white/5 hover:text-white"
+                                      >
+                                        <category.icon className="h-4 w-4 shrink-0 text-accent" />
+                                        <span className="flex-1">{category.label}</span>
+                                        <span aria-hidden="true" className="text-white/30">&#8599;</span>
+                                      </a>
+                                    ) : (
+                                      <div>
+                                        <div className="flex items-center">
+                                          <Link
+                                            href={category.href}
+                                            onClick={() => setMobileOpen(false)}
+                                            className="flex flex-1 items-center gap-3 rounded-lg px-3 py-2.5 text-base font-semibold text-white/70 transition-colors hover:bg-white/5 hover:text-white"
+                                          >
+                                            <category.icon className="h-4 w-4 shrink-0 text-accent" />
+                                            {category.label}
+                                          </Link>
+                                          {category.sublinks && (
+                                            <button
+                                              type="button"
+                                              aria-expanded={mobileServiceOpen === category.label}
+                                              aria-label={`Toggle ${category.label} services`}
+                                              onClick={() =>
+                                                setMobileServiceOpen((current) =>
+                                                  current === category.label ? null : category.label,
+                                                )
+                                              }
+                                              className="rounded-md p-2 text-white/40 transition-colors hover:text-white"
+                                            >
+                                              <ChevronIcon open={mobileServiceOpen === category.label} />
+                                            </button>
+                                          )}
+                                        </div>
+                                        {category.sublinks && (
+                                          <div
+                                            className={`overflow-hidden pl-10 transition-[max-height] duration-300 ease-in-out ${
+                                              mobileServiceOpen === category.label ? "max-h-96" : "max-h-0"
+                                            }`}
+                                          >
+                                            <ul className="flex flex-col gap-1 border-l border-white/10 pb-2 pl-3">
+                                              {category.sublinks.map((sub) => (
+                                                <li key={sub.href}>
+                                                  <Link
+                                                    href={sub.href}
+                                                    onClick={() => setMobileOpen(false)}
+                                                    className="block rounded-md px-2 py-1.5 text-sm font-medium text-white/50 transition-colors hover:text-accent"
+                                                  >
+                                                    {sub.label}
+                                                  </Link>
+                                                </li>
+                                              ))}
+                                            </ul>
+                                          </div>
+                                        )}
+                                      </div>
+                                    )}
+                                  </motion.li>
+                                ))}
+                              </ul>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </>
+                    ) : item.items ? (
+                      <>
+                        <button
+                          type="button"
+                          className="flex w-full items-center justify-between py-4 text-left font-heading text-2xl font-bold text-white transition-colors hover:text-accent"
+                          aria-expanded={mobileSubOpen === item.label}
+                          onClick={() =>
+                            setMobileSubOpen((current) =>
+                              current === item.label ? null : item.label,
+                            )
+                          }
+                        >
+                          {item.label}
+                          <span className={`text-white/40 transition-transform duration-300 ${mobileSubOpen === item.label ? "rotate-45" : ""}`}>+</span>
+                        </button>
+                        <AnimatePresence>
+                          {mobileSubOpen === item.label && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <ul className="flex flex-col gap-1 pb-4 pl-2">
+                                {item.items.map((sub) => (
+                                  <li key={sub.href}>
+                                    <Link
+                                      href={sub.href}
+                                      onClick={() => setMobileOpen(false)}
+                                      className="block rounded-lg px-3 py-2.5 text-base font-semibold text-white/70 transition-colors hover:bg-white/5 hover:text-white"
+                                    >
+                                      {sub.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="block py-4 font-heading text-2xl font-bold text-white transition-colors hover:text-accent"
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </motion.li>
+                ))}
+              </ul>
+
+              {/* Bottom CTA */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: navigation.length * 0.055 + 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="px-4 pb-8 sm:px-6"
+              >
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <p className="mb-1 font-heading text-sm font-semibold uppercase tracking-widest text-accent">
+                    Ready to grow?
+                  </p>
+                  <p className="mb-4 text-base text-white/60">
+                    Book a free strategy call with our team.
+                  </p>
+                  <CTAButton href="/contact" variant="inverted" fullWidth onClick={() => setMobileOpen(false)}>
+                    Contact Us
+                  </CTAButton>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

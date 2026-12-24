@@ -10,6 +10,7 @@ import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import { InstagramFeed } from "@/components/InstagramFeed";
+import MarketingMetrics from "@/components/MarketingMetrics";
 
 export const metadata: Metadata = {
   title: "Sarvopaya | Digital Growth, Marketing & AI Automation Agency",
@@ -53,6 +54,7 @@ export default function Home() {
       <WhatWeDo />
       <WhoWeAre />
       <RetentionRing />
+      <MarketingMetrics />
       <HowItWorks />
       <Testimonials />
       <FAQ />

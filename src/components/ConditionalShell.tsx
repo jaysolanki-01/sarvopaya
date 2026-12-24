@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import BookMeeting from "./BookMeeting";
@@ -20,7 +21,18 @@ export function ConditionalShell({ children }: { children: React.ReactNode }) {
     <>
       <AnimationProviders>
         <Navbar />
-        <div className="relative z-10 flex-1 bg-background">{children}</div>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex-1 bg-background"
+          >
+            {children}
+          </motion.div>
+        </AnimatePresence>
         <Footer />
       </AnimationProviders>
       <BookMeeting />
