@@ -20,7 +20,7 @@ export function ConditionalShell({ children }: { children: React.ReactNode }) {
     <>
       <AnimationProviders>
         <Navbar />
-        <div className="relative z-10 bg-background">{children}</div>
+        <div className="relative z-10 flex-1 bg-background">{children}</div>
         <Footer />
       </AnimationProviders>
       <BookMeeting />
