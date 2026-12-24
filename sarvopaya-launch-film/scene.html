@@ -1,46 +1,46 @@
-<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1080"></canvas>
+<!DOCTYPE html><html><head><style>@font-face{font-family:'Space Grotesk';font-weight:500;src:url(fonts/space-grotesk-latin-500-normal.woff2)}@font-face{font-family:'Space Grotesk';font-weight:700;src:url(fonts/space-grotesk-latin-700-normal.woff2)}</style></head><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1080"></canvas>
 <script>
 const c=document.getElementById('c'),g=c.getContext('2d'),W=1920,H=1080,RED='#ed2830',DK='#0e0f12',DIM='#4a4d57',MID='#9aa0ad';
 const logo=new Image();logo.src='logo.png';
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-cl(x),4),eio=x=>{x=cl(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2};
-const F='Inter,"DejaVu Sans",sans-serif';
+const F='"Space Grotesk",sans-serif';
 function T(s,x,y,size,col,al='center',w=800,a=1){if(a<=0)return;g.globalAlpha=a;g.fillStyle=col;g.font=`${w} ${size}px ${F}`;g.textAlign=al;g.fillText(s,x,y);g.globalAlpha=1}
 function bg(t){g.fillStyle=DK;g.fillRect(0,0,W,H)}
 function lg(x,y,w,a){if(!logo.complete)return;const h=w*719/3564;g.globalAlpha=a;g.drawImage(logo,x-w/2,y-h/2,w,h);g.globalAlpha=1}
 // rolling word on a fixed baseline: word i is visible during [t0,t1); enters from below, exits upward (clipped)
 function roll(words,times,t,y,size,cols,x=W/2){const CY=y;g.save();g.beginPath();g.rect(0,y-size*.95,W,size*1.22);g.clip();
  words.forEach((w,i)=>{const t0=times[i],t1=times[i+1]??1e9,en=eo(seg(t,t0,t0+.45)),ex=eio(seg(t,t1-.05,t1+.4));
-  if(t<t0||t>t1+.45)return;const off=(1-en)*size*1.35-ex*size*1.2;T(w,x,CY+off,size,cols[i]||'#fff','center',800,1-ex*.0)});g.restore()}
+  if(t<t0||t>t1+.45)return;const off=(1-en)*size*1.35-ex*size*1.2;T(w,x,CY+off,size,cols[i]||'#fff','center',700,1-ex*.0)});g.restore()}
 function wipe(t,at){const p=seg(t,at,at+.5);if(p<=0||p>=1)return;const a=eio(p<.5?p*2:1),b=p<.5?0:eio((p-.5)*2);g.fillStyle=RED;g.fillRect(W*b,0,W*a-W*b,H)}
 const FR=['Ads.','Website.','SEO.','Email.','Reports.'];
 function s1(t){bg();const r=eo(seg(t,0,.7))*34;g.globalAlpha=1-eo(seg(t,.5,1.0));g.fillStyle=RED;g.beginPath();g.arc(W/2,H/2-150,r,0,7);g.fill();g.globalAlpha=1;
  roll(FR,[.35,.95,1.55,2.15,2.75],t,H/2+40,170,FR.map((_,i)=>[MID,MID,MID,MID,MID][i]));
- const sc=seg(t,2.75,3.3);if(sc>0)for(let i=0;i<5;i++){const x=W/2+(i-2)*(1-eo(sc))*220;T(FR[i],x,H/2+40+170*0+(i-2)*(1-eo(sc))*70,170*(1-sc*.2),DIM,'center',800,1-sc)}}
+ const sc=seg(t,2.75,3.3);if(sc>0)for(let i=0;i<5;i++){const x=W/2+(i-2)*(1-eo(sc))*220;T(FR[i],x,H/2+40+170*0+(i-2)*(1-eo(sc))*70,170*(1-sc*.2),DIM,'center',700,1-sc)}}
 function s2(t){bg();const a=eo(seg(t,.0,.6)),b=eo(seg(t,.35,.95));
- T('One',W/2,H/2-10-(1-a)*40,230,'#fff','center',800,a);T('system.',W/2,H/2+210-(1-b)*40,230,RED,'center',800,b);
+ T('One',W/2,H/2-10-(1-a)*40,230,'#fff','center',700,a);T('system.',W/2,H/2+210-(1-b)*40,230,RED,'center',700,b);
  lg(W/2,H-110,420,eo(seg(t,1.8,2.6)))}
 function s3(t){bg();const ws=['Paid media','Creative','Funnels','Retention'];
- const ar=[];let tot=0;g.font=`800 72px ${F}`;const wd=ws.map(w=>g.measureText(w).width),gap=110;tot=wd.reduce((a,b)=>a+b,0)+gap*3;let x=W/2-tot/2;
+ const ar=[];let tot=0;g.font=`700 72px ${F}`;const wd=ws.map(w=>g.measureText(w).width),gap=110;tot=wd.reduce((a,b)=>a+b,0)+gap*3;let x=W/2-tot/2;
  const act=Math.min(3,Math.floor(seg(t,.3,4.3)*4.0));
  ws.forEach((w,i)=>{const p=eo(seg(t,.0+i*.12,.5+i*.12)),on=t>.3+i*1&&t<.3+(i+1)*1+ (i==3?9:0);const col=on?'#fff':DIM;
-  T(w,x+wd[i]/2,H/2+20+(1-p)*40,72,col,'center',800,p);
-  if(i<3)T('\u2192',x+wd[i]+gap/2,H/2+18,64,RED,'center',800,p);
+  T(w,x+wd[i]/2,H/2+20+(1-p)*40,72,col,'center',700,p);
+  if(i<3)T('\u2192',x+wd[i]+gap/2,H/2+18,64,RED,'center',700,p);
   if(on){g.fillStyle=RED;g.fillRect(x,H/2+55,wd[i]*eo(seg(t,.3+i,.3+i+.35)),6)} x+=wd[i]+gap});
- T('CAC \u2193      LTV \u2191',W/2,H/2+250,96,RED,'center',800,eo(seg(t,3.9,4.6)))}
+ T('CAC \u2193      LTV \u2191',W/2,H/2+250,96,RED,'center',700,eo(seg(t,3.9,4.6)))}
 function s4(t){bg();const hs=['Found.','Clicked.','Converted.','Kept.'];
  T('Built to be',W/2,H/2-130,70,MID,'center',700,eo(seg(t,0,.5)));
  roll(hs,[.2,1.4,2.6,3.8],t,H/2+90,190,['#fff','#fff','#fff',RED]);
  const sv=['GEO','AEO','Meta Ads','Google Ads','CRO','Next.js','Shopify Plus','AI Automation'];g.font=`700 42px ${F}`;
  let line=sv.join('    \u00b7    ')+'    \u00b7    ';const lw=g.measureText(line).width;const off=(t*160)%lw;
  g.save();g.beginPath();g.rect(0,H-240,W,80);g.clip();T(line,-off,H-190,42,DIM,'left',700);T(line,-off+lw,H-190,42,DIM,'left',700);T(line,-off+2*lw,H-190,42,DIM,'left',700);g.restore()}
-function s5(t){bg();T('Measured in',W/2,H/2-250,90,MID,'center',700,eo(seg(t,0,.5)));T('margin.',W/2,H/2-60,200,'#fff','center',800,eo(seg(t,.2,.8)));
- ['CM1','CM2','CM3','CAC payback','LTV'].forEach((s,i)=>{const p=eo(seg(t,1+i*.3,1.5+i*.3));T(s,W/2+(i-2)*390,H/2+200+(1-p)*30,60,i<3?RED:'#fff','center',800,p)})}
+function s5(t){bg();T('Measured in',W/2,H/2-250,90,MID,'center',700,eo(seg(t,0,.5)));T('margin.',W/2,H/2-60,200,'#fff','center',700,eo(seg(t,.2,.8)));
+ ['CM1','CM2','CM3','CAC payback','LTV'].forEach((s,i)=>{const p=eo(seg(t,1+i*.3,1.5+i*.3));T(s,W/2+(i-2)*390,H/2+200+(1-p)*30,60,i<3?RED:'#fff','center',700,p)})}
 function s6(t){bg();lg(W/2,H/2-170,720,eo(seg(t,0,.7)));
- T('Let\u2019s build your growth system.',W/2,H/2+60,84,'#fff','center',800,eo(seg(t,.5,1.2)));
+ T('Let\u2019s build your growth system.',W/2,H/2+60,84,'#fff','center',700,eo(seg(t,.5,1.2)));
  T('www.sarvopaya.com    \u00b7    jay@sarvopaya.com',W/2,H/2+190,44,MID,'center',500,eo(seg(t,1.3,2)));
  const p=eo(seg(t,1.0,1.7));g.globalAlpha=p;g.fillStyle=RED;g.beginPath();g.roundRect(W/2-230,H/2+260,460,92,46);g.fill();g.globalAlpha=1;T('Book a 30-min call',W/2,H/2+320,40,'#fff','center',700,p)}
 const S=[[0,3.4,s1],[3.4,6.6,s2],[6.6,11.6,s3],[11.6,16.6,s4],[16.6,20.6,s5],[20.6,25.5,s6]];
 window.draw=function(t){g.clearRect(0,0,W,H);for(const[a,b,f]of S)if(t>=a&&t<b)f(t-a);for(const[a]of S.slice(1))wipe(t,a-.25)};
-window.ready=()=>new Promise(r=>logo.complete?r():logo.onload=r);
+window.ready=async()=>{await Promise.all([document.fonts.load('700 100px "Space Grotesk"'),document.fonts.load('500 40px "Space Grotesk"'),new Promise(r=>logo.complete?r():logo.onload=r)])};
 </script></body></html>
