@@ -6,6 +6,9 @@ import {
   AnimatePresence,
   useInView,
   useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
 } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -90,6 +93,41 @@ function CountUp({ to, duration = 1600 }: { to: number; duration?: number }) {
   const inView = useInView(ref, { once: true, margin: "-5% 0px" });
   const val = useAnimatedNumber(inView ? to : 0, duration);
   return <span ref={ref}>{Math.round(val)}</span>;
+}
+
+// Thin red scroll-progress bar pinned to top of viewport
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 32, restDelta: 0.001 });
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[9999] h-[2.5px] origin-left bg-[var(--accent)]"
+      style={{ scaleX }}
+    />
+  );
+}
+
+// Word-by-word blur-reveal for headings
+function SplitText({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+  const words = text.split(" ");
+  return (
+    <span className={className}>
+      {words.map((word, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, margin: "-8% 0px" }}
+          transition={{ duration: 0.55, delay: delay + i * 0.065, ease: EASE }}
+          className="inline-block"
+          style={{ marginRight: "0.28em" }}
+        >
+          {word}
+        </motion.span>
+      ))}
+    </span>
+  );
 }
 
 // ─── Shared UI ────────────────────────────────────────────────────────────────
@@ -2909,25 +2947,32 @@ export default function PerformanceMarketing({ t: tProp }: { t?: D2CTranslations
 }
 
 function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScroll } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const videoY = useTransform(heroScroll, [0, 1], ["0%", "28%"]);
+
   return (
     <>
+      <ScrollProgress />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* ── 01 HERO ────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-black pb-20 pt-28 sm:pb-28 sm:pt-36">
-        {/* Video background */}
+      <section ref={heroRef} className="relative overflow-hidden bg-black pb-20 pt-28 sm:pb-28 sm:pt-36">
+        {/* Video background with parallax */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 h-full w-full object-cover opacity-40"
-            src="/videos/d2c-hero.mp4"
-          />
+          <motion.div className="absolute inset-0" style={{ y: videoY }}>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover opacity-40"
+              src="/videos/d2c-hero.mp4"
+            />
+          </motion.div>
         </div>
 
         {/* Dark gradient overlay — keeps text readable */}
@@ -2938,6 +2983,22 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             background:
               "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.75) 100%)",
           }}
+        />
+
+        {/* Animated ambient orbs */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[10%] top-[20%] h-[500px] w-[500px] rounded-full"
+          style={{ background: "radial-gradient(ellipse, rgba(237,40,48,0.14) 0%, transparent 70%)", filter: "blur(40px)" }}
+          animate={{ x: [0, 30, -20, 0], y: [0, -25, 15, 0], scale: [1, 1.12, 0.94, 1] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", repeatType: "mirror" }}
+        />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[5%] bottom-[15%] h-[360px] w-[360px] rounded-full"
+          style={{ background: "radial-gradient(ellipse, rgba(237,40,48,0.08) 0%, transparent 70%)", filter: "blur(60px)" }}
+          animate={{ x: [0, -40, 20, 0], y: [0, 30, -20, 0], scale: [1, 0.9, 1.08, 1] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", repeatType: "mirror", delay: 4 }}
         />
 
         {/* Subtle grid texture on top */}
@@ -2982,12 +3043,9 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               <SectionLabel>{t.heroLabel}</SectionLabel>
             </motion.div>
 
-            <motion.h1
-              variants={item}
-              className="mt-7 font-heading text-4xl font-black leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl"
-            >
-              {t.heroH1}
-            </motion.h1>
+            <h1 className="mt-7 font-heading text-4xl font-black leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+              <SplitText text={t.heroH1} delay={0.25} />
+            </h1>
 
             {/* Animated accent underline sweep */}
             <motion.div
@@ -3316,12 +3374,9 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             className="max-w-2xl"
           >
             <SectionLabel>{t.whyLabel}</SectionLabel>
-            <motion.h2
-              variants={item}
-              className="mt-6 font-heading text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl"
-            >
-              {t.whyH2}
-            </motion.h2>
+            <h2 className="mt-6 font-heading text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl">
+              <SplitText text={t.whyH2} />
+            </h2>
             <motion.p
               variants={item}
               className="mt-5 text-lg leading-8 text-white/45"
@@ -3404,12 +3459,9 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             viewport={{ once: true, amount: 0.3 }}
           >
             <SectionLabel>{t.stackLabel}</SectionLabel>
-            <motion.h2
-              variants={item}
-              className="mt-6 font-heading text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl"
-            >
-              {t.stackH2}
-            </motion.h2>
+            <h2 className="mt-6 font-heading text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl">
+              <SplitText text={t.stackH2} />
+            </h2>
             <motion.p
               variants={item}
               className="mt-5 max-w-2xl text-lg leading-8 text-white/45"
@@ -3851,12 +3903,9 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             className="max-w-2xl"
           >
             <SectionLabel>{t.creativeLabel}</SectionLabel>
-            <motion.h2
-              variants={item}
-              className="mt-6 font-heading text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl"
-            >
-              {t.creativeH2}
-            </motion.h2>
+            <h2 className="mt-6 font-heading text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl">
+              <SplitText text={t.creativeH2} />
+            </h2>
             <motion.p
               variants={item}
               className="mt-5 text-lg leading-8 text-white/65"
