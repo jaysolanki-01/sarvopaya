@@ -17,6 +17,7 @@
     "@neondatabase/serverless": "^1.2.2",
     "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/oxide": "^4.3.3",
+    "@xyflow/react": "^13.1.0",
     "framer-motion": "^12.42.2",
     "google-auth-library": "^11.4.0",
     "gsap": "^3.12.5",

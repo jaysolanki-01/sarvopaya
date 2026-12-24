@@ -25,6 +25,7 @@ import {
 } from "@/components/icons";
 import type { D2CTranslations } from "@/lib/d2c-translations-types";
 import { enIN as enINTranslations } from "@/lib/d2c-translations-en";
+import { D2CArchitectureFlow } from "./D2CArchitectureFlow";
 
 // ─── Translation Context ───────────────────────────────────────────────────
 
@@ -3720,7 +3721,56 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
         </div>
       </section>
 
-      {/* ── 06 TOOL ECOSYSTEM (Interactive Connected Stack Explorer) ─────── */}
+      {/* ── 06 D2C ARCHITECTURE FLOW (xyflow node graph) ─────────────────── */}
+      <section className="bg-black py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            className="max-w-2xl"
+          >
+            <SectionLabel>Growth Architecture</SectionLabel>
+            <motion.h2
+              variants={item}
+              className="mt-6 font-heading text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl"
+            >
+              Every signal, channel, and decision. Connected.
+            </motion.h2>
+            <motion.p
+              variants={item}
+              className="mt-4 text-lg leading-8 text-white/42"
+            >
+              Your D2C growth engine is a closed loop. Traffic flows in, data moves through the tracking
+              stack, analytics surface the insights, and optimization reallocates the budget. Drag to explore.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 overflow-hidden rounded-2xl border border-white/[0.07]"
+            style={{ background: "rgba(255,255,255,0.015)" }}
+          >
+            <D2CArchitectureFlow />
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="mt-4 text-center text-xs text-white/22"
+          >
+            Scroll to zoom &middot; Drag to pan
+          </motion.p>
+        </div>
+      </section>
+
+      {/* ── 07 TOOL ECOSYSTEM (Interactive Connected Stack Explorer) ─────── */}
       <section className="overflow-hidden bg-black pt-10 pb-20 sm:pt-12 sm:pb-28">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <motion.div
