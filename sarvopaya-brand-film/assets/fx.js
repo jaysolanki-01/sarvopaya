@@ -12,8 +12,8 @@ const FX={W,H,u,port,PAL,COL,cl,
  rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}},
  canvas(host){const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.setAttribute('data-layout-allow-overflow','');cv.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px';host.insertBefore(cv,host.firstChild);return cv},
  rgba(hex,a){const n=parseInt(hex.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'},
- bg(g){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle=PAL.black;g.fillRect(0,0,W,H);
-  const vg=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.65);vg.addColorStop(0,'rgba(34,24,56,.5)');vg.addColorStop(1,'rgba(8,9,13,0)');g.fillStyle=vg;g.fillRect(0,0,W,H)},
+ bg(g){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#08090D';g.fillRect(0,0,W,H);
+  const vg=g.createRadialGradient(W/2,H*.46,0,W/2,H*.46,Math.max(W,H)*.7);vg.addColorStop(0,'rgba(38,39,45,.55)');vg.addColorStop(1,'rgba(8,9,13,0)');g.fillStyle=vg;g.fillRect(0,0,W,H)},
  _bl:null,
  bloom(g,cv,k=.9){if(!FX._bl){FX._bl=document.createElement('canvas');FX._bl.width=Math.round(W/4);FX._bl.height=Math.round(H/4);FX._blg=FX._bl.getContext('2d')}
   const b=FX._blg;b.globalCompositeOperation='copy';b.filter='blur(6px)';b.drawImage(cv,0,0,FX._bl.width,FX._bl.height);b.filter='none';
@@ -55,5 +55,27 @@ const FX={W,H,u,port,PAL,COL,cl,
  shade(g,from=.5,a=.78){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;const gr=g.createLinearGradient(0,H*from,0,H);gr.addColorStop(0,'rgba(8,9,13,0)');gr.addColorStop(1,'rgba(8,9,13,'+a+')');g.fillStyle=gr;g.fillRect(0,H*from,W,H*(1-from))},
  drive(tl,dur,fn){const s={t:0};fn(0);tl.fromTo(s,{t:0},{t:dur,duration:dur,ease:'none',onUpdate(){fn(s.t)}},0)}
 };
+
+// ---------- minimal-direction helpers (v2) ----------
+FX.dip=function(g,t,dur,inD,outD){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';
+ let k=0;if(inD&&t<inD)k=Math.max(k,1-FX.eio(t/inD));const o=t-(dur-outD);if(outD&&o>0)k=Math.max(k,FX.eio(o/outD));
+ if(k>0){g.globalAlpha=k;g.fillStyle='#08090D';g.fillRect(0,0,W,H);g.globalAlpha=1}};
+FX.rr=function(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+// soft light: one radial gradient, source-over, no bloom
+FX.light=function(g,x,y,r,col,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,FX.rgba(col,a));gr.addColorStop(.35,FX.rgba(col,a*.32));gr.addColorStop(1,FX.rgba(col,0));g.globalCompositeOperation='source-over';g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,6.2832);g.fill()};
+// the seven geometric "business tools": drifting alone in scene 02, aligned into one structure in scene 03
+FX.SHAPES=[{t:0,nx:-.78,ny:-.55,s:44,f:.31,ph:0,w:.10},{t:1,nx:.62,ny:-.70,s:38,f:.23,ph:2,w:-.13},{t:2,nx:-.34,ny:.62,s:52,f:.27,ph:4,w:.08},{t:3,nx:.80,ny:.18,s:46,f:.19,ph:1,w:-.07},
+ {t:4,nx:-.10,ny:-.20,s:40,f:.29,ph:5,w:.12},{t:5,nx:.30,ny:.80,s:42,f:.21,ph:3,w:-.09},{t:6,nx:-.88,ny:.20,s:48,f:.25,ph:6,w:.06}];
+FX.shapePos=function(i,t,drift=1){const h=FX.SHAPES[i],cx=W/2,cy=H*(port?.42:.44);
+ return{x:cx+h.nx*W*(port?.36:.38)+Math.sin(t*h.f+h.ph)*34*u*drift,y:cy+h.ny*H*.27+Math.cos(t*h.f*.8+h.ph*2)*26*u*drift,r:i*.7+t*h.w*drift,s:h.s*u}};
+FX.drawShape=function(g,type,x,y,s,rot,col,alpha,lw){g.save();g.translate(x,y);g.rotate(rot);g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=lw||2*u;g.lineJoin='round';g.beginPath();
+ if(type==0){g.arc(0,0,s,0,6.2832)}else if(type==1){g.rect(-s*.85,-s*.85,s*1.7,s*1.7)}else if(type==2){g.moveTo(0,-s);g.lineTo(s*.95,s*.75);g.lineTo(-s*.95,s*.75);g.closePath()}
+ else if(type==3){for(let k=0;k<6;k++){const a=k*1.0472;k?g.lineTo(Math.cos(a)*s,Math.sin(a)*s):g.moveTo(Math.cos(a)*s,Math.sin(a)*s)}g.closePath()}
+ else if(type==4){g.moveTo(-s,0);g.lineTo(s,0);g.moveTo(0,-s);g.lineTo(0,s)}else if(type==5){g.arc(0,0,s,0,6.2832);g.moveTo(s*.55,0);g.arc(0,0,s*.55,0,6.2832)}
+ else{FX.rr(g,-s*1.2,-s*.6,s*2.4,s*1.2,s*.3)}
+ g.stroke();g.restore();g.globalAlpha=1};
+FX.mix=function(a,b,k){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const m=(s)=>Math.round(((A>>s)&255)*(1-k)+((B>>s)&255)*k);return 'rgb('+m(16)+','+m(8)+','+m(0)+')'};
+// consistent typography: large, uppercase, spaced; lines[] max 2. returns element
+FX.headline=function(host,lines,o={}){return FX.text(host,lines,Object.assign({size:64},o))};
 window.FX=FX;
 })();

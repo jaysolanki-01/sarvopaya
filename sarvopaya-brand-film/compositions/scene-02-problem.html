@@ -3,30 +3,17 @@
 <div id="s2" data-composition-id="scene-02-problem">
 <script>
 (function(){
-const FX=window.FX,W=FX.W,H=FX.H,u=FX.u,PAL=FX.PAL,COL=FX.COL,eo=FX.eo,sg=FX.sg,eio=FX.eio;
+const FX=window.FX,W=FX.W,H=FX.H,u=FX.u,PAL=FX.PAL,eo=FX.eo,sg=FX.sg,eio=FX.eio,RED=PAL.red,INK='#FFFFFF';
 const host=document.getElementById('s2'),cv=FX.canvas(host),g=cv.getContext('2d');
 window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
-const R=FX.rng(777),N=30,pan=[];const TY=['bars','line','ring','dots','grid'];
-for(let i=0;i<N;i++){const z=500+R()*5200,sp=1.5;pan.push({x:(R()-.5)*(2300+z*.35),y:(R()-.5)*(1100+z*.25),z,w:170+R()*190,h:110+R()*130,ry:(R()-.5)*1.1,rx:(R()-.5)*.3,col:i%7==0?PAL.red:COL[i%5],ty:TY[i%5],ph:R()*9,dx:(R()-.5)*60,dy:(R()-.5)*40})}
-const streams=[];for(let i=0;i<46;i++)streams.push({x:(R()-.5)*3000,y:(R()-.5)*1500,z:300+R()*5200,a:R()*6.28,l:120+R()*260,col:COL[i%5]});
+// One idea: business complexity = a few unrelated shapes drifting in their own directions.
 const dur=8;
-function draw(t){FX.bg(g);g.globalCompositeOperation='lighter';
- const cz=-250+t*520+Math.pow(Math.max(0,t-6),2)*60,cam={x:Math.sin(t*.5)*160,y:Math.cos(t*.4)*70,z:cz,yaw:Math.sin(t*.35)*.09,pit:Math.sin(t*.3)*.03};
- const cv2=eo(sg(t,5.8,7.7)); // converge toward a common point
- // isolated data streams: dashed lines that go nowhere
- for(const s of streams){const p=FX.P(cam,s.x,s.y,s.z+0),q=FX.P(cam,s.x+Math.cos(s.a)*s.l,s.y+Math.sin(s.a)*s.l*.5,s.z);if(!p||!q)continue;
-  g.strokeStyle=FX.rgba(s.col,.35*(1-cv2));g.lineWidth=Math.max(1,2*p.s);g.setLineDash([14*p.s,16*p.s]);g.lineDashOffset=-t*40*p.s;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();g.setLineDash([])}
- const order=pan.map((p,i)=>i).sort((a,b)=>pan[b].z-pan[a].z);
- for(const i of order){const p=pan[i];const tz=cz+1500+(i%5)*30,k=cv2;
-  const q={x:FX.lerp(p.x+Math.sin(t*.6+p.ph)*p.dx,(i%5-2)*60,k),y:FX.lerp(p.y+Math.cos(t*.5+p.ph)*p.dy,(((i/5)|0)%3-1)*45,k),z:FX.lerp(p.z,tz+(i%3)*40,k),w:p.w,h:p.h,ry:p.ry*(1-k),rx:p.rx*(1-k)};
-  const d=q.z-cz;if(d<60)continue;const fade=Math.min(1,d/500)*(1-.0*k);
-  const r=FX.panel(g,cam,q,p.col,fade,FX.content[p.ty],t+p.ph);
-  if(r&&p.col===PAL.red||(r&&i%4==0)){const blink=Math.abs(Math.sin(t*3+p.ph));g.globalCompositeOperation='lighter';FX.glow(g,r.A.x+8*r.s,r.A.y+8*r.s,26*r.s+4,PAL.red,.9*blink*fade);g.fillStyle='rgba(255,90,90,'+(.9*blink*fade)+')';g.beginPath();g.arc(r.A.x+8*r.s,r.A.y+8*r.s,4*r.s+1,0,6.28);g.fill()}}
- // converge point glow
- FX.glow(g,W/2,H/2,(120+300*cv2)*u,PAL.red,.35*cv2);
- FX.bloom(g,cv,.8);FX.shade(g,.55,.8);FX.edge(g,t,dur,'rgba(255,170,160,1)','rgba(237,40,48,1)',.5,.35)}
-FX.text(host,['TOO MANY TOOLS.','TOO MANY DIRECTIONS.'],{id:'t2',size:54,top:H*(FX.port?.76:.77),hi:[null,PAL.red]});
-FX.drive(tl,dur,draw);FX.textAnim(tl,'t2',.9,5.3,.03);
+function draw(t){FX.bg(g);
+ for(let i=0;i<7;i++){const p=FX.shapePos(i,t),a=eo(sg(t,.5+i*.28,2.2+i*.28))*.95;
+  FX.drawShape(g,FX.SHAPES[i].t,p.x,p.y,p.s,p.r,i==4?RED:INK,i==4?Math.min(1,a*1.25):a*.8,2*u)}
+ FX.dip(g,t,dur,.6,0)}
+FX.headline(host,['TOO MANY','DIRECTIONS.'],{id:'t2',hi:[null,RED]});
+FX.drive(tl,dur,draw);FX.textAnim(tl,'t2',3.2,3.6,.045);
 window.__timelines['scene-02-problem']=tl;
 })();
 </script></div></body></html>

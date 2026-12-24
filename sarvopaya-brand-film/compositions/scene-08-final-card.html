@@ -3,25 +3,20 @@
 <div id="s8" data-composition-id="scene-08-final-card">
 <script>
 (function(){
-const FX=window.FX,W=FX.W,H=FX.H,u=FX.u,PAL=FX.PAL,COL=FX.COL,eo=FX.eo,sg=FX.sg,eio=FX.eio;
+const FX=window.FX,W=FX.W,H=FX.H,u=FX.u,PAL=FX.PAL,eo=FX.eo,sg=FX.sg,eio=FX.eio,RED=PAL.red,INK='#FFFFFF';
 const host=document.getElementById('s8'),cv=FX.canvas(host),g=cv.getContext('2d');
 window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
-const dur=4,R=FX.rng(99),cx=W/2,cy=H/2-(FX.port?80:40)*u;
+// One idea: a clean black card. The logo is exactly where scene 07 left it.
+const dur=4,cx=W/2,cy=H/2-(FX.port?80:40)*u;
 const logo=new Image();logo.src='assets/logo/sarvopaya-logo-white.png';
-const dust=[];for(let i=0;i<90;i++)dust.push({x:R()*W,y:R()*H,z:.3+R()*.9,p:R()*9});
-function draw(t){FX.bg(g);g.globalCompositeOperation='lighter';
- FX.glow(g,W*(.3+.4*(.5+.5*Math.sin(t*.7))),H*.55,W*.5,PAL.red,.09);FX.glow(g,W*(.7-.35*(.5+.5*Math.sin(t*.55+1))),H*.35,W*.42,PAL.red,.055);
- for(const d of dust){g.fillStyle='rgba(255,170,160,'+(.12+.2*Math.abs(Math.sin(t+d.p)))+')';g.fillRect((d.x+t*8*d.z)%W,(d.y-t*5*d.z+H)%H,1.6*d.z*u+.4,1.6*d.z*u+.4)}
- if(logo.complete){const w=(FX.port?880:1000)*u,h=w*719/3564;g.globalCompositeOperation='source-over';g.drawImage(logo,cx-w/2,cy-h/2,w,h)} // identical to the end of scene 07: no cut, no dip
- g.globalCompositeOperation='lighter';
- g.setTransform(1,0,0,1,0,0);FX.bloom(g,cv,.35);
- 
- g.globalCompositeOperation='source-over';g.globalAlpha=1}
-const tg=document.createElement('div');tg.id='t8a';tg.style.cssText='position:absolute;left:0;width:'+W+'px;top:'+(H*(FX.port?.56:.6))+'px;text-align:center;font:500 '+(42*u)+'px "Space Grotesk",sans-serif;letter-spacing:.06em;color:#fff';tg.innerHTML='Automate. Optimize. <span style="color:#ED2830">Growth.</span>';host.appendChild(tg);
-const ws=document.createElement('div');ws.id='t8b';ws.style.cssText='position:absolute;left:0;width:'+W+'px;top:'+(H*(FX.port?.64:.69))+'px;text-align:center;font:500 '+(30*u)+'px "Space Grotesk",sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.7)';ws.textContent='SARVOPAYA.COM';host.appendChild(ws);
+function draw(t){FX.bg(g);
+ FX.light(g,cx+Math.sin(t*.5)*40*u,H*.95,W*.5,RED,.05+.02*Math.sin(t*.7));
+ if(logo.complete){const w=(FX.port?880:1000)*u,h=w*719/3564;g.drawImage(logo,cx-w/2,cy-h/2,w,h)}}
+const tg=document.createElement('div');tg.id='t8a';tg.style.cssText='position:absolute;left:0;width:'+W+'px;top:'+(H*(FX.port?.6:.63))+'px;text-align:center;font:500 '+(44*u)+'px "Space Grotesk",sans-serif;letter-spacing:.08em;color:#fff';tg.innerHTML='Automate. Optimize. <span style="color:#ED2830">Growth.</span>';host.appendChild(tg);
+const ws=document.createElement('div');ws.id='t8b';ws.style.cssText='position:absolute;left:0;width:'+W+'px;top:'+(H*(FX.port?.68:.72))+'px;text-align:center;font:500 '+(30*u)+'px "Space Grotesk",sans-serif;letter-spacing:.24em;padding-left:.24em;color:rgba(255,255,255,.72)';ws.textContent='SARVOPAYA.COM';host.appendChild(ws);
 FX.drive(tl,dur,draw);
-tl.fromTo('#t8a',{opacity:0,y:18*u,filter:'blur(10px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.8,ease:'power3.out'},1.0);
-tl.fromTo('#t8b',{opacity:0,y:14*u},{opacity:1,y:0,duration:.7,ease:'power3.out'},1.7);
+tl.fromTo('#t8a',{opacity:0,y:14*u,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.9,ease:'power3.out'},.6);
+tl.fromTo('#t8b',{opacity:0,y:10*u},{opacity:1,y:0,duration:.8,ease:'power3.out'},1.4);
 window.__timelines['scene-08-final-card']=tl;
 })();
 </script></div></body></html>

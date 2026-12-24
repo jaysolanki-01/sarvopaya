@@ -1,8 +1,21 @@
 # Sarvopaya — "The Future Is Connected" (60 s brand film)
 
 Built with [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + GSAP, rendered with headless Chrome + FFmpeg).
-All visuals are original, code-drawn motion graphics (2D canvas with a small pseudo-3D camera). No stock footage, no AI-generated
-imagery, no text baked into images. Typography (Space Grotesk) is live text.
+**Design direction (v2 — minimal):** deep black/charcoal, white type, Sarvopaya red `#ED2830` as the only accent colour, generous negative space,
+one idea and one message per scene, slow motion, no neon/particles/dashboards. Every scene is original code-drawn motion graphics
+(canvas + GSAP). No stock footage, no AI-generated imagery, no text baked into images. Typography (Space Grotesk) is live text.
+The Sarvopaya logo is always the supplied asset, never redrawn.
+
+| Scene | Time | One idea | Message |
+|---|---|---|---|
+| 01 Awakening | 0–7 | A single red light appears and breathes | EVERYTHING IS CHANGING. |
+| 02 Problem | 7–15 | Seven unrelated shapes drift apart | TOO MANY DIRECTIONS. |
+| 03 Convergence | 15–23 | The same shapes align around one red source | ONE CONNECTED ECOSYSTEM. |
+| 04 Digital Engine | 23–32 | One glass interface, one line of data | STRATEGY. CREATIVITY. TECHNOLOGY. |
+| 05 Capabilities | 32–42 | Five single-object moments (reach rings, ascending bars, search lens, browser, connected systems) | BUILT FOR EVERY STAGE OF GROWTH. |
+| 06 Momentum | 42–49 | One red light trail travelling forward | LESS FRICTION. MORE MOMENTUM. |
+| 07 Reveal | 49–56 | The official logo revealed by one slow light pass | YOUR PARTNER IN DIGITAL GROWTH. |
+| 08 Final card | 56–60 | Clean black card | Automate. Optimize. Growth. · SARVOPAYA.COM |
 
 ## Deliverables (`output/`)
 | File | What |
@@ -11,8 +24,7 @@ imagery, no text baked into images. Typography (Space Grotesk) is live text.
 | `sarvopaya-brand-film-9x16.mp4` | 1080×1920, re-composed (not cropped) |
 | `sarvopaya-brand-film-4x5.mp4` | 1080×1350, re-composed (not cropped) |
 | `sarvopaya-website-loop.mp4` | 16 s seamless hero loop, no text/logo/audio |
-| `audio/voiceover.flac`, `music.flac`, `sfx-mix.flac`, `final-mix.wav` | Separate narration, score, SFX layer and the final mix (~-14 LUFS, peak < -1.5 dBFS) |
-| `scene-01-preview.mp4`, `silent-master.mp4` | Earlier review renders (can be deleted) |
+| `audio/voiceover.flac`, `music.flac`, `sfx-mix.flac`, `final-mix.wav` | Separate narration, score, SFX layer and the final mix (~-15 LUFS, peak ≈ -3 dBFS). The SFX layer is deliberately sparse: soft air swells at scene joins, one slow riser, a few low impacts, three soft chimes — no beeps, no whooshes, no bass drops |
 
 ## Run it
 ```bash
@@ -45,7 +57,7 @@ Scene map: 01 Awakening 0–7 · 02 Problem 7–15 · 03 Convergence 15–23 · 
   `npx hyperframes render formats/9x16 -o output/sarvopaya-brand-film-9x16.mp4 -q delivery` (same for `4x5`, `loop`).
   Scenes read the film size from `window.__FILM` and lay themselves out for portrait (content scaled to width, text lower).
 - **Voiceover** — `python3 tools/build_voiceover.py <voice>` (Kokoro; default `bm_george`, others: `bm_lewis`, `am_michael`, `am_onyx`…) rewrites `assets/voiceover/*.wav`; or drop in your own files with the same names (`vo-01.wav` … `vo-11.wav`, one sentence each; start times are in `VO` in `tools/build_audio.py`). Then `python3 tools/build_audio.py`.
-- **Music** — the score is synthesised in `tools/build_audio.py` (`music()`); to use another track, write it to `output/audio/music.flac` (60 s, 48 kHz) and remove the `music()` call in `main()`. Any replacement track needs its own commercial licence.
+- **Music** — the score (a low drone, slow pads and a few sparse bell notes; no drums) is synthesised in `tools/build_audio.py` (`music()`); to use another track, write it to `output/audio/music.flac` (60 s, 48 kHz) and remove the `music()` call in `main()`. Any replacement track needs its own commercial licence.
 - **Sound effects** — cached in `assets/audio/sfx/`; delete a file and rerun to regenerate with `earshot` (`pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`).
 
 ## Licensing of what was used
@@ -62,4 +74,4 @@ Scene map: 01 Awakening 0–7 · 02 Problem 7–15 · 03 Convergence 15–23 · 
 ## Known limitations / next steps
 - The narration is Kokoro's British male voice (`bm_george`) slowed to 0.9×; it is good but not a studio human read. For a flagship release consider re-recording or a licensed voice service and dropping the files in as above.
 - The music is an original synthesised cue — functional and on-brief, but not a composed score. A commissioned/licensed track would lift the film.
-- Visuals are 2D canvas with a pseudo-3D camera; true chrome/liquid-glass 3D (WebGL/Three.js) is the main upgrade path, especially for scenes 03, 04 and 07.
+- Visuals are deliberately flat/2D with one soft light source. The brief also mentions "clean 3D objects with realistic materials": that has *not* been built (it would need WebGL/Three.js); the glass panel in scene 04 is the only dimensional object. The logo reveal uses a light pass on the supplied asset, not a 3D sculpture.

@@ -1,66 +1,24 @@
 <!doctype html>
 <html><head><meta charset="utf-8"></head><body>
 <div id="s1" data-composition-id="scene-01-awakening">
-      <script>
-  (function(){
-    const W=FX.W,H=FX.H,u=FX.u,cx=W/2,cy=H/2-30*u;
-    const cv=FX.canvas(document.getElementById('s1')),g=cv.getContext('2d');
-    
-    const PAL=['#ED2830','#ED2830','#ED2830','#00D9FF','#8B5CF6','#00E5A8','#FF8A30','#F2C94C'];
-    // seeded PRNG: deterministic across seeks / renders
-    let sd=1234567;const R=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
-    const P=[];for(let i=0;i<260;i++){P.push({th:R()*6.2832,t0:1.0+Math.pow(R(),1.3)*3.6,v:260+R()*620,cu:(R()-.5)*1.5,c:PAL[(R()*PAL.length)|0],w:.8+R()*1.7,z:.4+R()*1.1,L:10+((R()*10)|0)})}
-    const ST=[];for(let i=0;i<150;i++)ST.push({x:R()*W,y:R()*H,z:.2+R()*.9,b:R()});
-    const SH=[];for(let i=0;i<46;i++){const a=R()*6.2832,d=120+R()*820;SH.push({x:cx+Math.cos(a)*d*u,y:cy+Math.sin(a)*d*.62*u*(FX.port?2.2:1),s:(30+R()*90)*u,r:R()*6.28,c:PAL[(R()*PAL.length)|0],o:R()})}
-    const eo=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3),sg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
-    function draw(t){
-      const push=1+0.38*eo(t/7);               // slow camera push-in
-      g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;
-      g.fillStyle='#08090D';g.fillRect(0,0,W,H);
-      const vg=g.createRadialGradient(cx,cy,0,cx,cy,1100);vg.addColorStop(0,'rgba(30,22,48,.55)');vg.addColorStop(1,'rgba(8,9,13,0)');g.fillStyle=vg;g.fillRect(0,0,W,H);
-      g.setTransform(push,0,0,push,cx-cx*push,cy-cy*push);
-      // depth dust (parallax)
-      g.globalCompositeOperation='lighter';
-      for(const s of ST){const px=(s.x-cx)*(1+t*.02*s.z)+cx,py=(s.y-cy)*(1+t*.02*s.z)+cy;g.globalAlpha=(.15+.35*Math.abs(Math.sin(t*1.3+s.b*9)))*sg(t,.6,2);g.fillStyle='#9fb4ff';g.fillRect(px,py,1.5*s.z,1.5*s.z)}
-      // core particle: pulse, then bloom
-      const beat=Math.pow(Math.max(0,Math.sin(t*Math.PI*1.6)),6);
-      const coreR=(4+beat*5)*u;
-      const appear=eo(sg(t,.15,.9));
-      const cg=g.createRadialGradient(cx,cy,0,cx,cy,coreR*14+eo(sg(t,1,4.5))*90*u);
-      cg.addColorStop(0,'rgba(255,120,110,'+(.9*appear)+')');cg.addColorStop(.25,'rgba(237,40,48,'+(.5*appear)+')');cg.addColorStop(1,'rgba(237,40,48,0)');
-      g.globalAlpha=1;g.fillStyle=cg;g.beginPath();g.arc(cx,cy,coreR*14+eo(sg(t,1,4.5))*90*u,0,6.2832);g.fill();
-      g.globalAlpha=appear;g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,coreR*.55,0,6.2832);g.fill();
-      // energy-wave rings from each heartbeat after 1.0s
-      for(let k=0;k<6;k++){const tk=1.0+k*.62,a=t-tk;if(a<0||a>3.2)continue;const r=(60+a*a*85+a*260)*u,col=PAL[(k*3)%PAL.length];
-        g.globalAlpha=Math.max(0,.55*(1-a/3.2));g.strokeStyle=col;g.lineWidth=2+ (1-a/3.2)*6;g.beginPath();g.ellipse(cx,cy,r,r*.78,0.25*k,0,6.2832);g.stroke();
-        g.globalAlpha*=.35;g.lineWidth*=4;g.stroke()}
-      // light streams: spiralling comet trails
-      for(const p of P){const a=t-p.t0;if(a<0)continue;
-        for(let j=p.L;j>=0;j--){const aa=a-j*.028;if(aa<0)continue;
-          const r=p.v*Math.pow(aa,1.12)*p.z*u,th=p.th+p.cu*aa*.9+aa*.12;
-          const x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r*.72;
-          const f=1-j/p.L,fade=Math.min(1,aa*3)*Math.max(0,1-aa/4.8);
-          g.globalAlpha=fade*f*.9;g.fillStyle=p.c;const s=p.w*(.4+f)*p.z*(1+aa*.1);g.beginPath();g.arc(x,y,s,0,6.2832);g.fill();
-          if(j==0){g.globalAlpha=fade*.25;g.beginPath();g.arc(x,y,s*3.2,0,6.2832);g.fill();g.globalAlpha=fade;g.fillStyle='#fff';g.beginPath();g.arc(x,y,s*.5,0,6.2832);g.fill()}}}
-      // fragmentation: glass shards fade in, assembling the digital environment
-      const fr=eo(sg(t,5.0,6.6));
-      if(fr>0)for(const s of SH){const dr=(1-fr)*60;g.save();g.translate(s.x+(s.x-cx)*dr*.004,s.y+(s.y-cy)*dr*.004);g.rotate(s.r+t*.08*(s.o-.5));
-        g.globalAlpha=fr*(.18+.35*s.o);g.strokeStyle=s.c;g.lineWidth=1.6;g.fillStyle=s.c;
-        g.beginPath();g.moveTo(-s.s,s.s*.6);g.lineTo(s.s*.9,-s.s*.5);g.lineTo(s.s*.2,s.s);g.closePath();g.stroke();g.globalAlpha*=.12;g.fill();g.restore()}
-      FX.bloom(g,cv,.9);
-      // flash into the next environment, then handoff
-      const fo=eo(sg(t,6.45,7));g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';const fg=g.createRadialGradient(cx,cy,0,cx,cy,W*.9);fg.addColorStop(0,'rgba(255,200,190,'+fo+')');fg.addColorStop(1,'rgba(237,40,48,'+fo*.85+')');g.fillStyle=fg;g.fillRect(0,0,W,H);
-    }
-    // text: split into letters for staggered blur-in
-    FX.text(document.getElementById('s1'),['EVERYTHING IS','CHANGING.'],{id:'s1t',size:60,top:H*(FX.port?.74:.76)});
-    window.__timelines=window.__timelines||{};
-    const tl=gsap.timeline({paused:true});
-    const state={t:0};
-    draw(0);
-    // drive the canvas from the timeline: updates on every seek AND on play
-    tl.fromTo(state,{t:0},{t:7,duration:7,ease:'none',onUpdate(){draw(state.t)}},0);
-    FX.textAnim(tl,'s1t',3.0,3.1,.04);
-    window.__timelines['scene-01-awakening']=tl;
-  })();
-  </script>
-</div></body></html>
+<script>
+(function(){
+const FX=window.FX,W=FX.W,H=FX.H,u=FX.u,PAL=FX.PAL,eo=FX.eo,sg=FX.sg,eio=FX.eio,RED=PAL.red,INK='#FFFFFF';
+const host=document.getElementById('s1'),cv=FX.canvas(host),g=cv.getContext('2d');
+window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+// One idea: a single red light appears in the dark and slowly breathes.
+const dur=7,cx=W/2,cy=H*(FX.port?.42:.44);
+function draw(t){FX.bg(g);
+ const push=1+.07*eo(t/dur);g.setTransform(push,0,0,push,cx-cx*push,cy-cy*push);
+ const a=eo(sg(t,.5,3.4)),br=1+.06*Math.sin(t*1.3),dx=Math.sin(t*.35)*6*u,dy=Math.cos(t*.3)*4*u;
+ FX.light(g,cx+dx,cy+dy,620*u*a*br,RED,.20*a);
+ FX.light(g,cx+dx,cy+dy,150*u*a*br,RED,.55*a);
+ // thin anamorphic streak, the only secondary element
+ const sw=eo(sg(t,1.6,5.0))*820*u;if(sw>1){const gr=g.createLinearGradient(cx-sw,0,cx+sw,0);gr.addColorStop(0,'rgba(237,40,48,0)');gr.addColorStop(.5,'rgba(237,40,48,'+.55*a+')');gr.addColorStop(1,'rgba(237,40,48,0)');g.fillStyle=gr;g.fillRect(cx-sw,cy+dy-1*u,sw*2,2*u)}
+ g.globalAlpha=a;g.fillStyle='#FFE9E6';g.beginPath();g.arc(cx+dx,cy+dy,4.5*u*br,0,6.2832);g.fill();g.globalAlpha=1;
+ FX.dip(g,t,dur,.5,.7)}
+FX.headline(host,['EVERYTHING IS','CHANGING.'],{id:'t1'});
+FX.drive(tl,dur,draw);FX.textAnim(tl,'t1',3.2,2.9,.05);
+window.__timelines['scene-01-awakening']=tl;
+})();
+</script></div></body></html>

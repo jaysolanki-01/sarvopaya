@@ -28,56 +28,34 @@ def place(buf,x,t0,pan=0.0,g=1.0):
     if i>=buf.shape[1]or j<=0:return
     l=g*np.cos((pan+1)*np.pi/4);r=g*np.sin((pan+1)*np.pi/4);buf[0,i:j]+=x[:j-i]*l;buf[1,i:j]+=x[:j-i]*r
 def inten(t,pts):return float(np.interp(t,[p[0] for p in pts],[p[1] for p in pts]))
-# ---------------------------------------------------------------- music
+# ---------------------------------------------------------------- music (minimal: drone, slow pads, sparse bell notes; no drums, no arps)
 def music():
-    BPM=100;beat=60/BPM;bar=4*beat
-    chords=[(110.0,[1,1.189,1.498,2]),(87.31,[1,1.26,1.498,2]),(130.81,[1,1.26,1.498,2]),(98.0,[1,1.26,1.498,2])]  # Am F C G
-    pad=np.zeros((2,N));bass=np.zeros((2,N));arp=np.zeros((2,N));drums=np.zeros((2,N));lead=np.zeros((2,N))
-    nb=int(DUR/bar)+1
-    for b in range(nb):
-        t0=b*bar;root,iv=chords[b%4] if t0<56 else (130.81,[1,1.26,1.498,2]) # resolve to C major
-        if t0>=56:root,iv=(130.81,[1,1.26,1.498,2,2.52])
-        n=sec(bar+1.2);prog=inten(t0,[(0,.35),(15,.6),(32,.8),(42,1),(56,.55)])
-        cut=inten(t0,[(0,500),(15,1100),(32,2200),(42,4200),(56,2200)])
-        p=np.zeros(n)
-        for k,m in enumerate(iv):p+=saw(root*m*(2 if k else 1),n,(-9,0,9))*(0.5 if k else .7)
-        p=lp(p,cut)*np.minimum(1,np.arange(n)/SR/.9)*np.minimum(1,(n-np.arange(n))/SR/1.1)
-        place(pad,np.stack([p,p])[0],t0,pan=-.15,g=.11*prog);place(pad,p,t0+.013,pan=.15,g=.11*prog)
-        bv=inten(t0,[(0,.35),(15,.5),(32,.7),(42,1),(56,.4)])
-        s=np.sin(2*np.pi*root/2*np.arange(sec(bar+.6))/SR)*np.minimum(1,np.arange(sec(bar+.6))/SR/.05)*np.minimum(1,(sec(bar+.6)-np.arange(sec(bar+.6)))/SR/.4)
-        place(bass,s,t0,g=.38*bv)
-        if 42<=t0<56: # driving eighth-note bass
-            for e in range(8):
-                nn=sec(beat/2);tt=np.arange(nn)/SR;x=lp(saw(root/2,nn),400)*np.exp(-tt*9);place(bass,x,t0+e*beat/2,g=.3)
-    # arpeggio 16ths from 15s (denser later), plucks
-    step=beat/4;t=15.0
-    while t<56:
-        idx=int(round((t-15)/step));b=int(t/bar);root,iv=chords[b%4];m=[1,1.26 if b%4 else 1.189,1.498,2,1.498,1.26 if b%4 else 1.189][idx%6]
-        if inten(t,[(15,0),(23,1),(56,1)])>0 and (t<32 and idx%2==0 or t>=32):
-            f=root*m*4;nn=sec(.5);tt=np.arange(nn)/SR;x=lp(saw(f,nn,(-6,6)),inten(t,[(15,1400),(32,3000),(48,5500)])+300*np.sin(t))*np.exp(-tt*7)
-            place(arp,x,t,pan=np.sin(idx*.9)*.6,g=.12*inten(t,[(15,.5),(32,.8),(42,1),(56,.5)]))
-        t+=step
-    # drums
-    t=32.0
-    while t<56:
-        nn=sec(.45);tt=np.arange(nn)/SR;f=45+90*np.exp(-tt*28);k=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*8);place(drums,k,t,g=.55*inten(t,[(32,.7),(42,1)]))
-        h=hp(rng.standard_normal(sec(.06)),7000)*np.exp(-np.arange(sec(.06))/SR*70);place(drums,h,t+beat/2,pan=.3,g=.09);place(drums,h*.6,t+beat/4,pan=-.3,g=.05);place(drums,h*.6,t+beat*.75,pan=.3,g=.05)
-        if t>=42 and int((t-42)/beat)%2==1:
-            c=lp(hp(rng.standard_normal(sec(.28)),1200),7000)*np.exp(-np.arange(sec(.28))/SR*16);place(drums,c,t,g=.22)
-        t+=beat
-    # lead (octave-up sustained melody) in climax
-    mel=[(42,659.25,2.4),(44.4,587.33,2.4),(46.8,523.25,2.4),(49.2,783.99,3.6),(52.8,659.25,3.2),(56,783.99,3.9)]
-    for t0,f,d in mel:
-        nn=sec(d+.8);x=lp(saw(f,nn,(-8,0,8)),3800)*np.minimum(1,np.arange(nn)/SR/.35)*np.minimum(1,(nn-np.arange(nn))/SR/.9);place(lead,x,t0,g=.09)
-    pads=reverb(pad,3.2,.5);ar=reverb(arp,1.8,.35);ld=reverb(lead,2.8,.45)
-    m=pads+bass+ar+drums+ld
-    # intro texture: filtered noise swell, then outro tail
-    tn=lp(rng.standard_normal((2,N)),900)*.02*np.interp(np.arange(N)/SR,[0,15,40,60],[.6,1,.7,.2])
-    m=m+tn;fade=np.minimum(1,np.arange(N)/SR/1.5)*np.minimum(1,(N-np.arange(N))/SR/2.5)
-    m=m*fade;m/=np.max(np.abs(m))*1.05;return m
-# ---------------------------------------------------------------- sfx
-SFX_REQ={"pulse":("a soft electronic pulse",None),"tick":("a soft ui tick click",None),"whoosh":("a fast whoosh swoosh",.9),"impact":("a deep cinematic impact hit",None),
- "rise":("a rising riser swell",5.0),"riser_long":("a rising riser swell",7.0),"chime":("a soft success chime",None),"metal":("a metallic bell resonance",None),"boom":("a deep bass drop boom",None),"glass":("a glass shimmer sparkle",None)}
+    t=np.arange(N)/SR;L=np.zeros((2,N))
+    swell=np.interp(t,[0,6,18,34,47,51.5,55,58,60],[.0,.35,.5,.62,.8,1.0,.7,.45,0.0])
+    drone=np.sin(2*np.pi*55*t)*.55+np.sin(2*np.pi*82.41*t)*.16+np.sin(2*np.pi*110*t)*.10
+    drone=drone*swell*.30*(1+.08*np.sin(2*np.pi*t/9))
+    L+=np.stack([drone,drone])
+    bar=9.6;ch=[(110.0,[1,1.189,1.498,2.0,2.245]),(87.31,[1,1.26,1.498,2.0,2.245]),(130.81,[1,1.26,1.498,2.0,2.245]),(98.0,[1,1.26,1.498,2.0,2.52])]
+    pad=np.zeros((2,N));k=0
+    while k*bar<60:
+        t0=k*bar;root,iv=ch[k%4];
+        if t0>=52:root,iv=(130.81,[1,1.26,1.498,2.0,2.245])
+        n=sec(bar+4.5);cut=inten(t0,[(0,420),(20,700),(40,1100),(50,1500),(58,800)]);p=np.zeros(n)
+        for j,m in enumerate(iv):p+=saw(root*m*(2 if j else 1),n,(-8,0,8))*(0.6 if j else .8)
+        p=lp(p,cut)*np.minimum(1,np.arange(n)/SR/3.0)*np.minimum(1,(n-np.arange(n))/SR/3.2)
+        g=.075*inten(t0,[(0,.5),(20,.8),(45,1.2),(56,.8)]);place(pad,p,t0,pan=-.2,g=g);place(pad,p,t0+.017,pan=.2,g=g);k+=1
+    pad=reverb(pad,4.2,.55)
+    # sparse bell notes (A minor pentatonic), a few per section, soft
+    notes=[(9.5,440),(14.2,523.25),(19.0,659.25),(25.5,587.33),(30.4,440),(36.8,659.25),(41.0,783.99),(45.2,659.25),(49.6,523.25),(54.0,659.25),(55.8,880.0),(57.6,659.25)]
+    bell=np.zeros((2,N))
+    for t0,f in notes:
+        n=sec(4.5);tt=np.arange(n)/SR;x=(np.sin(2*np.pi*f*tt)+.30*np.sin(2*np.pi*f*2.01*tt)+.10*np.sin(2*np.pi*f*3.02*tt))*np.exp(-tt*1.25)*np.minimum(1,tt/.008)
+        place(bell,x,t0,pan=.25*np.sin(t0),g=.05*inten(t0,[(0,.7),(45,1.1),(56,.9)]))
+    bell=reverb(bell,3.6,.6)
+    air=lp(rng.standard_normal((2,N)),700)*.012*np.interp(t,[0,10,45,60],[.4,1,.8,.1])
+    m=L+pad+bell+air;fade=np.minimum(1,t/3.0)*np.minimum(1,(N-np.arange(N))/SR/3.5);m=m*fade;m/=np.max(np.abs(m))*1.1;return m
+# ---------------------------------------------------------------- sfx (a handful of soft events; no beeps, no bass drops, no whoosh stacks)
+SFX_REQ={"impact":("a deep cinematic impact hit",None),"chime":("a soft success chime",None),"metal":("a metallic bell resonance",None),"boom":("a deep bass drop boom",None)}
 def gen_sfx():
     for n,(p,d) in SFX_REQ.items():
         f=A+f'sfx/{n}.wav'
@@ -85,6 +63,11 @@ def gen_sfx():
         cmd=['earshot','make',p,'-o',f]+(['--dur',str(d)] if d else [])
         try:subprocess.run(cmd,check=True,capture_output=True)
         except Exception as e:print('earshot unavailable for',n,e)
+def swell(dur,hi=1800,peak=.5):
+    n=sec(dur);x=rng.standard_normal((2,n));x=lp(hp(x,200),hi);e=np.sin(np.linspace(0,np.pi,n))**2.2;return x*e*peak
+def riser(dur):
+    n=sec(dur);tt=np.arange(n)/SR;f=np.interp(tt,[0,dur],[90,520]);ph=2*np.pi*np.cumsum(f)/SR;x=(np.sin(ph)+.3*np.sin(2*ph))*.5+lp(rng.standard_normal(n),1400)*.5
+    e=(tt/dur)**2.4*np.minimum(1,(dur-tt)/.5);return np.stack([x*e,x*e])
 def sfx_layer():
     gen_sfx();S={}
     for n in SFX_REQ:
@@ -92,23 +75,22 @@ def sfx_layer():
         if os.path.exists(f):
             x,sr=sf.read(f,always_2d=True);x=x.T
             if sr!=SR:x=signal.resample_poly(x,SR,sr,axis=1)
-            S[n]=x if x.shape[0]==2 else np.vstack([x[0],x[0]])
-    L=np.zeros((2,N));cues=[]
-    def c(n,t,g=1.0):cues.append((n,t,g))
-    c('pulse',.4,1);c('pulse',1.45,1);c('rise',.9,.9);c('whoosh',5.9,.8);c('glass',3.2,.5)
-    for t in[7.6,8.5,9.1,10.3,11.2,12.4,13.0,13.9]:c('tick',t,.8)
-    c('whoosh',14.1,.7);c('boom',15.0,1.0)
-    c('rise',13.0,.8);c('impact',18.0,1.0);c('whoosh',17.6,.7);c('glass',18.4,.6);c('whoosh',22.1,.7)
-    for k in range(18):c('tick',23.2+k*.5,.45)
-    c('boom',23.0,.9);c('whoosh',31.1,.8)
-    for i in range(5):c('whoosh',31.8+i*2,.7);c('impact',32+i*2,.7+.06*i);c('tick',33.3+i*2,.5)
-    c('whoosh',41.3,.8);c('riser_long',41.6,1.0);c('boom',42.0,.9)
-    c('impact',48.95,1.0);c('whoosh',48.5,.8)
-    c('impact',51.0,1.0);c('boom',51.0,1.0);c('metal',51.1,.9);c('glass',52.0,.6);c('chime',54.4,.7);c('whoosh',54.2,.5)
-    c('chime',56.9,.7);c('metal',56.0,.5)
-    for n,t,g in cues:
-        if n in S:place(L,S[n],t,g=.5*g)
-    L=reverb(L,1.4,.18);L/=max(1e-6,np.max(np.abs(L)))*1.05;return L
+            x=x if x.shape[0]==2 else np.vstack([x[0],x[0]]);S[n]=lp(x,2600)   # soften: no bright transients
+    L=np.zeros((2,N))
+    def put(x,t,g):place(L,x,t,g=g)
+    # scene-boundary air (very quiet): 7, 23, 32, 42, 49
+    for tb,hi in[(6.4,1400),(22.4,1500),(31.4,1500),(41.2,1700)]:put(swell(1.6,hi),tb,.30)
+    put(riser(6.6),42.2,.30)                                   # one slow riser through scene 06
+    if 'boom' in S:put(S['boom'],.9,.35)                      # the light appears
+    if 'impact' in S:put(S['impact'],18.0,.55)                # red source activates (scene 03)
+    if 'chime' in S:put(S['chime'],18.25,.30)
+    if 'impact' in S:
+        for k in range(5):put(S['impact'],33.6+k*1.7,.20)     # five soft taps, one per capability
+        put(S['impact'],51.0,.85)                              # logo reveal
+    if 'boom' in S:put(S['boom'],50.9,.55)
+    if 'metal' in S:put(S['metal'],51.2,.22)
+    if 'chime' in S:put(S['chime'],54.6,.28);put(S['chime'],57.0,.26)
+    L=reverb(L,2.0,.22);L/=max(1e-6,np.max(np.abs(L)))*1.05;return L
 # ---------------------------------------------------------------- voice
 VO=[("01",2.7),("02",5.0),("03",8.4),("04",15.2),("05",21.2),("06",32.1),("07",42.4),("08",49.7),("09",52.3),("10",55.9),("11",57.35)]
 def voice():
@@ -122,11 +104,11 @@ def main():
     save(music(),'music.wav');save(sfx_layer(),'sfx-mix.wav');save(voice(),'voiceover.wav')
     # voice chain: warmth + presence + compression; ducking of music/sfx under narration; master ~-14 LUFS
     fc=('[2:a]equalizer=f=180:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=180:makeup=3,asplit=2[vo][vsc];'
-        '[0:a]volume=0.8[m];[1:a]volume=0.75[s];[m][s]amix=inputs=2:normalize=0[bed];'
-        '[bed][vsc]sidechaincompress=threshold=0.03:ratio=7:attack=20:release=450:makeup=1[ducked];'
+        '[0:a]volume=0.9[m];[1:a]volume=0.8[s];[m][s]amix=inputs=2:normalize=0[bed];'
+        '[bed][vsc]sidechaincompress=threshold=0.02:ratio=8:attack=30:release=700:makeup=1[ducked];'
         '[ducked][vo]amix=inputs=2:normalize=0:weights=1 1.15,alimiter=limit=0.89[mix]')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i','output/audio/music.flac','-i','output/audio/sfx-mix.flac','-i','output/audio/voiceover.flac','-filter_complex',fc,'-map','[mix]','-ar',str(SR),A+'_pre.wav'],check=True)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',A+'_pre.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar',str(SR),A+'final-mix.wav'],check=True);os.remove(A+'_pre.wav')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',A+'_pre.wav','-af','loudnorm=I=-15:TP=-1.5:LRA=11','-ar',str(SR),A+'final-mix.wav'],check=True);os.remove(A+'_pre.wav')
     os.makedirs('output/audio',exist_ok=True)
     shutil.copy(A+'final-mix.wav','output/audio/final-mix.wav')
     print('audio built')
