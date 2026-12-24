@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1280" height="720"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1280,H=720,RED='#ed2830',DK='#101114';
+const logo=new Image();logo.src='logo.png';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-cl(x),3),seg=(t,a,b)=>cl((t-a)/(b-a));
+const F='Inter,"DejaVu Sans",sans-serif';
+function txt(s,x,y,size,col,al='center',w=700,a=1){g.globalAlpha=a;g.fillStyle=col;g.font=`${w} ${size}px ${F}`;g.textAlign=al;g.fillText(s,x,y);g.globalAlpha=1}
+function bg(t){g.fillStyle=DK;g.fillRect(0,0,W,H);g.strokeStyle='rgba(255,255,255,.04)';g.lineWidth=1;
+ for(let x=-(t*10%60);x<W;x+=60){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+ for(let y=0;y<H;y+=60){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
+function lg(x,y,w,a){if(!logo.complete)return;const h=w*719/3564;g.globalAlpha=a;g.drawImage(logo,x-w/2,y-h/2,w,h);g.globalAlpha=1}
+function dot(x,y,r,a=1){g.globalAlpha=a;g.fillStyle=RED;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}
+function s1(t){bg(t);const p=ease(seg(t,0,1.2));
+ g.strokeStyle=RED;g.lineWidth=4;g.beginPath();g.arc(W/2,H/2-30,60+300*(1-p),0,7*p);g.globalAlpha=1-p*.9;g.stroke();g.globalAlpha=1;
+ lg(W/2,H/2-30,620*ease(seg(t,.5,1.5))+10,ease(seg(t,.5,1.3)));
+ txt('D2C Marketing · GEO · Growth Architecture',W/2,H/2+100,28,'#c9ccd3','center',500,ease(seg(t,1.6,2.4)))}
+function s2(t){bg(t);const w=['Brands don\u2019t need','more fragments.','They need one system.'];
+ w.forEach((s,i)=>{const p=ease(seg(t,i*.6,i*.6+.7));txt(s,W/2,250+i*95-(1-p)*30,i==2?72:62,i==2?RED:'#fff','center',800,p)});
+ const bars=['Ads','Web','SEO','CRO'];if(t>2){const m=ease(seg(t,2.2,3.4));bars.forEach((b,i)=>{const x=W/2-210+i*140,y=560;g.fillStyle='#262831';g.fillRect(x-45+(1-m)*0,y,90,50);txt(b,x,y+33,22,'#aaa','center',600,m)})}}
+function s3(t){bg(t);txt('One connected growth loop',W/2,110,50,'#fff','center',800,ease(seg(t,0,.6)));
+ const n=['Paid Media','Creative','Funnels','Retention'],cx=W/2,cy=410,R=200;
+ g.strokeStyle='#33363f';g.lineWidth=3;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+ const ang=-Math.PI/2+t*1.2;dot(cx+R*Math.cos(ang),cy+R*Math.sin(ang),13);
+ n.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/2,p=ease(seg(t,.4+i*.35,1+i*.35)),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+  g.globalAlpha=p;g.fillStyle='#1c1e25';g.strokeStyle=RED;g.lineWidth=2;g.beginPath();g.roundRect(x-90,y-26,180,52,26);g.fill();g.stroke();g.globalAlpha=1;txt(s,x,y+8,24,'#fff','center',600,p)});
+ txt('CAC \u2193',cx,cy-8,38,RED,'center',800,ease(seg(t,2,2.8)));txt('LTV \u2191',cx,cy+38,38,RED,'center',800,ease(seg(t,2.3,3)))}
+function s4(t){bg(t);txt('What we do',W/2,100,50,'#fff','center',800,ease(seg(t,0,.6)));
+ const it=['D2C Marketing Strategy','GEO & AEO','Meta & Google Ads','Conversion Optimization','Next.js & Shopify Plus','AI Automation'];
+ it.forEach((s,i)=>{const col=i%3,row=(i/3|0),p=ease(seg(t,.3+i*.25,.9+i*.25)),x=170+col*350,y=200+row*190;
+  g.globalAlpha=p;g.fillStyle='#1a1c22';g.beginPath();g.roundRect(x,y+(1-p)*30,320,150,16);g.fill();g.fillStyle=RED;g.fillRect(x,y+(1-p)*30+28,6,40);g.globalAlpha=1;
+  txt('0'+(i+1),x+28,y+(1-p)*30+60,30,RED,'left',800,p);
+  const words=s.split(' & ').length>1?[s.split(' & ')[0]+' &',s.split(' & ')[1]]:s.split(' ').length>2||s.length>20?(s.split(' ').length>2?[s.split(' ').slice(0,2).join(' '),s.split(' ').slice(2).join(' ')]:s.split(' ')):[s,''];
+  txt(words[0],x+28,y+(1-p)*30+100,24,'#fff','left',700,p);txt(words[1],x+28,y+(1-p)*30+130,24,'#fff','left',700,p)})}
+function s5(t){bg(t);txt('Measured by profit, not vanity',W/2,120,52,'#fff','center',800,ease(seg(t,0,.7)));
+ const m=[['CM1','CM2','CM3'],['CAC payback','LTV','Margin']];
+ ['CM1','CM2','CM3','CAC payback','LTV'].forEach((s,i)=>{const p=ease(seg(t,.4+i*.35,1+i*.35)),x=W/2+(i-2)*220,y=H/2+Math.sin(t*2+i)*8;
+  g.globalAlpha=p;g.strokeStyle=RED;g.lineWidth=3;g.fillStyle='#1a1c22';g.beginPath();g.arc(x,y,s.length>4?95:80,0,7);g.fill();g.stroke();g.globalAlpha=1;
+  if(s==='CAC payback'){txt('CAC',x,y-2,30,'#fff','center',800,p);txt('payback',x,y+30,22,'#c9ccd3','center',600,p)}else txt(s,x,y+10,34,'#fff','center',800,p)})
+ txt('Every rupee tracked to contribution margin',W/2,600,26,'#c9ccd3','center',500,ease(seg(t,2.2,3)))}
+function s6(t){bg(t);const cx=W/2,cy=H/2+10;txt('Ahmedabad, India \u2192 the world',W/2,110,50,'#fff','center',800,ease(seg(t,0,.7)));
+ const mk=['India','United States','United Kingdom','UAE','Saudi Arabia','Australia','Canada','Singapore'];
+ dot(cx,cy,22);g.strokeStyle=RED;g.lineWidth=2;g.globalAlpha=.5*(1-(t*.8%1));g.beginPath();g.arc(cx,cy,22+(t*.8%1)*80,0,7);g.stroke();g.globalAlpha=1;
+ mk.slice(1).forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/7,p=ease(seg(t,.5+i*.3,1+i*.3)),x=cx+350*Math.cos(a)*p,y=cy+200*Math.sin(a)*p;
+  g.globalAlpha=.6*p;g.strokeStyle='#555';g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();g.globalAlpha=1;dot(x,y,9,p);txt(s,x,y-18,22,'#fff','center',600,p)});
+ txt('Ahmedabad',cx,cy+55,22,'#c9ccd3','center',600,1)}
+function s7(t){bg(t);lg(W/2,200,520,ease(seg(t,0,.7)));
+ txt('Let\u2019s build your growth system.',W/2,350,54,'#fff','center',800,ease(seg(t,.4,1.1)));
+ const p=ease(seg(t,1,1.7));g.globalAlpha=p;g.fillStyle=RED;g.beginPath();g.roundRect(W/2-190,400+(1-p)*20,380,64,32);g.fill();g.globalAlpha=1;txt('Book a 30-min call',W/2,442+(1-p)*20,28,'#fff','center',700,p);
+ txt('www.sarvopaya.com   ·   jay@sarvopaya.com',W/2,540,28,'#c9ccd3','center',500,ease(seg(t,1.5,2.2)))}
+const S=[[0,4,s1],[4,9,s2],[9,14,s3],[14,19,s4],[19,23.5,s5],[23.5,28.5,s6],[28.5,33,s7]];
+window.draw=function(T){g.clearRect(0,0,W,H);for(const[a,b,f]of S)if(T>=a&&T<b){f(T-a);const al=Math.min(a==0?1:seg(T,a,a+.35),b>=33?1:1-seg(T,b-.35,b));g.fillStyle='#000';g.globalAlpha=1-al;g.fillRect(0,0,W,H);g.globalAlpha=1}};
+window.ready=()=>new Promise(r=>logo.complete?r():logo.onload=r);
+</script></body></html>
