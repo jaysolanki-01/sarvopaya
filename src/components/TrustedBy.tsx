@@ -19,41 +19,56 @@ const logos = [
   { src: "/images/clients/shreedhar-sales.webp",      alt: "Shreedhar Sales" },
 ];
 
+const doubled = [...logos, ...logos, ...logos];
+
 export default function TrustedBy() {
   return (
-    <section className="w-full bg-neutral-50 py-10 sm:py-14 border-y border-black/10 overflow-hidden">
+    <section className="w-full bg-neutral-50 py-14 sm:py-20 border-y border-black/10 overflow-hidden">
+      <style>{`
+        @keyframes marquee-rtl {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-33.333%); }
+        }
+        .marquee-track {
+          animation: marquee-rtl 28s linear infinite;
+          will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track { animation: none; }
+        }
+      `}</style>
+
       <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        initial={{ opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center text-xs font-bold uppercase tracking-widest text-black/30 mb-10"
+        className="text-center text-xs font-bold uppercase tracking-widest text-black/30 mb-14"
       >
         Trusted by 50+ brands across India and beyond
       </motion.p>
 
       <div className="relative overflow-hidden">
-        <motion.div
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="flex items-center w-max"
-          style={{ gap: "6rem" }}
-        >
-          {[...logos, ...logos].map((logo, i) => (
+        {/* fade edges */}
+        <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r from-neutral-50 to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-neutral-50 to-transparent" />
+
+        <div className="marquee-track flex items-center" style={{ gap: "5rem", width: "max-content" }}>
+          {doubled.map((logo, i) => (
             <div
               key={`${logo.alt}-${i}`}
-              className="flex flex-shrink-0 items-center justify-center opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+              className="flex shrink-0 items-center justify-center opacity-40 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
             >
               <Image
                 src={logo.src}
                 alt={logo.alt}
-                width={220}
-                height={90}
-                className="h-14 w-auto object-contain sm:h-20"
+                width={260}
+                height={110}
+                className="h-16 w-auto object-contain sm:h-24"
               />
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
