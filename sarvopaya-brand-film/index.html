@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape" data-fps="30">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Space Grotesk';font-weight:500;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:'Space Grotesk';font-weight:700;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2)}
+:root{--ground:#08090D;--red:#ED2830;--blue:#00D9FF;--purple:#8B5CF6;--emerald:#00E5A8;--orange:#FF8A30;--gold:#F2C94C;--ink:#fff;--font-display:'Space Grotesk',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1920px;height:1080px;font-family:var(--font-display)}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+  <div class="clip" data-composition-id="scene-01-awakening" data-composition-src="compositions/scene-01-awakening.html" data-start="0" data-duration="7" data-track-index="0"></div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+window.__timelines["main"]=tl;
+tl.seek(0);
+</script>
+</body></html>
