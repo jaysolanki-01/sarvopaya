@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="s3" data-composition-id="scene-03-convergence">
+<script>
+(function(){
+const FX=window.FX,W=FX.W,H=FX.H,u=FX.u,PAL=FX.PAL,COL=FX.COL,eo=FX.eo,sg=FX.sg,eio=FX.eio;
+const host=document.getElementById('s3'),cv=FX.canvas(host),g=cv.getContext('2d');
+window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+const R=FX.rng(777),N=30,TY=['bars','line','ring','dots','grid'],pan=[];
+for(let i=0;i<N;i++){pan.push({col:i%7==0?PAL.red:COL[i%5],ty:TY[i%5],ph:R()*9,ring:i%3,a:(i/N)*6.2832*3})}
+const dur=8,CORE=3.0;
+function draw(t){FX.bg(g);
+ const k=eo(sg(t,.0,3.2));                       // panels align into the structure
+ const cam={x:Math.sin(t*.25)*300,y:-260+Math.cos(t*.3)*60,z:-1150-eo(sg(t,0,8))*350,yaw:-Math.sin(t*.25)*.2,pit:.14};
+ const rot=t*.22+(1-k)*2.5;
+ const pos=[];for(let i=0;i<N;i++){const p=pan[i],rr=[330,520,720][p.ring],ang=p.a+rot*(p.ring%2?1:-1),y=(p.ring-1)*170;
+  const sx=(i%6-2.5)*140,sy=(((i/6)|0)-2)*120,sz=500+(i%5)*90;
+  pos.push({x:FX.lerp(sx,Math.cos(ang)*rr,k),y:FX.lerp(sy,y,k),z:FX.lerp(sz,Math.sin(ang)*rr,k),ry:FX.lerp(0,-ang+1.5708,k)})}
+ g.globalCompositeOperation='lighter';
+ // core energy
+ const coreOn=eo(sg(t,CORE-.3,CORE+.9)),cp=FX.P(cam,0,0,0);
+ const pul=.75+.25*Math.sin(t*3);
+ // floor reflection grid
+ g.strokeStyle='rgba(139,92,246,.18)';g.lineWidth=1.4;for(let i=-10;i<=10;i++){const a=FX.P(cam,i*160,330,-1600),b=FX.P(cam,i*160,330,1600);if(a&&b){g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+  const c=FX.P(cam,-1600,330,i*160),d=FX.P(cam,1600,330,i*160);if(c&&d){g.beginPath();g.moveTo(c.x,c.y);g.lineTo(d.x,d.y);g.stroke()}}
+ // links: light travelling between neighbours (only once converging)
+ const lk=eo(sg(t,1.8,4.2));
+ for(let i=0;i<N;i++)for(const j of[(i+1)%N,(i+7)%N,(i+11)%N]){const A=FX.P(cam,pos[i].x,pos[i].y,pos[i].z),B=FX.P(cam,pos[j].x,pos[j].y,pos[j].z);if(!A||!B||lk<=0)continue;
+  g.strokeStyle=FX.rgba(pan[i].col,.22*lk);g.lineWidth=1.5;g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke();
+  const f=((t*.5+i*.13+j*.07)%1);g.fillStyle=FX.rgba(pan[i].col,.95*lk);g.beginPath();g.arc(FX.lerp(A.x,B.x,f),FX.lerp(A.y,B.y,f),3*A.s*2+1,0,6.28);g.fill()}
+ // spokes from core
+ if(cp&&coreOn>0)for(let i=0;i<N;i+=2){const A=FX.P(cam,pos[i].x,pos[i].y,pos[i].z);if(!A)continue;const gr=g.createLinearGradient(cp.x,cp.y,A.x,A.y);gr.addColorStop(0,'rgba(237,40,48,'+(.8*coreOn)+')');gr.addColorStop(1,FX.rgba(pan[i].col,.1*coreOn));g.strokeStyle=gr;g.lineWidth=2;g.beginPath();g.moveTo(cp.x,cp.y);g.lineTo(A.x,A.y);g.stroke()}
+ // panels (far to near)
+ const idx=[...Array(N).keys()].sort((a,b)=>{const pa=FX.P(cam,pos[a].x,pos[a].y,pos[a].z),pb=FX.P(cam,pos[b].x,pos[b].y,pos[b].z);return (pb?pb.z:0)-(pa?pa.z:0)});
+ const wave=Math.max(0,t-CORE)*900; // activation shockwave radius
+ for(const i of idx){const q=pos[i],d=Math.hypot(q.x,q.y*.5,q.z),lit=t>CORE?(.55+.45*FX.cl((wave-d)/200+1)):.5;
+  FX.panel(g,cam,{x:q.x,y:q.y,z:q.z,w:130,h:88,ry:q.ry,rx:0},pan[i].col,lit,FX.content[pan[i].ty],t+pan[i].ph)}
+ // core
+ if(cp){FX.glow(g,cp.x,cp.y,(300+40*pul)*u*coreOn,PAL.red,.42*coreOn);FX.glow(g,cp.x,cp.y,70*u*coreOn,'#ffb8ae',.55*coreOn);
+  const sw=t-CORE;if(sw>0&&sw<2.6){g.strokeStyle='rgba(255,140,120,'+(1-sw/2.6)+')';g.lineWidth=5*u;g.beginPath();g.ellipse(cp.x,cp.y,sw*620*u,sw*250*u,0,0,6.28);g.stroke()}
+  if(t<CORE+.3){g.fillStyle='#fff';g.globalAlpha=.8;g.beginPath();g.arc(cp.x,cp.y,(4+10*coreOn)*u,0,6.28);g.fill();g.globalAlpha=1}}
+ // colour reflections / iridescent sweep
+ const sx=((t*.13)%1)*(W+800)-400;const sw2=g.createLinearGradient(sx-300,0,sx+300,H);sw2.addColorStop(0,'rgba(0,217,255,0)');sw2.addColorStop(.5,'rgba(139,92,246,.07)');sw2.addColorStop(1,'rgba(0,229,168,0)');g.fillStyle=sw2;g.fillRect(0,0,W,H);
+ FX.bloom(g,cv,.6);FX.shade(g,.58,.8);FX.edge(g,t,dur,'rgba(237,40,48,1)','rgba(0,217,255,1)',.5,.3)}
+FX.text(host,['ONE ECOSYSTEM.','ENDLESS POSSIBILITIES.'],{id:'t3',size:54,top:H*(FX.port?.78:.79),hi:[null,PAL.red]});
+FX.drive(tl,dur,draw);FX.textAnim(tl,'t3',3.6,3.5,.03);
+window.__timelines['scene-03-convergence']=tl;
+})();
+</script></div></body></html>

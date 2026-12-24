@@ -1,23 +1,32 @@
 <!doctype html>
 <html lang="en" data-resolution="landscape" data-fps="30">
 <head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script>window.__FILM={W:1920,H:1080};</script>
 <script src="assets/gsap.min.js"></script>
+<script src="assets/fx.js"></script>
 <style>
 @font-face{font-family:'Space Grotesk';font-weight:500;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2)}
 @font-face{font-family:'Space Grotesk';font-weight:700;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2)}
-:root{--ground:#08090D;--red:#ED2830;--blue:#00D9FF;--purple:#8B5CF6;--emerald:#00E5A8;--orange:#FF8A30;--gold:#F2C94C;--ink:#fff;--font-display:'Space Grotesk',sans-serif}
+:root{--ground:#08090D;--red:#ED2830;--blue:#00D9FF;--purple:#8B5CF6;--emerald:#00E5A8;--orange:#FF8A30;--gold:#F2C94C;--font-display:'Space Grotesk',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
 #root{position:relative;width:1920px;height:1080px;font-family:var(--font-display)}
 </style></head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1920" data-height="1080">
-  <div class="clip" data-composition-id="scene-01-awakening" data-composition-src="compositions/scene-01-awakening.html" data-start="0" data-duration="7" data-track-index="0"></div>
+<div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+  <div class="clip" id="clip-scene-01-awakening" data-composition-id="scene-01-awakening" data-composition-src="compositions/scene-01-awakening.html" data-start="0" data-duration="7" data-track-index="0" data-width="1920" data-height="1080"></div>
+  <div class="clip" id="clip-scene-02-problem" data-composition-id="scene-02-problem" data-composition-src="compositions/scene-02-problem.html" data-start="7" data-duration="8" data-track-index="1" data-width="1920" data-height="1080"></div>
+  <div class="clip" id="clip-scene-03-convergence" data-composition-id="scene-03-convergence" data-composition-src="compositions/scene-03-convergence.html" data-start="15" data-duration="8" data-track-index="2" data-width="1920" data-height="1080"></div>
+  <div class="clip" id="clip-scene-04-digital-engine" data-composition-id="scene-04-digital-engine" data-composition-src="compositions/scene-04-digital-engine.html" data-start="23" data-duration="9" data-track-index="3" data-width="1920" data-height="1080"></div>
+  <div class="clip" id="clip-scene-05-capabilities" data-composition-id="scene-05-capabilities" data-composition-src="compositions/scene-05-capabilities.html" data-start="32" data-duration="10" data-track-index="4" data-width="1920" data-height="1080"></div>
+  <div class="clip" id="clip-scene-06-momentum" data-composition-id="scene-06-momentum" data-composition-src="compositions/scene-06-momentum.html" data-start="42" data-duration="7" data-track-index="5" data-width="1920" data-height="1080"></div>
+  <div class="clip" id="clip-scene-07-brand-reveal" data-composition-id="scene-07-brand-reveal" data-composition-src="compositions/scene-07-brand-reveal.html" data-start="49" data-duration="7" data-track-index="6" data-width="1920" data-height="1080"></div>
+  <div class="clip" id="clip-scene-08-final-card" data-composition-id="scene-08-final-card" data-composition-src="compositions/scene-08-final-card.html" data-start="56" data-duration="4" data-track-index="7" data-width="1920" data-height="1080"></div>
+  <audio id="mix" src="assets/audio/final-mix.wav" data-start="0" data-duration="60" data-track-index="20" data-volume="1"></audio>
 </div>
 <script>
 window.__timelines=window.__timelines||{};
 const tl=gsap.timeline({paused:true});
-window.__timelines["main"]=tl;
-tl.seek(0);
+window.__timelines["main"]=tl;tl.seek(0);
 </script>
 </body></html>

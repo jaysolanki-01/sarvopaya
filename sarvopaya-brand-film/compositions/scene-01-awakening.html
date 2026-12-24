@@ -1,19 +1,17 @@
 <!doctype html>
 <html><head><meta charset="utf-8"></head><body>
-<div id="s1" data-composition-id="scene-01-awakening" data-width="1920" data-height="1080">
-  <canvas id="s1c" data-layout-allow-overflow width="1920" height="1080" style="position:absolute;inset:0"></canvas>
-  <div id="s1t" style="position:absolute;left:0;right:0;top:830px;text-align:center;font:700 64px 'Space Grotesk',sans-serif;letter-spacing:.32em;color:#fff;text-transform:uppercase;white-space:nowrap"></div>
-  <script>
+<div id="s1" data-composition-id="scene-01-awakening">
+      <script>
   (function(){
-    const W=1920,H=1080,cx=W/2,cy=H/2-30;
-    const cv=document.getElementById('s1c'),g=cv.getContext('2d');
-    const bl=document.createElement('canvas');bl.width=480;bl.height=270;const bg2=bl.getContext('2d');
+    const W=FX.W,H=FX.H,u=FX.u,cx=W/2,cy=H/2-30*u;
+    const cv=FX.canvas(document.getElementById('s1')),g=cv.getContext('2d');
+    
     const PAL=['#ED2830','#ED2830','#ED2830','#00D9FF','#8B5CF6','#00E5A8','#FF8A30','#F2C94C'];
     // seeded PRNG: deterministic across seeks / renders
     let sd=1234567;const R=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
     const P=[];for(let i=0;i<260;i++){P.push({th:R()*6.2832,t0:1.0+Math.pow(R(),1.3)*3.6,v:260+R()*620,cu:(R()-.5)*1.5,c:PAL[(R()*PAL.length)|0],w:.8+R()*1.7,z:.4+R()*1.1,L:10+((R()*10)|0)})}
     const ST=[];for(let i=0;i<150;i++)ST.push({x:R()*W,y:R()*H,z:.2+R()*.9,b:R()});
-    const SH=[];for(let i=0;i<46;i++){const a=R()*6.2832,d=120+R()*820;SH.push({x:cx+Math.cos(a)*d,y:cy+Math.sin(a)*d*.62,s:30+R()*90,r:R()*6.28,c:PAL[(R()*PAL.length)|0],o:R()})}
+    const SH=[];for(let i=0;i<46;i++){const a=R()*6.2832,d=120+R()*820;SH.push({x:cx+Math.cos(a)*d*u,y:cy+Math.sin(a)*d*.62*u*(FX.port?2.2:1),s:(30+R()*90)*u,r:R()*6.28,c:PAL[(R()*PAL.length)|0],o:R()})}
     const eo=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3),sg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
     function draw(t){
       const push=1+0.38*eo(t/7);               // slow camera push-in
@@ -26,20 +24,20 @@
       for(const s of ST){const px=(s.x-cx)*(1+t*.02*s.z)+cx,py=(s.y-cy)*(1+t*.02*s.z)+cy;g.globalAlpha=(.15+.35*Math.abs(Math.sin(t*1.3+s.b*9)))*sg(t,.6,2);g.fillStyle='#9fb4ff';g.fillRect(px,py,1.5*s.z,1.5*s.z)}
       // core particle: pulse, then bloom
       const beat=Math.pow(Math.max(0,Math.sin(t*Math.PI*1.6)),6);
-      const coreR=(4+beat*5)*(1+eo(sg(t,3.5,5.5))*.0);
+      const coreR=(4+beat*5)*u;
       const appear=eo(sg(t,.15,.9));
-      const cg=g.createRadialGradient(cx,cy,0,cx,cy,coreR*14+eo(sg(t,1,4.5))*90);
+      const cg=g.createRadialGradient(cx,cy,0,cx,cy,coreR*14+eo(sg(t,1,4.5))*90*u);
       cg.addColorStop(0,'rgba(255,120,110,'+(.9*appear)+')');cg.addColorStop(.25,'rgba(237,40,48,'+(.5*appear)+')');cg.addColorStop(1,'rgba(237,40,48,0)');
-      g.globalAlpha=1;g.fillStyle=cg;g.beginPath();g.arc(cx,cy,coreR*14+eo(sg(t,1,4.5))*90,0,6.2832);g.fill();
+      g.globalAlpha=1;g.fillStyle=cg;g.beginPath();g.arc(cx,cy,coreR*14+eo(sg(t,1,4.5))*90*u,0,6.2832);g.fill();
       g.globalAlpha=appear;g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,coreR*.55,0,6.2832);g.fill();
       // energy-wave rings from each heartbeat after 1.0s
-      for(let k=0;k<6;k++){const tk=1.0+k*.62,a=t-tk;if(a<0||a>3.2)continue;const r=60+a*a*85+a*260,col=PAL[(k*3)%PAL.length];
+      for(let k=0;k<6;k++){const tk=1.0+k*.62,a=t-tk;if(a<0||a>3.2)continue;const r=(60+a*a*85+a*260)*u,col=PAL[(k*3)%PAL.length];
         g.globalAlpha=Math.max(0,.55*(1-a/3.2));g.strokeStyle=col;g.lineWidth=2+ (1-a/3.2)*6;g.beginPath();g.ellipse(cx,cy,r,r*.78,0.25*k,0,6.2832);g.stroke();
         g.globalAlpha*=.35;g.lineWidth*=4;g.stroke()}
       // light streams: spiralling comet trails
       for(const p of P){const a=t-p.t0;if(a<0)continue;
         for(let j=p.L;j>=0;j--){const aa=a-j*.028;if(aa<0)continue;
-          const r=p.v*Math.pow(aa,1.12)*p.z,th=p.th+p.cu*aa*.9+aa*.12;
+          const r=p.v*Math.pow(aa,1.12)*p.z*u,th=p.th+p.cu*aa*.9+aa*.12;
           const x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r*.72;
           const f=1-j/p.L,fade=Math.min(1,aa*3)*Math.max(0,1-aa/4.8);
           g.globalAlpha=fade*f*.9;g.fillStyle=p.c;const s=p.w*(.4+f)*p.z*(1+aa*.1);g.beginPath();g.arc(x,y,s,0,6.2832);g.fill();
@@ -49,26 +47,19 @@
       if(fr>0)for(const s of SH){const dr=(1-fr)*60;g.save();g.translate(s.x+(s.x-cx)*dr*.004,s.y+(s.y-cy)*dr*.004);g.rotate(s.r+t*.08*(s.o-.5));
         g.globalAlpha=fr*(.18+.35*s.o);g.strokeStyle=s.c;g.lineWidth=1.6;g.fillStyle=s.c;
         g.beginPath();g.moveTo(-s.s,s.s*.6);g.lineTo(s.s*.9,-s.s*.5);g.lineTo(s.s*.2,s.s);g.closePath();g.stroke();g.globalAlpha*=.12;g.fill();g.restore()}
-      // bloom pass (cheap): downscale, blur, add back
-      g.setTransform(1,0,0,1,0,0);
-      bg2.globalCompositeOperation='copy';bg2.filter='blur(6px)';bg2.drawImage(cv,0,0,480,270);bg2.filter='none';
-      g.globalCompositeOperation='lighter';g.globalAlpha=.9;g.drawImage(bl,0,0,W,H);g.globalAlpha=.5;g.drawImage(bl,-40,-22,W+80,H+44);
-      // end-of-scene flash into the next environment
-      const fl=eo(sg(t,6.55,6.95));g.globalCompositeOperation='source-over';g.globalAlpha=fl*.0;
-      // fade out to black for scene handoff
-      g.globalAlpha=sg(t,6.75,7)*1;g.fillStyle='#08090D';g.fillRect(0,0,W,H);g.globalAlpha=1;
+      FX.bloom(g,cv,.9);
+      // flash into the next environment, then handoff
+      const fo=eo(sg(t,6.45,7));g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';const fg=g.createRadialGradient(cx,cy,0,cx,cy,W*.9);fg.addColorStop(0,'rgba(255,200,190,'+fo+')');fg.addColorStop(1,'rgba(237,40,48,'+fo*.85+')');g.fillStyle=fg;g.fillRect(0,0,W,H);
     }
     // text: split into letters for staggered blur-in
-    const el=document.getElementById('s1t');
-    el.innerHTML='EVERYTHING IS CHANGING.'.split('').map(c=>'<span class="l" style="display:inline-block;white-space:pre">'+c+'</span>').join('');
+    FX.text(document.getElementById('s1'),['EVERYTHING IS','CHANGING.'],{id:'s1t',size:60,top:H*(FX.port?.74:.76)});
     window.__timelines=window.__timelines||{};
     const tl=gsap.timeline({paused:true});
     const state={t:0};
     draw(0);
     // drive the canvas from the timeline: updates on every seek AND on play
     tl.fromTo(state,{t:0},{t:7,duration:7,ease:'none',onUpdate(){draw(state.t)}},0);
-    tl.fromTo('#s1t .l',{opacity:0,y:26,filter:'blur(14px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.9,ease:'power3.out',stagger:.045},3.0);
-    tl.to('#s1t',{opacity:0,filter:'blur(10px)',duration:.6,ease:'power2.in'},6.1);
+    FX.textAnim(tl,'s1t',3.0,3.1,.04);
     window.__timelines['scene-01-awakening']=tl;
   })();
   </script>

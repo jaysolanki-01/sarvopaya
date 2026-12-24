@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="wl" data-composition-id="website-loop">
+<script>
+(function(){
+const FX=window.FX,W=FX.W,H=FX.H,u=FX.u,PAL=FX.PAL,COL=FX.COL;
+const host=document.getElementById('wl'),cv=FX.canvas(host),g=cv.getContext('2d');
+window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+const T=16,TAU=6.2832,R=FX.rng(5150);
+// every motion below is a function of (t/T) with integer cycle counts, so frame T == frame 0 (seamless loop)
+const rib=[];for(let i=0;i<16;i++)rib.push({y:H*(.12+.76*R()),a:60+R()*110,k1:1+((R()*2)|0),k2:2+((R()*3)|0),p1:R()*TAU,p2:R()*TAU,c:i%4==0?PAL.red:COL[i%5],w:1.5+R()*3});
+const orbs=[];for(let i=0;i<7;i++)orbs.push({cx:W*(.12+.76*R()),cy:H*(.22+.56*R()),rx:70+R()*160,ry:40+R()*110,k:1+(i%2),ph:R()*TAU,r:(40+R()*70)*u*(i==2?1.7:1),c:i==3?PAL.red:COL[i%5]});
+const dust=[];for(let i=0;i<150;i++)dust.push({x:R()*W,y:R()*H,nx:1+((R()*2)|0),ny:(R()<.5?-1:1)*((R()*2)|0),z:.3+R()*1.2,c:i%7==0?PAL.red:'#ffffff'});
+function draw(t){const ph=t/T*TAU;FX.bg(g);g.globalCompositeOperation='lighter';
+ // subtle red brand illumination, breathing twice per loop
+ FX.glow(g,W*.82,H*.88,W*.55,PAL.red,.22+.08*Math.sin(ph*2));FX.glow(g,W*.1,H*.1,W*.4,PAL.purple,.13+.04*Math.sin(ph+1));FX.glow(g,W*.5,H*.5,W*.3,PAL.blue,.05+.03*Math.sin(ph*3));
+ // flowing energy ribbons
+ for(const r of rib){g.strokeStyle=FX.rgba(r.c,.5);g.lineWidth=r.w*u;g.beginPath();for(let x=-20;x<=W+20;x+=24){const y=r.y+Math.sin(x*.0032*r.k2+ph*r.k1+r.p1)*r.a*u+Math.sin(x*.0071+ph*(r.k1+1)+r.p2)*r.a*.35*u;x<0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+  g.strokeStyle=FX.rgba(r.c,.12);g.lineWidth=r.w*u*7;g.stroke()}
+ // liquid-glass orbs + connecting structure
+ const pos=orbs.map(o=>({x:o.cx+Math.cos(ph*o.k+o.ph)*o.rx*u,y:o.cy+Math.sin(ph*o.k+o.ph)*o.ry*u,o}));
+ for(let i=0;i<pos.length;i++)for(let j=i+1;j<pos.length;j++){const a=pos[i],b=pos[j],d=Math.hypot(a.x-b.x,a.y-b.y),mx=520*u;if(d<mx){const al=(1-d/mx);g.strokeStyle=FX.rgba(a.o.c,.4*al);g.lineWidth=1.6*u;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();const f=((t/T)*2+i*.21+j*.13)%1;g.fillStyle=FX.rgba(b.o.c,.95*al);g.beginPath();g.arc(FX.lerp(a.x,b.x,f),FX.lerp(a.y,b.y,f),3*u,0,TAU);g.fill()}}
+ for(const p of pos){const o=p.o,r=o.r;g.globalCompositeOperation='lighter';FX.glow(g,p.x,p.y,r*2.2,o.c,.22);
+  const gr=g.createRadialGradient(p.x-r*.35,p.y-r*.4,r*.05,p.x,p.y,r);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.35,FX.rgba(o.c,.22));gr.addColorStop(1,FX.rgba(o.c,.05));g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,TAU);g.fill();
+  g.strokeStyle=FX.rgba(o.c,.7);g.lineWidth=2*u;g.beginPath();g.arc(p.x,p.y,r,0,TAU);g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2.5*u;g.beginPath();g.arc(p.x,p.y,r*.82,3.6,4.6);g.stroke()}
+ // drifting particles (wrap-around, integer cycles per loop)
+ for(const d of dust){const x=((d.x+W*d.nx*t/T*d.z*0+ (d.nx*W*(t/T)))%W+W)%W,y=((d.y+d.ny*H*(t/T))%H+H)%H;g.fillStyle=d.c==='#ffffff'?'rgba(190,210,255,'+(.2+.3*Math.abs(Math.sin(ph*2+d.x)))+')':'rgba(237,40,48,.6)';const s=(1+d.z*1.5)*u;g.fillRect(x,y,s,s)}
+ FX.bloom(g,cv,.8)}
+FX.drive(tl,T,draw);
+window.__timelines['website-loop']=tl;
+})();
+</script></div></body></html>
