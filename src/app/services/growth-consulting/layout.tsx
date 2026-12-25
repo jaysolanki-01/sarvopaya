@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "business growth advisor",
   ],
   alternates: {
-    canonical: "/services/growth-consulting",
+    canonical: "https://www.sarvopaya.com/services/growth-consulting",
     languages: {
       "en": "https://www.sarvopaya.com/services/growth-consulting",
       "x-default": "https://www.sarvopaya.com/services/growth-consulting",
@@ -23,12 +23,30 @@ export const metadata: Metadata = {
     title: "Growth Consulting Agency | GTM Strategy | Sarvopaya",
     description:
       "Go-to-market strategy, digital audits and ongoing growth advisory for brands that want to scale with clarity.",
-    url: "/services/growth-consulting",
+    url: "https://www.sarvopaya.com/services/growth-consulting",
+    siteName: "Sarvopaya",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "https://www.sarvopaya.com/images/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Growth Consulting Agency | Sarvopaya",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Growth Consulting Agency | GTM Strategy | Sarvopaya",
+    description:
+      "Go-to-market strategy, digital audits and ongoing growth advisory for brands that want to scale with clarity.",
+    images: ["https://www.sarvopaya.com/images/og-image.webp"],
   },
 };
 
 export default function GrowthConsultingLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return children;
+  return <>{children}</>;
 }

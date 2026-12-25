@@ -67,13 +67,16 @@ const staticRoutes: {
   { path: "/services/branding-design",            changeFrequency: "monthly", priority: 0.8 },
 ];
 
+// Date of last significant site-wide update — bump when making major content changes
+const STATIC_PAGES_UPDATED = new Date("2026-12-25");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   // Static pages
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map(({ path, changeFrequency, priority }) => ({
     url: `${BASE}${path}`,
-    lastModified: now,
+    lastModified: STATIC_PAGES_UPDATED,
     changeFrequency,
     priority,
   }));

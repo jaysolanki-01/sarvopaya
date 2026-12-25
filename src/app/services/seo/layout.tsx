@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     description:
       "SEO, AEO, and GEO services that improve your visibility across Google, AI Search, and every modern discovery surface.",
     url: "https://www.sarvopaya.com/services/seo",
+    siteName: "Sarvopaya",
+    locale: "en_IN",
+    type: "website",
     images: [
       {
         url: "https://www.sarvopaya.com/images/seo-og.webp",

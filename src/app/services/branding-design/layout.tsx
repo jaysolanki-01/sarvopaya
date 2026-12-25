@@ -3,23 +3,33 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Branding & Design Services | Sarvopaya",
   description:
-    "Strategic brand identity design for D2C brands and growth-stage companies. Visual systems, logo design, brand guidelines, and packaging that command premium positioning.",
+    "Strategic brand identity for D2C and growth-stage companies. Visual systems, logo design, brand guidelines, and packaging that command premium positioning.",
   alternates: {
-    canonical: "/services/branding-design",
+    canonical: "https://www.sarvopaya.com/services/branding-design",
   },
   openGraph: {
     title: "Branding & Design Services | Sarvopaya",
     description:
       "Strategic brand identity, visual systems, and design craft that build premium positioning for scaling brands. From logo to full brand architecture.",
-    url: "/services/branding-design",
+    url: "https://www.sarvopaya.com/services/branding-design",
     type: "website",
     siteName: "Sarvopaya",
+    locale: "en_IN",
+    images: [
+      {
+        url: "https://www.sarvopaya.com/images/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Branding & Design Services | Sarvopaya",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Branding & Design Services | Sarvopaya",
     description:
       "Strategic brand identity, visual systems, and design craft that build premium positioning for scaling brands.",
+    images: ["https://www.sarvopaya.com/images/og-image.webp"],
   },
 };
 
