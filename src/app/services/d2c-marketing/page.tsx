@@ -1551,6 +1551,42 @@ const faqs = [
     q: "How does GA4 fit into performance marketing?",
     a: "GA4 provides session-level analytics, funnel data, audience behaviour and ecommerce event tracking. It complements platform-reported data from Meta and Google Ads by giving a more complete view of the customer journey. GA4 uses a different attribution model than ad platforms, so numbers will often differ both views are useful for decision-making.",
   },
+  {
+    q: "What is LTV (Lifetime Value) and why do D2C brands obsess over it?",
+    a: "LTV (Lifetime Value) is the total net revenue a customer generates across all purchases over their relationship with your brand. It is the single most important variable in D2C unit economics because it determines how much you can afford to pay to acquire a customer. A brand with a 12-month LTV of ₹3,000 and a 60% gross margin can sustain a much higher CAC than one with a ₹900 LTV. Without knowing your LTV, every CAC and ROAS target is a guess.",
+  },
+  {
+    q: "What is contribution margin and how is it different from ROAS?",
+    a: "Contribution margin (CM) is revenue minus the variable costs directly tied to fulfilling an order: COGS, shipping, payment processing, returns and ad spend. It tells you how much each order actually contributes to covering fixed costs and generating profit. ROAS ignores your margins entirely. A brand with 70% gross margin and 4× ROAS can be far more profitable than one with 25% gross margin and 6× ROAS. We build CM dashboards so you optimise for real profitability, not vanity platform metrics.",
+  },
+  {
+    q: "What is creative testing in D2C performance marketing?",
+    a: "Creative testing is a structured process of producing, launching and measuring multiple ad variations to identify which hooks, formats, angles and offers drive the lowest CAC at scale. A healthy creative testing engine produces 15-30 new assets per month across static images, short-form video and UGC. Each asset isolates one variable — hook, visual, offer, social proof — so you learn what moves performance, not just what happened to perform. Without systematic creative testing, D2C ad accounts plateau.",
+  },
+  {
+    q: "What is UGC (User-Generated Content) and how does it work in D2C ads?",
+    a: "UGC refers to ad creative that looks and feels like organic content from real customers: unboxing videos, before-and-after clips, raw reviews, demo walkthroughs filmed on a phone. UGC ads typically outperform polished brand creative because they appear native in social feeds and carry implicit social proof. For D2C brands, UGC is usually the highest-volume creative format in a testing engine, sourced from existing customers, micro-creators or creator marketplaces.",
+  },
+  {
+    q: "What is creative fatigue and how do you combat it?",
+    a: "Creative fatigue occurs when an ad creative is served to the same audience enough times that click-through rates drop and CPMs rise because Meta's algorithm must reach lower-intent users. It is not a sign that your offer is bad; it means your audience has exhausted that specific creative. The fix is a continuous creative testing system that retires fatigued assets and rotates in fresh variations weekly. Brands with slow creative production cycles hit a ceiling; brands with high creative velocity scale further.",
+  },
+  {
+    q: "What is a D2C customer retention strategy?",
+    a: "A D2C customer retention strategy is a system of post-purchase touchpoints designed to generate repeat purchases at zero additional paid CAC. This typically includes a welcome and onboarding flow, product education sequences, replenishment reminders, loyalty and referral programmes, and win-back campaigns for lapsed buyers. Because repeat customers carry no acquisition cost, their contribution margin is dramatically higher than first-time buyers. Retention is where most D2C brands find their highest-leverage growth lever once acquisition is working.",
+  },
+  {
+    q: "Does email and WhatsApp marketing matter for D2C brands in India?",
+    a: "Yes, and in India specifically, WhatsApp outperforms email for open rates and conversion by a wide margin. WhatsApp Business API allows D2C brands to send transactional messages, abandoned cart reminders, back-in-stock alerts and loyalty offers at scale with open rates of 80-90%. Email remains essential for longer content, promotions and segmented lifecycle flows. Together they form the retention backbone that generates repeat revenue at negligible incremental cost.",
+  },
+  {
+    q: "When should a D2C brand hire a marketing agency vs build in-house?",
+    a: "Hire an agency when: (1) you need to move faster than you can hire and train, (2) you lack specialist skills in tracking, creative production or media buying, or (3) your in-house team is generalist and you need depth in performance systems. Build in-house when: you have consistent high-volume creative needs that justify a full creative team, or when institutional knowledge retention is critical to your model. Many brands run a hybrid: an agency manages paid media and tracking while an in-house team handles brand, content and community.",
+  },
+  {
+    q: "How do you scale D2C ad spend without killing ROAS?",
+    a: "ROAS compression when scaling spend is normal and expected; the key is managing the rate of compression against your contribution margin target. Practical levers: (1) expand audiences before increasing budgets — new audiences reset the learning curve at a lower CPM; (2) increase creative velocity so the algorithm has fresh assets to test at higher spend; (3) open new channels (YouTube, Google Shopping) to absorb budget at different CACs; (4) shift your optimisation target from ROAS to MER and CM, which give you more headroom. Brands that treat a fixed ROAS target as sacred often never scale.",
+  },
 ];
 
 function FAQAccordion() {
@@ -1880,7 +1916,7 @@ const jsonLd = {
         {
           "@type": "SiteNavigationElement",
           name: "D2C Marketing FAQs",
-          description: "Answers to questions on ROAS, CAC, CAPI, attribution, and budgets.",
+          description: "Answers to questions on ROAS, CAC, LTV, contribution margin, creative testing, UGC, retention, CAPI, attribution, and budgets.",
           url: "https://www.sarvopaya.com/services/d2c-marketing#faqs",
         },
         {
