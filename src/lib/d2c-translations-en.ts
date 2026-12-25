@@ -78,7 +78,7 @@ export const enIN: D2CTranslations = {
   ],
 
   stackLabel: "The System",
-  stackH2: "The Performance Stack",
+  stackH2: "The D2C Performance Marketing Stack",
   stackBody: "Five phases. One system. Built in sequence, because the order matters.",
   stackPhases: [
     {
@@ -304,7 +304,7 @@ export const enIN: D2CTranslations = {
   ],
 
   testingLabel: "Creative Testing",
-  testingH2: "Test. Learn. Iterate. Don't Guess.",
+  testingH2: "D2C Creative Testing: Test, Learn, Scale.",
   testingBody:
     "We run structured creative tests at the ad level not the campaign level to isolate variables and understand what drives performance improvements.",
   testingColA: "Variable",
@@ -366,7 +366,7 @@ export const enIN: D2CTranslations = {
     "Platform-reported ROAS tells you what a platform attributed to itself. It doesn't tell you what your business actually made. MER, contribution margin, and LTV tell you that. We work with brands to build measurement frameworks that go beyond the dashboard.",
 
   retentionLabel: "Customer Retention & LTV",
-  retentionH2: "The Second Order Is Where Profit Begins.",
+  retentionH2: "Customer Retention Is Where D2C Profit Begins.",
   retentionBody:
     "Cold ad auctions on Meta and Google grow more expensive every quarter. If your D2C brand relies solely on first-purchase margin, rising Customer Acquisition Costs (CAC) will inevitably compress your EBITDA. True scale happens when repeat purchases compound at ₹0 incremental ad spend.",
   retentionStats: [
@@ -487,7 +487,7 @@ export const enIN: D2CTranslations = {
   ],
 
   scopeLabel: "Scope of Work",
-  scopeH2: "What We Take Off Your Plate",
+  scopeH2: "What Our D2C Marketing Agency Manages for You",
   scopeCategories: [
     {
       label: "Tracking & Measurement",
