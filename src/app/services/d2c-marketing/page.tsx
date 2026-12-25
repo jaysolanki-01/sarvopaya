@@ -1676,11 +1676,13 @@ const jsonLd = {
       },
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: "https://www.sarvopaya.com/images/Main_icon.png",
+        url: "https://www.sarvopaya.com/images/d2c-marketing-og.webp",
+        width: 1200,
+        height: 630,
       },
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: ["#speakable-summary", "#speakable-definition"],
+        cssSelector: ["h1", "h2", "#speakable-summary", "#speakable-definition"],
       },
       significantLink: [
         "https://www.sarvopaya.com/customer-retention-d2c-marketing-guide",

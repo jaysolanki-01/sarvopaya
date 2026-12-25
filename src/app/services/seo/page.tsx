@@ -774,6 +774,32 @@ export default function SeoPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://www.sarvopaya.com/services/seo#webpage",
+            url: "https://www.sarvopaya.com/services/seo",
+            name: "SEO, AEO & GEO Agency India | Sarvopaya",
+            description: "SEO, AEO, and GEO services that improve visibility across Google and AI Search. Technical SEO, content strategy, and topical authority by Sarvopaya.",
+            isPartOf: { "@id": "https://www.sarvopaya.com/#website" },
+            about: { "@id": "https://www.sarvopaya.com/#organization" },
+            inLanguage: "en",
+            speakable: {
+              "@type": "SpeakableSpecification",
+              cssSelector: ["h1", "h2"],
+            },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: "https://www.sarvopaya.com/images/seo-og.webp",
+              width: 1200,
+              height: 630,
+            },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
             "@type": "Service",
             name: "SEO Services",
             provider: { "@type": "Organization", "@id": "https://www.sarvopaya.com/#organization" },

@@ -152,11 +152,47 @@ const organizationSchema = {
     { "@type": "Country", name: "Canada" },
     { "@type": "Country", name: "Singapore" },
   ],
+  foundingDate: "2022",
+  slogan: "Make the Audience Move.",
+  hasMap: "https://maps.google.com/?q=23.0009,72.5169",
+  knowsAbout: [
+    "D2C marketing",
+    "performance marketing",
+    "search engine optimisation",
+    "AI answer engine optimisation",
+    "AI automation",
+    "n8n workflow automation",
+    "ecommerce growth",
+    "conversion rate optimisation",
+    "Meta Ads",
+    "Google Ads",
+    "server-side tracking",
+    "first-party data strategy",
+    "brand identity design",
+    "growth strategy consulting",
+  ],
+  potentialAction: {
+    "@type": "ReserveAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: "https://www.sarvopaya.com/contact",
+      inLanguage: "en",
+      actionPlatform: [
+        "https://schema.org/DesktopWebPlatform",
+        "https://schema.org/MobileWebPlatform",
+      ],
+    },
+    result: {
+      "@type": "Reservation",
+      name: "Book a Free Strategy Call",
+    },
+  },
   sameAs: [
     "https://www.linkedin.com/company/sarvopaya/",
     "https://www.instagram.com/sarvopaya/",
     "https://www.facebook.com/profile.php?id=61590305765567",
     "https://www.reddit.com/user/sarvopaya/",
+    "https://x.com/sarvopaya",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -183,6 +219,12 @@ const websiteSchema = {
   ],
   url: "https://www.sarvopaya.com/",
   inLanguage: "en",
+  publisher: { "@id": "https://www.sarvopaya.com/#organization" },
+  sameAs: [
+    "https://www.linkedin.com/company/sarvopaya/",
+    "https://www.instagram.com/sarvopaya/",
+    "https://x.com/sarvopaya",
+  ],
 };
 
 export default function RootLayout({

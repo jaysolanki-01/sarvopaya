@@ -56,6 +56,20 @@ const webPageSchema = {
   isPartOf: { "@id": "https://www.sarvopaya.com/#website" },
   about: { "@id": "https://www.sarvopaya.com/#organization" },
   inLanguage: "en",
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: "https://www.sarvopaya.com/images/og-image.webp",
+    width: 1200,
+    height: 630,
+  },
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", ".hero-headline", ".speakable-summary"],
+  },
+  potentialAction: {
+    "@type": "ReadAction",
+    target: "https://www.sarvopaya.com/",
+  },
   breadcrumb: {
     "@type": "BreadcrumbList",
     itemListElement: [
