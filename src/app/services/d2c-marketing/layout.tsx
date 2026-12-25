@@ -3,7 +3,7 @@ import React from "react";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "D2c marketing Agency| Get 10X Blended ROAS",
+    absolute: "D2C Marketing Agency | Get 10X Blended ROAS | Sarvopaya",
   },
   description:
     "D2C marketing agency in India. Full-funnel performance marketing, server-side tracking, creative testing & customer retention for D2C brands.",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Sarvopaya",
-    title: "D2C Marketing Agency India | Performance Marketing Systems",
+    title: "D2C Marketing Agency | Get 10X Blended ROAS | Sarvopaya",
     description:
       "Full-funnel D2C marketing agency in India. Server-side tracking, creative testing, media buying, customer retention and measurable net revenue.",
     url: "https://www.sarvopaya.com/services/d2c-marketing",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "D2C Marketing Agency India | Performance Marketing Systems",
+    title: "D2C Marketing Agency | Get 10X Blended ROAS | Sarvopaya",
     description:
       "Full-funnel D2C marketing agency in India. Server-side tracking, creative testing, media buying, customer retention and measurable net revenue.",
     images: ["https://www.sarvopaya.com/images/d2c-marketing-og.webp"],
