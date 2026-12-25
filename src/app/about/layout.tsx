@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "Sarvopaya is a creative media, technology and AI company from Ahmedabad, India. One integrated team. Three disciplines. Complete digital solutions for ambitious brands.",
   alternates: {
-    canonical: "/about",
+    canonical: "https://www.sarvopaya.com/about",
     languages: {
       "en": "https://www.sarvopaya.com/about",
       "x-default": "https://www.sarvopaya.com/about",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "About Sarvopaya | Creative Media, Technology & AI",
     description:
       "Built for brands that refuse to stand still. Sarvopaya combines creative media, technology and AI into one complete growth system.",
-    url: "/about",
+    url: "https://www.sarvopaya.com/about",
   },
 };
 

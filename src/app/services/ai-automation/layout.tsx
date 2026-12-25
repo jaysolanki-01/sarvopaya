@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "AI automation company India",
   ],
   alternates: {
-    canonical: "/services/ai-automation",
+    canonical: "https://www.sarvopaya.com/services/ai-automation",
     languages: {
       "en": "https://www.sarvopaya.com/services/ai-automation",
       "x-default": "https://www.sarvopaya.com/services/ai-automation",
@@ -25,12 +25,12 @@ export const metadata: Metadata = {
     title: "AI Automation Agency | AI Workflow & n8n Automation | Sarvopaya",
     description:
       "Build AI-powered automation that removes manual work from marketing, sales, operations and support. Sarvopaya designs and deploys custom AI workflows for businesses of all sizes.",
-    url: "/services/ai-automation",
+    url: "https://www.sarvopaya.com/services/ai-automation",
   },
 };
 
 export default function AIAutomationLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return children;
+  return <>{children}</>;
 }
