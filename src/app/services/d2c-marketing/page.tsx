@@ -284,7 +284,7 @@ function IcLookerStudio() {
 function IcMetaPNG() {
   return (
     <span className="flex h-4 w-4 items-center justify-center overflow-hidden rounded-[3px] bg-white">
-      <Image src="/images/logos/meta.png" alt="" width={12} height={12} className="h-3 w-3 object-contain" />
+      <Image src="/images/logos/meta.png" alt="Meta logo" width={12} height={12} className="h-3 w-3 object-contain" />
     </span>
   );
 }
@@ -292,7 +292,7 @@ function IcMetaPNG() {
 function IcGoogleAds() {
   return (
     <span className="flex h-4 w-4 items-center justify-center overflow-hidden rounded-[3px] bg-white">
-      <Image src="/images/logos/google-ads.webp" alt="" width={12} height={12} className="h-3 w-3 object-contain" />
+      <Image src="/images/logos/google-ads.webp" alt="Google Ads logo" width={12} height={12} className="h-3 w-3 object-contain" />
     </span>
   );
 }
@@ -300,7 +300,7 @@ function IcGoogleAds() {
 function IcGoogleAnalytics() {
   return (
     <span className="flex h-4 w-4 items-center justify-center overflow-hidden rounded-[3px] bg-white">
-      <Image src="/images/logos/google-analytics.webp" alt="" width={12} height={12} className="h-3 w-3 object-contain" />
+      <Image src="/images/logos/google-analytics.webp" alt="Google Analytics logo" width={12} height={12} className="h-3 w-3 object-contain" />
     </span>
   );
 }
@@ -308,7 +308,7 @@ function IcGoogleAnalytics() {
 function IcClarity() {
   return (
     <span className="flex h-4 w-4 items-center justify-center overflow-hidden rounded-[3px] bg-white">
-      <Image src="/images/logos/clarity.png" alt="" width={12} height={12} className="h-3 w-3 object-contain" />
+      <Image src="/images/logos/clarity.png" alt="Microsoft Clarity logo" width={12} height={12} className="h-3 w-3 object-contain" />
     </span>
   );
 }
@@ -316,7 +316,7 @@ function IcClarity() {
 function IcMerchantCenter() {
   return (
     <span className="flex h-4 w-4 items-center justify-center overflow-hidden rounded-[3px] bg-white">
-      <Image src="/images/logos/merchant-center.png" alt="" width={12} height={12} className="h-3 w-3 object-contain" />
+      <Image src="/images/logos/merchant-center.png" alt="Google Merchant Center logo" width={12} height={12} className="h-3 w-3 object-contain" />
     </span>
   );
 }
@@ -3822,6 +3822,12 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
             >
               {t.funnelBody}
             </motion.p>
+            <motion.p variants={item} className="mt-4 text-sm text-white/38">
+              We manage paid acquisition across every channel.{" "}
+              <Link href="/services/advertising" className="text-white/60 underline underline-offset-2 hover:text-white transition-colors">
+                See our advertising services →
+              </Link>
+            </motion.p>
           </motion.div>
 
           <motion.div
@@ -4058,7 +4064,18 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
                 variants={item}
                 className="mt-5 text-lg leading-8 text-white/45"
               >
-                {t.croBody}
+                {t.croBody.split("Conversion Rate Optimisation (CRO)").map((part, i) =>
+                  i === 0 ? (
+                    <span key={i}>{part}</span>
+                  ) : (
+                    <span key={i}>
+                      <Link href="/services/Conversion-Rate-Optimisation" className="text-white/70 underline underline-offset-2 hover:text-white transition-colors">
+                        Conversion Rate Optimisation (CRO)
+                      </Link>
+                      {part}
+                    </span>
+                  )
+                )}
               </motion.p>
               <motion.div
                 variants={item}
