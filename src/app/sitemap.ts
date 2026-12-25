@@ -55,6 +55,16 @@ const staticRoutes: {
   { path: "/locations/australia",                 changeFrequency: "monthly", priority: 0.7 },
   { path: "/locations/canada",                    changeFrequency: "monthly", priority: 0.7 },
   { path: "/locations/singapore",                 changeFrequency: "monthly", priority: 0.7 },
+  // Campaigns & microsites
+  { path: "/ces-2027",                            changeFrequency: "monthly", priority: 0.8 },
+  // Ahmedabad landing pages
+  { path: "/best-digital-marketing-agency-ahmedabad",          changeFrequency: "monthly", priority: 0.85 },
+  { path: "/best-d2c-marketing-agency-ahmedabad",              changeFrequency: "monthly", priority: 0.85 },
+  { path: "/best-branding-agency-ahmedabad",                   changeFrequency: "monthly", priority: 0.85 },
+  { path: "/ecommerce-digital-marketing-agency-ahmedabad",     changeFrequency: "monthly", priority: 0.85 },
+  // Additional services
+  { path: "/services/aeo-agency-in-india",        changeFrequency: "monthly", priority: 0.9 },
+  { path: "/services/branding-design",            changeFrequency: "monthly", priority: 0.8 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

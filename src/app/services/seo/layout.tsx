@@ -3,7 +3,7 @@
 export const metadata: Metadata = {
   title: "SEO Services | Search Visibility Agency | Sarvopaya",
   description:
-    "SEO, AEO, and GEO services that improve your visibility across Google, AI Search, and every modern discovery surface. Technical SEO, content strategy, topical authority, and entity optimisation for brands that want to be found, understood, and chosen.",
+    "SEO, AEO, and GEO services that improve visibility across Google and AI Search. Technical SEO, content strategy, and topical authority by Sarvopaya.",
   alternates: {
     canonical: "https://www.sarvopaya.com/services/seo",
     languages: {
