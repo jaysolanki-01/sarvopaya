@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import React from "react";
 
 export const metadata: Metadata = {
   title: {
@@ -78,8 +79,6 @@ export const metadata: Metadata = {
   category: "Marketing & Advertising",
 };
 
-export default function PMLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return children;
+export default function PMLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }
