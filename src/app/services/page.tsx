@@ -26,8 +26,8 @@ const categories = [
   {
     id: "lead-gen",
     label: "Lead Generation & Growth Marketing",
-    headline: "More Traffic. Better Leads.",
-    accent: "More Conversions.",
+    headline: "Performance Marketing Services.",
+    accent: "Full-Funnel Growth.",
     desc: "Full-funnel growth marketing across paid, organic and social. We build the acquisition engine that fills your pipeline with the right customers.",
     services: [
       {
@@ -55,8 +55,8 @@ const categories = [
   {
     id: "website",
     label: "Website & Digital Experience",
-    headline: "Websites That Convert.",
-    accent: "Experiences That Retain.",
+    headline: "Website Development &",
+    accent: "CRO Services.",
     desc: "Every pixel of your digital presence, designed to perform. From CRO-led redesigns to lightning-fast storefronts and high-converting landing pages.",
     services: [
       {
@@ -84,8 +84,8 @@ const categories = [
   {
     id: "ai",
     label: "AI & Automation",
-    headline: "Automate the Ops.",
-    accent: "Scale the Output.",
+    headline: "AI Automation Services.",
+    accent: "Smarter Teams.",
     desc: "We replace repetitive workflows with intelligent automation — AI agents, n8n pipelines and custom LLM applications that do the work of a whole team.",
     services: [
       {
@@ -98,8 +98,8 @@ const categories = [
   {
     id: "consulting",
     label: "Growth Consulting",
-    headline: "Strategy First.",
-    accent: "Execution Always.",
+    headline: "Growth Consulting",
+    accent: "& Strategy Services.",
     desc: "Senior growth strategists who help you decide what to do next — go-to-market plans, growth roadmaps, digital audits and ongoing advisory.",
     services: [
       {
@@ -226,11 +226,54 @@ export default function ServicesPage() {
     "@graph": [
       {
         "@type": "WebPage",
-        name: "Services",
+        "@id": "https://www.sarvopaya.com/services#webpage",
+        name: "Growth Marketing Services India | Sarvopaya",
         description:
-          "Full suite of digital growth services from Sarvopaya — performance advertising, SEO, website development, AI automation, D2C marketing and growth consulting.",
+          "Performance advertising, SEO, AI automation, D2C marketing, website development and growth consulting. India's full-stack growth marketing agency.",
         url: "https://www.sarvopaya.com/services",
-        provider: { "@type": "Organization", name: "Sarvopaya", url: "https://www.sarvopaya.com" },
+        isPartOf: { "@id": "https://www.sarvopaya.com/#website" },
+        about: { "@id": "https://www.sarvopaya.com/#organization" },
+        inLanguage: "en",
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.sarvopaya.com/services#lead-gen",
+        name: "Performance Marketing & Lead Generation Services",
+        description:
+          "Full-funnel growth marketing across paid, organic and social. Performance advertising, SEO, D2C marketing and social media marketing.",
+        provider: { "@id": "https://www.sarvopaya.com/#organization" },
+        areaServed: "IN",
+        url: "https://www.sarvopaya.com/services#lead-gen",
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.sarvopaya.com/services#website",
+        name: "Website Development & CRO Services",
+        description:
+          "CRO-led website development, landing pages, funnels and digital experience design for scaling businesses in India.",
+        provider: { "@id": "https://www.sarvopaya.com/#organization" },
+        areaServed: "IN",
+        url: "https://www.sarvopaya.com/services#website",
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.sarvopaya.com/services#ai",
+        name: "AI Automation Services",
+        description:
+          "Custom AI agents, n8n automations and LLM-powered workflows that eliminate manual work and reduce operational cost.",
+        provider: { "@id": "https://www.sarvopaya.com/#organization" },
+        areaServed: "IN",
+        url: "https://www.sarvopaya.com/services#ai",
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.sarvopaya.com/services#consulting",
+        name: "Growth Consulting & Strategy Services",
+        description:
+          "GTM strategy, growth roadmaps, digital audits and ongoing advisory for D2C brands, funded startups and scaling businesses.",
+        provider: { "@id": "https://www.sarvopaya.com/#organization" },
+        areaServed: "IN",
+        url: "https://www.sarvopaya.com/services#consulting",
       },
       {
         "@type": "BreadcrumbList",
@@ -272,9 +315,9 @@ export default function ServicesPage() {
               variants={up}
               className="font-heading text-5xl font-black leading-[1.05] tracking-tight text-black sm:text-6xl lg:text-7xl"
             >
-              Every Growth Lever,
+              Growth Marketing Services,
               <br />
-              <span className="text-[var(--accent)]">Under One Roof.</span>
+              <span className="text-[var(--accent)]">Every Channel. One Agency.</span>
             </motion.h1>
             <motion.p variants={up} className="mt-6 max-w-2xl text-lg leading-relaxed text-black/55 sm:text-xl">
               From performance advertising and AI automation to website development and growth consulting — we
@@ -316,7 +359,7 @@ export default function ServicesPage() {
               <SectionLabel>FAQ</SectionLabel>
             </motion.div>
             <motion.h2 variants={up} className="font-heading text-4xl font-black text-black sm:text-5xl">
-              Common Questions
+              Questions About Our Growth Marketing Services
             </motion.h2>
           </motion.div>
           <div className="divide-y divide-black/8 border-y border-black/8">
@@ -364,7 +407,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <SectionLabel light>Get Started</SectionLabel>
           <h2 className="mt-4 font-heading text-4xl font-black text-white sm:text-5xl">
-            Ready to Grow Faster?
+            Ready to Work with India's Growth Marketing Agency?
           </h2>
           <p className="mt-5 text-base leading-relaxed text-white/50">
             Book a free 30-minute strategy call. We will diagnose your biggest growth challenge and

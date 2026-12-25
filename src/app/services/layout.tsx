@@ -1,35 +1,55 @@
 import type { Metadata } from "next";
+import React from "react";
 
 export const metadata: Metadata = {
-  title: "Our Services | Digital Growth, Marketing & AI Automation",
+  title: "Growth Marketing Services India | Sarvopaya",
   description:
-    "Explore Sarvopaya's full suite of digital growth services — performance advertising, SEO, website development, AI automation, D2C marketing, and growth consulting for scaling businesses.",
+    "Performance advertising, SEO, AI automation, D2C marketing, website development and growth consulting. India's full-stack growth marketing agency.",
   keywords: [
+    "growth marketing services India",
     "digital marketing services India",
-    "AI automation services",
-    "performance advertising agency",
+    "performance advertising agency India",
     "SEO agency India",
-    "website development agency",
-    "growth consulting services",
+    "AI automation services",
+    "website development agency India",
     "D2C marketing agency",
+    "growth consulting services",
   ],
   alternates: {
-    canonical: "/services",
+    canonical: "https://www.sarvopaya.com/services",
     languages: {
       en: "https://www.sarvopaya.com/services",
       "x-default": "https://www.sarvopaya.com/services",
     },
   },
   openGraph: {
-    title: "Our Services | Sarvopaya — Digital Growth Agency",
+    title: "Growth Marketing Services India | Sarvopaya",
     description:
-      "Performance advertising, SEO, website development, AI automation and growth consulting. One partner, every growth lever.",
-    url: "/services",
+      "Performance advertising, SEO, AI automation, D2C marketing, website development and growth consulting. India's full-stack growth marketing agency.",
+    url: "https://www.sarvopaya.com/services",
+    siteName: "Sarvopaya",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "https://www.sarvopaya.com/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Growth Marketing Services | Sarvopaya",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Growth Marketing Services India | Sarvopaya",
+    description:
+      "Performance advertising, SEO, AI automation, D2C marketing, website development and growth consulting. India's full-stack growth marketing agency.",
+    images: ["https://www.sarvopaya.com/og-image.jpg"],
   },
 };
 
 export default function ServicesLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return children;
+  return <>{children}</>;
 }
