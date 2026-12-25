@@ -103,8 +103,8 @@ export default function Testimonials() {
             variants={item}
             className="mt-6 text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl lg:text-5xl"
           >
-            Don&apos;t take our word for it —{" "}
-            <span className="text-accent">hear it from them</span>
+            What our growth marketing{" "}
+            <span className="text-accent">clients say</span>
           </motion.h2>
         </motion.div>
 

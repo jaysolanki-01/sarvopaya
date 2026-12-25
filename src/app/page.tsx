@@ -12,18 +12,20 @@ import FinalCTA from "@/components/FinalCTA";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import MarketingMetrics from "@/components/MarketingMetrics";
 
+const pageTitle = "Sarvopaya | Growth Marketing Agency India";
+const pageDesc =
+  "Growth marketing agency in India. Sarvopaya drives measurable revenue through performance marketing, AI automation, SEO, creative media and web development.";
+
 export const metadata: Metadata = {
-  title: "Sarvopaya | Digital Growth, Marketing & AI Automation Agency",
-  description:
-    "Sarvopaya is a digital growth partner helping businesses grow through performance marketing, SEO, website development, creative media, AI and automation.",
+  title: pageTitle,
+  description: pageDesc,
   alternates: {
     canonical: "https://www.sarvopaya.com/",
   },
   openGraph: {
     type: "website",
-    title: "Sarvopaya | Digital Growth, Marketing & AI Automation Agency",
-    description:
-      "Sarvopaya is a digital growth partner helping businesses grow through performance marketing, SEO, website development, creative media, AI and automation.",
+    title: pageTitle,
+    description: pageDesc,
     url: "https://www.sarvopaya.com/",
     siteName: "Sarvopaya",
     locale: "en_US",
@@ -32,22 +34,43 @@ export const metadata: Metadata = {
         url: "/images/og-image.webp",
         width: 1200,
         height: 630,
-        alt: "Sarvopaya — Make the Audience Move. Creative Media · Technology · AI",
+        alt: "Sarvopaya — Growth Marketing Agency India",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sarvopaya | Digital Growth, Marketing & AI Automation Agency",
-    description:
-      "Sarvopaya is a digital growth partner helping businesses grow through performance marketing, SEO, website development, creative media, AI and automation.",
+    title: pageTitle,
+    description: pageDesc,
     images: ["/images/og-image.webp"],
+  },
+};
+
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.sarvopaya.com/#webpage",
+  url: "https://www.sarvopaya.com/",
+  name: pageTitle,
+  description: pageDesc,
+  isPartOf: { "@id": "https://www.sarvopaya.com/#website" },
+  about: { "@id": "https://www.sarvopaya.com/#organization" },
+  inLanguage: "en",
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.sarvopaya.com/" },
+    ],
   },
 };
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
       <AudienceMotion mode="homepage" />
       <VideoShowcase />
       <TrustedBy />

@@ -89,8 +89,8 @@ export default function MarketingMetrics() {
             transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="font-heading text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl"
           >
-            Results that{" "}
-            <span className="text-accent">compound</span>
+            Growth marketing{" "}
+            <span className="text-accent">results that compound</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 12 }}

@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { animate, motion, useInView } from "framer-motion";
 import { MegaphoneIcon, MonitorIcon, BoltIcon } from "@/components/icons";
 
@@ -75,8 +76,8 @@ const word = {
   },
 };
 
-const headlineLead = ["Where", "creativity", "meets", "code"];
-const headlineAccent = ["and", "ideas", "become", "impact"];
+const headlineLead = ["Your", "growth", "marketing"];
+const headlineAccent = ["agency", "in", "India"];
 
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -142,11 +143,14 @@ export default function WhoWeAre() {
             transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
             className="text-lg leading-8 text-black/60 lg:col-span-4"
           >
-            Sarvopaya is a creative media, technology and AI company built
-            for businesses that refuse to stand still. We sit at the
+            Sarvopaya is a growth marketing agency in India built for
+            businesses that refuse to stand still. We sit at the
             intersection of bold storytelling, intelligent systems, and
-            growth strategy turning complex ideas into digital experiences
-            that attract, engage, and convert.
+            growth strategy — turning complex ideas into digital experiences
+            that attract, engage, and convert.{" "}
+            <Link href="/about" className="font-semibold text-black underline underline-offset-2 hover:text-accent transition-colors">
+              Learn about us →
+            </Link>
           </motion.p>
         </div>
 

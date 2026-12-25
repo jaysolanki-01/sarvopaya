@@ -170,7 +170,7 @@ export default function RetentionRing() {
           className="mt-10 font-heading text-3xl font-bold text-white sm:text-4xl"
           style={{ textWrap: "balance" } as React.CSSProperties}
         >
-          Every client stays. Every time.
+          Growth marketing built for long-term results.
         </motion.h2>
 
         <motion.p

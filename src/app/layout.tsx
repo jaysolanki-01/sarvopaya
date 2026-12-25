@@ -23,11 +23,11 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: [
-    "AI automation agency",
-    "AI automation agency India",
     "growth marketing agency",
+    "growth marketing agency India",
     "digital marketing agency India",
-    "performance marketing agency",
+    "performance marketing agency India",
+    "AI automation agency India",
     "n8n automation agency",
     "lead generation agency India",
   ],
@@ -81,6 +81,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };

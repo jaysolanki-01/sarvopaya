@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import CTAButton from "@/components/CTAButton";
 import { FunnelIcon, MonitorIcon, BoltIcon, TargetIcon } from "@/components/icons";
@@ -193,11 +194,14 @@ export default function WhatWeDo() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 flex justify-center"
+          className="mt-14 flex flex-col items-center gap-4"
         >
           <CTAButton href="/case-studies" variant="primary" size="lg">
             Check out our best work for your growth
           </CTAButton>
+          <Link href="/services" className="text-sm font-semibold text-black/50 underline underline-offset-2 hover:text-black transition-colors">
+            Explore all growth marketing services →
+          </Link>
         </motion.div>
       </div>
     </section>
