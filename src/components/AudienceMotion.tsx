@@ -214,7 +214,7 @@ export default function AudienceMotion({ mode = "smm" }: { mode?: "homepage" | "
 
     const w      = container.clientWidth;
     const mobile = w < 768;
-    const h      = mode === "homepage" ? (mobile ? 300 : 480) : (mobile ? 300 : 480);
+    const h      = mode === "homepage" ? (mobile ? 300 : 560) : (mobile ? 300 : 480);
     const count  = mode === "homepage" ? (mobile ? 220 : 520) : (mobile ? 200 : 500);
     const cx = w / 2, cy = h / 2;
     const rx = Math.min(w * 0.37, 262), ry = Math.min(h * 0.43, 202);
@@ -513,12 +513,28 @@ export default function AudienceMotion({ mode = "smm" }: { mode?: "homepage" | "
           step through Attention, Relevance, Amplify, and Move.
         </p>
 
+        {/* Background depth — accent radial glow bottom-left */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 -left-24 h-[480px] w-[480px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(237,40,48,0.09) 0%, transparent 68%)" }}
+        />
+        {/* Fine grid overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: "linear-gradient(rgba(255,255,255,0.013) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.013) 1px,transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+        />
+
         {/* ── Top: editorial headline + canvas ───────────────────────────── */}
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-0 lg:grid-cols-[42%_58%]">
+          <div className="grid grid-cols-1 items-center gap-0 lg:grid-cols-[44%_56%]">
 
             {/* Left: editorial text */}
-            <div className="flex flex-col justify-center py-12 lg:py-20 lg:pr-14">
+            <div className="flex flex-col justify-center py-14 lg:py-24 lg:pr-16">
 
               {/* Eyebrow */}
               <motion.div
@@ -535,15 +551,15 @@ export default function AudienceMotion({ mode = "smm" }: { mode?: "homepage" | "
               </motion.div>
 
               {/* Headline — word-by-word stagger */}
-              <h1 className="font-heading font-bold uppercase leading-[0.88] tracking-tight">
+              <h1 className="font-heading font-bold uppercase leading-[0.86] tracking-tight">
                 {(["Make the", "Audience", "Move."] as const).map((line, i) => (
                   <motion.span
                     key={line}
-                    initial={{ opacity: 0, y: 52 }}
+                    initial={{ opacity: 0, y: 60 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.72, delay: i * 0.14, ease: EASE }}
-                    className={`block text-[clamp(2.8rem,7vw,5.5rem)] ${
+                    transition={{ duration: 0.78, delay: i * 0.13, ease: EASE }}
+                    className={`block text-[clamp(3.6rem,9vw,7.5rem)] ${
                       line === "Audience" ? "text-accent" : "text-white"
                     }`}
                   >
@@ -558,23 +574,45 @@ export default function AudienceMotion({ mode = "smm" }: { mode?: "homepage" | "
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.65, delay: 0.52, ease: EASE }}
-                className="mt-7 max-w-[22rem] text-sm leading-relaxed text-white/40"
+                className="mt-7 max-w-[24rem] text-[15px] leading-7 text-white/42"
               >
-                Creative media, technology, and AI —<br />
-                working together to move the right people.
+                Performance marketing, creative media, and AI — built into one system that moves the right audience to act.
               </motion.p>
 
-              {/* CTA — always visible */}
+              {/* CTAs */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.68, ease: EASE }}
-                className="mt-9"
+                className="mt-9 flex flex-wrap items-center gap-4"
               >
                 <CTAButton href="/contact" variant="inverted" size="lg">
                   Work With Us
                 </CTAButton>
+                <CTAButton href="/services" variant="outline" size="lg">
+                  See Our Services
+                </CTAButton>
+              </motion.div>
+
+              {/* Social proof strip */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.84, ease: EASE }}
+                className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3"
+              >
+                {[
+                  { stat: "50+", label: "Brands Grown" },
+                  { stat: "₹50 Cr+", label: "Revenue Driven" },
+                  { stat: "Meta & Google", label: "Certified Partner" },
+                ].map(({ stat, label }) => (
+                  <div key={label} className="flex flex-col">
+                    <span className="font-heading text-lg font-black text-white/90 leading-none">{stat}</span>
+                    <span className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/25">{label}</span>
+                  </div>
+                ))}
               </motion.div>
             </div>
 
@@ -725,6 +763,26 @@ export default function AudienceMotion({ mode = "smm" }: { mode?: "homepage" | "
             </div>
           </div>
         </div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.2, duration: 0.8 }}
+          aria-hidden="true"
+          className="flex justify-center pb-6 pt-2"
+        >
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col items-center gap-1.5"
+          >
+            <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-white/15">Scroll</span>
+            <svg width="12" height="8" viewBox="0 0 12 8" fill="none" className="text-white/15">
+              <path d="M1 1L6 7L11 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </motion.div>
+        </motion.div>
       </section>
     );
   }
