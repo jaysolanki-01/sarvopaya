@@ -780,11 +780,28 @@ export default function SeoPage() {
             name: "SEO, AEO & GEO Agency India | Sarvopaya",
             description: "SEO, AEO, and GEO services that improve visibility across Google and AI Search. Technical SEO, content strategy, and topical authority by Sarvopaya.",
             isPartOf: { "@id": "https://www.sarvopaya.com/#website" },
-            about: { "@id": "https://www.sarvopaya.com/#organization" },
+            about: [
+              { "@type": "Thing", name: "Search engine optimisation", sameAs: "https://en.wikipedia.org/wiki/Search_engine_optimization" },
+              { "@type": "Thing", name: "Answer engine optimisation", sameAs: "https://en.wikipedia.org/wiki/Question_answering" },
+              { "@type": "Thing", name: "Technical SEO", sameAs: "https://en.wikipedia.org/wiki/Technical_SEO" },
+              { "@type": "Thing", name: "Topical authority", sameAs: "https://en.wikipedia.org/wiki/Topical_authority" },
+              { "@type": "Thing", name: "Content marketing", sameAs: "https://en.wikipedia.org/wiki/Content_marketing" },
+              { "@type": "Thing", name: "Core Web Vitals", sameAs: "https://en.wikipedia.org/wiki/Core_Web_Vitals" },
+            ],
+            mentions: [
+              { "@type": "SoftwareApplication", name: "Google Search Console", sameAs: "https://en.wikipedia.org/wiki/Google_Search_Console" },
+              { "@type": "SoftwareApplication", name: "Google Analytics", sameAs: "https://en.wikipedia.org/wiki/Google_Analytics" },
+              { "@type": "Thing", name: "ChatGPT", sameAs: "https://en.wikipedia.org/wiki/ChatGPT" },
+              { "@type": "Thing", name: "Perplexity AI", sameAs: "https://en.wikipedia.org/wiki/Perplexity_AI" },
+              { "@type": "Thing", name: "Google AI Overviews", sameAs: "https://en.wikipedia.org/wiki/AI_Overviews" },
+              { "@type": "Thing", name: "Schema markup", sameAs: "https://en.wikipedia.org/wiki/Schema.org" },
+              { "@type": "Thing", name: "Featured snippets", sameAs: "https://en.wikipedia.org/wiki/Featured_snippet" },
+              { "@type": "Thing", name: "Knowledge graph", sameAs: "https://en.wikipedia.org/wiki/Knowledge_graph" },
+            ],
             inLanguage: "en",
             speakable: {
               "@type": "SpeakableSpecification",
-              cssSelector: ["h1", "h2"],
+              cssSelector: ["h1", "h2", "#speakable-seo-definition", "#speakable-aeo-summary"],
             },
             primaryImageOfPage: {
               "@type": "ImageObject",
@@ -2030,6 +2047,54 @@ export default function SeoPage() {
               );
             })}
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── Knowledge, OBLs & Semantic Content Network ───────────────────────── */}
+      <section className="bg-[#f7f7f5] py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+            <div>
+              <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">What Is SEO</p>
+              <p id="speakable-seo-definition" className="text-[15px] leading-7 text-black/70">
+                <strong className="font-semibold text-black">Search engine optimisation (SEO)</strong> is
+                the practice of improving a website's visibility in{" "}
+                <a href="https://en.wikipedia.org/wiki/Search_engine_results_page" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">organic search results</a>{" "}
+                through{" "}
+                <a href="https://en.wikipedia.org/wiki/Technical_SEO" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">technical improvements</a>,{" "}
+                <a href="https://en.wikipedia.org/wiki/Content_marketing" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">content strategy</a>, and{" "}
+                <a href="https://en.wikipedia.org/wiki/Topical_authority" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">topical authority</a>{" "}
+                so that the right audience finds a brand at the moment of intent.
+              </p>
+            </div>
+            <div>
+              <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">AEO & GEO</p>
+              <p id="speakable-aeo-summary" className="text-[15px] leading-7 text-black/70">
+                <strong className="font-semibold text-black">Answer Engine Optimisation (AEO)</strong> extends
+                SEO to AI-powered surfaces — structuring content so that{" "}
+                <a href="https://en.wikipedia.org/wiki/ChatGPT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">ChatGPT</a>,{" "}
+                <a href="https://en.wikipedia.org/wiki/Gemini_(chatbot)" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">Gemini</a>, and{" "}
+                <a href="https://en.wikipedia.org/wiki/Perplexity_AI" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">Perplexity</a>{" "}
+                cite your brand in generated answers. Generative Engine Optimisation (GEO) focuses on the same goal across the broader generative AI landscape.
+              </p>
+            </div>
+          </div>
+          <div className="mt-12 border-t border-black/8 pt-10">
+            <p className="mb-6 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">Related Services</p>
+            <div className="flex flex-wrap gap-3">
+              {[
+                { href: "/services/d2c-marketing", label: "D2C Performance Marketing", desc: "Media buying, creative testing & retention." },
+                { href: "/services/aeo-agency-in-india", label: "AEO & AI Search", desc: "Get cited in ChatGPT, Perplexity & Gemini." },
+                { href: "/services", label: "All Services", desc: "Full growth stack overview." },
+                { href: "/contact", label: "Free SEO Audit", desc: "No-cost visibility review." },
+              ].map(({ href, label, desc }) => (
+                <Link key={href} href={href} className="group flex flex-col gap-0.5 rounded-xl border border-black/10 bg-white px-5 py-4 transition-all hover:border-black/25 hover:shadow-sm">
+                  <span className="text-[13px] font-bold text-black group-hover:text-[#ed2830] transition-colors">{label} →</span>
+                  <span className="text-[12px] text-black/45">{desc}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

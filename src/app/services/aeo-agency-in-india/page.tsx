@@ -795,11 +795,28 @@ export default function AeoAgencyInIndiaPage() {
             name: "AEO Agency in India | AI Answer Engine Optimisation | Sarvopaya",
             description: "India's leading AEO agency combining SEO with AI so your brand is cited in ChatGPT, Claude, Gemini, and Google AI Overviews.",
             isPartOf: { "@id": "https://www.sarvopaya.com/#website" },
-            about: { "@id": "https://www.sarvopaya.com/#organization" },
+            about: [
+              { "@type": "Thing", name: "Answer engine optimisation", sameAs: "https://en.wikipedia.org/wiki/Question_answering" },
+              { "@type": "Thing", name: "Generative AI", sameAs: "https://en.wikipedia.org/wiki/Generative_artificial_intelligence" },
+              { "@type": "Thing", name: "Knowledge graph", sameAs: "https://en.wikipedia.org/wiki/Knowledge_graph" },
+              { "@type": "Thing", name: "Featured snippets", sameAs: "https://en.wikipedia.org/wiki/Featured_snippet" },
+              { "@type": "Thing", name: "Structured data", sameAs: "https://en.wikipedia.org/wiki/Schema.org" },
+              { "@type": "Thing", name: "Topical authority", sameAs: "https://en.wikipedia.org/wiki/Topical_authority" },
+            ],
+            mentions: [
+              { "@type": "Thing", name: "ChatGPT", sameAs: "https://en.wikipedia.org/wiki/ChatGPT" },
+              { "@type": "Thing", name: "Google Gemini", sameAs: "https://en.wikipedia.org/wiki/Gemini_(chatbot)" },
+              { "@type": "Thing", name: "Perplexity AI", sameAs: "https://en.wikipedia.org/wiki/Perplexity_AI" },
+              { "@type": "Thing", name: "Claude (AI assistant)", sameAs: "https://en.wikipedia.org/wiki/Claude_(language_model)" },
+              { "@type": "Thing", name: "Google AI Overviews", sameAs: "https://en.wikipedia.org/wiki/AI_Overviews" },
+              { "@type": "Thing", name: "FAQPage schema", sameAs: "https://schema.org/FAQPage" },
+              { "@type": "Thing", name: "HowTo schema", sameAs: "https://schema.org/HowTo" },
+              { "@type": "Thing", name: "Speakable specification", sameAs: "https://schema.org/SpeakableSpecification" },
+            ],
             inLanguage: "en",
             speakable: {
               "@type": "SpeakableSpecification",
-              cssSelector: ["h1", "h2"],
+              cssSelector: ["h1", "h2", "#speakable-aeo-definition", "#speakable-geo-summary"],
             },
             primaryImageOfPage: {
               "@type": "ImageObject",
@@ -1402,6 +1419,57 @@ export default function AeoAgencyInIndiaPage() {
               }>
                 <BookingCalendar />
               </Suspense>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Knowledge, OBLs & Semantic Content Network ───────────────────────── */}
+      <section className="bg-[#f7f7f5] py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+            <div>
+              <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">What Is AEO</p>
+              <p id="speakable-aeo-definition" className="text-[15px] leading-7 text-black/70">
+                <strong className="font-semibold text-black">Answer Engine Optimisation (AEO)</strong> is
+                the discipline of structuring content so{" "}
+                <a href="https://en.wikipedia.org/wiki/ChatGPT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">ChatGPT</a>,{" "}
+                <a href="https://en.wikipedia.org/wiki/Gemini_(chatbot)" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">Google Gemini</a>, and{" "}
+                <a href="https://en.wikipedia.org/wiki/Perplexity_AI" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">Perplexity AI</a>{" "}
+                cite your brand in{" "}
+                <a href="https://en.wikipedia.org/wiki/Generative_artificial_intelligence" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">AI-generated answers</a>{" "}
+                — combining{" "}
+                <a href="https://schema.org/FAQPage" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">structured schema markup</a>,
+                passage-optimised content, and{" "}
+                <a href="https://en.wikipedia.org/wiki/Knowledge_graph" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">knowledge-graph entity clarity</a>.
+              </p>
+            </div>
+            <div>
+              <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">AEO vs SEO</p>
+              <p id="speakable-geo-summary" className="text-[15px] leading-7 text-black/70">
+                <strong className="font-semibold text-black">Traditional SEO</strong> optimises for{" "}
+                <a href="https://en.wikipedia.org/wiki/Search_engine_results_page" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">search engine results pages</a>{" "}
+                — ranking links. AEO optimises for{" "}
+                <a href="https://en.wikipedia.org/wiki/Featured_snippet" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black">featured snippets</a>,
+                AI Overviews, and conversational AI answers where no link is clicked at all.
+                Brands that invest in AEO now own the answer layer before it becomes as competitive as rankings.
+              </p>
+            </div>
+          </div>
+          <div className="mt-12 border-t border-black/8 pt-10">
+            <p className="mb-6 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">Related Services</p>
+            <div className="flex flex-wrap gap-3">
+              {[
+                { href: "/services/seo", label: "SEO & Organic Growth", desc: "Rank for the queries your buyers type." },
+                { href: "/services/d2c-marketing", label: "D2C Performance Marketing", desc: "Media buying, creative testing & retention." },
+                { href: "/services", label: "All Services", desc: "Full growth stack overview." },
+                { href: "/contact", label: "Free AEO Audit", desc: "See where AI engines are missing you." },
+              ].map(({ href, label, desc }) => (
+                <Link key={href} href={href} className="group flex flex-col gap-0.5 rounded-xl border border-black/10 bg-white px-5 py-4 transition-all hover:border-black/25 hover:shadow-sm">
+                  <span className="text-[13px] font-bold text-black group-hover:text-[#ed2830] transition-colors">{label} →</span>
+                  <span className="text-[12px] text-black/45">{desc}</span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
