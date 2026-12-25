@@ -1652,10 +1652,28 @@ const jsonLd = {
       },
       inLanguage: "en-US",
       about: [
-        { "@type": "Thing", name: "Direct-to-consumer", sameAs: "https://en.wikipedia.org/wiki/Direct-to-consumer" },
+        { "@type": "Thing", name: "Direct-to-consumer marketing", sameAs: "https://en.wikipedia.org/wiki/Direct-to-consumer" },
         { "@type": "Thing", name: "Performance marketing", sameAs: "https://en.wikipedia.org/wiki/Performance_marketing" },
-        { "@type": "Thing", name: "Customer retention" },
-        { "@type": "Thing", name: "Conversion rate optimization" },
+        { "@type": "Thing", name: "Customer retention", sameAs: "https://en.wikipedia.org/wiki/Customer_retention" },
+        { "@type": "Thing", name: "Conversion rate optimization", sameAs: "https://en.wikipedia.org/wiki/Conversion_rate_optimization" },
+        { "@type": "Thing", name: "Marketing funnel", sameAs: "https://en.wikipedia.org/wiki/Purchase_funnel" },
+        { "@type": "Thing", name: "Customer acquisition cost", sameAs: "https://en.wikipedia.org/wiki/Customer_acquisition_cost" },
+        { "@type": "Thing", name: "Customer lifetime value", sameAs: "https://en.wikipedia.org/wiki/Customer_lifetime_value" },
+        { "@type": "Thing", name: "Return on ad spend", sameAs: "https://en.wikipedia.org/wiki/Return_on_marketing_investment" },
+      ],
+      mentions: [
+        { "@type": "SoftwareApplication", name: "Meta Ads Manager", sameAs: "https://en.wikipedia.org/wiki/Facebook" },
+        { "@type": "SoftwareApplication", name: "Google Ads", sameAs: "https://en.wikipedia.org/wiki/Google_Ads" },
+        { "@type": "SoftwareApplication", name: "Shopify", sameAs: "https://en.wikipedia.org/wiki/Shopify" },
+        { "@type": "SoftwareApplication", name: "Klaviyo", sameAs: "https://en.wikipedia.org/wiki/Klaviyo" },
+        { "@type": "SoftwareApplication", name: "Google Analytics 4", sameAs: "https://en.wikipedia.org/wiki/Google_Analytics" },
+        { "@type": "SoftwareApplication", name: "Google Tag Manager", sameAs: "https://en.wikipedia.org/wiki/Google_Tag_Manager" },
+        { "@type": "SoftwareApplication", name: "WooCommerce", sameAs: "https://en.wikipedia.org/wiki/WooCommerce" },
+        { "@type": "Thing", name: "Server-side tracking", sameAs: "https://en.wikipedia.org/wiki/Web_analytics" },
+        { "@type": "Thing", name: "Meta Conversions API", sameAs: "https://developers.facebook.com/docs/marketing-api/conversions-api/" },
+        { "@type": "Thing", name: "Blended marketing efficiency ratio" },
+        { "@type": "Thing", name: "Contribution margin", sameAs: "https://en.wikipedia.org/wiki/Contribution_margin" },
+        { "@type": "Organization", name: "Sarvopaya", sameAs: "https://www.sarvopaya.com/#organization" },
       ],
       author: {
         "@type": "Person",
@@ -4772,6 +4790,111 @@ function PerformanceMarketingContent({ trans: t }: { trans: D2CTranslations }) {
               </motion.div>
             ))}
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── KNOWLEDGE & RELATED SERVICES ──────────────────────────────── */}
+      <section className="bg-[#f7f7f5] py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+
+          {/* Passage-optimized definitions — speakable selectors target these */}
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+            <div>
+              <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">
+                What Is D2C Marketing
+              </p>
+              {/* Semantic triple: Subject → Predicate → Object */}
+              <p id="speakable-definition" className="text-[15px] leading-7 text-black/70">
+                <strong className="font-semibold text-black">D2C (direct-to-consumer) marketing</strong> is
+                a growth discipline where brands sell directly to end customers through owned channels
+                — bypassing retailers and marketplaces — using{" "}
+                <a
+                  href="https://en.wikipedia.org/wiki/Performance_marketing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-black"
+                >
+                  performance marketing
+                </a>
+                ,{" "}
+                <a
+                  href="https://en.wikipedia.org/wiki/Conversion_rate_optimization"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-black"
+                >
+                  conversion rate optimization
+                </a>
+                , and customer retention loops to compound{" "}
+                <a
+                  href="https://en.wikipedia.org/wiki/Customer_lifetime_value"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-black"
+                >
+                  lifetime value
+                </a>
+                .
+              </p>
+            </div>
+
+            <div>
+              <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">
+                Key Metrics We Optimize
+              </p>
+              {/* Semantic triple: Subject → Predicate → Object */}
+              <p id="speakable-summary" className="text-[15px] leading-7 text-black/70">
+                <strong className="font-semibold text-black">Blended MER (Marketing Efficiency Ratio)</strong> measures
+                total revenue divided by total ad spend across every paid channel — giving a truer
+                picture of profitability than{" "}
+                <a
+                  href="https://en.wikipedia.org/wiki/Return_on_marketing_investment"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-black"
+                >
+                  in-platform ROAS
+                </a>
+                . Sarvopaya optimizes MER alongside{" "}
+                <a
+                  href="https://en.wikipedia.org/wiki/Contribution_margin"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-black"
+                >
+                  contribution margin
+                </a>{" "}
+                so growth is profitable from day one, not just impressive on a dashboard.
+              </p>
+            </div>
+          </div>
+
+          {/* Semantic content network — related service links */}
+          <div className="mt-12 border-t border-black/8 pt-10">
+            <p className="mb-6 text-[11px] font-black uppercase tracking-[0.25em] text-black/35">
+              Related Services
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {[
+                { href: "/services/seo", label: "SEO & Organic Growth", desc: "Rank for the queries your buyers type." },
+                { href: "/services/aeo-agency-in-india", label: "AEO & AI Search", desc: "Get cited by ChatGPT, Perplexity & Gemini." },
+                { href: "/services", label: "All Services", desc: "Full growth stack overview." },
+                { href: "/contact", label: "Free Growth Audit", desc: "Start with a no-cost performance review." },
+              ].map(({ href, label, desc }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex flex-col gap-0.5 rounded-xl border border-black/10 bg-white px-5 py-4 transition-all hover:border-black/25 hover:shadow-sm"
+                >
+                  <span className="text-[13px] font-bold text-black group-hover:text-[var(--accent)] transition-colors">
+                    {label} →
+                  </span>
+                  <span className="text-[12px] text-black/45">{desc}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
         </div>
       </section>
 
