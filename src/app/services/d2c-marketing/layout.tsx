@@ -3,7 +3,7 @@ import React from "react";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "D2C Marketing Agency India | Sarvopaya",
+    absolute: "D2c marketing Agency| Get 10X Blended ROAS",
   },
   description:
     "D2C marketing agency in India. Full-funnel performance marketing, server-side tracking, creative testing & customer retention for D2C brands.",
