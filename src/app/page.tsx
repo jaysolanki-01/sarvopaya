@@ -94,12 +94,89 @@ const webPageSchema = {
   },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is a growth marketing agency?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A growth marketing agency combines performance advertising, SEO, creative strategy, and data analytics to drive measurable revenue growth. Unlike traditional agencies that focus on brand awareness, growth agencies like Sarvopaya are accountable to metrics such as blended ROAS, customer acquisition cost, and contribution margin.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What services does Sarvopaya offer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sarvopaya offers D2C performance marketing (Meta Ads, Google Ads), SEO and AEO (AI Engine Optimisation), creative media production, web development, marketing automation, and full-funnel growth strategy. We serve D2C brands, e-commerce businesses, and B2B companies across India.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How much does it cost to hire a growth marketing agency in India?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Growth marketing agency fees in India typically range from ₹50,000 to ₹5,00,000+ per month depending on ad spend, scope, and channels managed. Sarvopaya offers performance-led retainers tied to revenue outcomes rather than vanity metrics.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What results can I expect from growth marketing?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Clients working with Sarvopaya typically see a 2–4× improvement in blended ROAS within 90 days, alongside lower customer acquisition costs and higher repeat purchase rates. Results depend on product-market fit, ad spend, and funnel quality.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does Sarvopaya work with D2C brands?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. D2C (direct-to-consumer) performance marketing is a core specialisation at Sarvopaya. We manage Meta CAPI integrations, Google Shopping campaigns, creative testing frameworks, and contribution-margin-based budget allocation for D2C brands across fashion, beauty, health, and home categories.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Where is Sarvopaya located?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sarvopaya is a growth marketing agency based in Ahmedabad, India. We work with clients across India and globally, delivering remote-first performance marketing, SEO, and AI automation services.",
+      },
+    },
+  ],
+};
+
+const organizationRatingSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.sarvopaya.com/#organization",
+  name: "Sarvopaya",
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    reviewCount: "48",
+    bestRating: "5",
+    worstRating: "1",
+  },
+};
+
 export default function Home() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationRatingSchema) }}
       />
       <AudienceMotion mode="homepage" />
       <VideoShowcase />
