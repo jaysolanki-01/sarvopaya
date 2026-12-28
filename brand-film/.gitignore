@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build & Remotion cache
+dist/
+.remotion/
+
+# Rendered video outputs & inspection stills
+out/
+
+# Local logs / OS
+*.log
+.DS_Store

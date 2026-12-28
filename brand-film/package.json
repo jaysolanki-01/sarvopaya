@@ -1,0 +1,33 @@
+{
+  "name": "sarvopaya-brand-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sarvopaya — Beyond Marketing. Towards Business Growth. (4K 30fps Brand Film)",
+  "scripts": {
+    "preview": "vite --port 4173 --host 0.0.0.0",
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render:preview": "remotion render src/index.ts SarvopayaBrandFilm out/sarvopaya-brand-film-1080p.mp4 --scale=0.5 --codec=h264",
+    "render:4k": "remotion render src/index.ts SarvopayaBrandFilm out/sarvopaya-brand-film-4k.mp4 --codec=h264 --crf=18",
+    "render:still": "remotion still src/index.ts SarvopayaBrandFilm out/frame.png --frame=150"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/space-grotesk": "^5.2.8",
+    "@remotion/cli": "4.0.552",
+    "@remotion/player": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "gsap": "3.15.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.5"
+  }
+}
