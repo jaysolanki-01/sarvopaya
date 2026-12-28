@@ -1641,12 +1641,7 @@ const jsonLd = {
       name: "D2C Marketing Agency India | Performance Marketing Systems | Sarvopaya",
       description:
         "Full-funnel D2C marketing agency in India. We engineer server-side tracking, creative testing, multi-channel media buying, customer retention and measurable net revenue.",
-      isPartOf: {
-        "@type": "WebSite",
-        "@id": "https://www.sarvopaya.com/#website",
-        name: "Sarvopaya",
-        url: "https://www.sarvopaya.com",
-      },
+      isPartOf: { "@id": "https://www.sarvopaya.com/#website" },
       breadcrumb: {
         "@id": "https://www.sarvopaya.com/services/d2c-marketing#breadcrumb",
       },
@@ -1890,60 +1885,6 @@ const jsonLd = {
           name: "Compound Customer Retention & Lifetime Value (LTV)",
           text: "Build automated post-purchase email, SMS, and WhatsApp lifecycle loops to generate repeat purchases at ₹0 additional CAC.",
           url: "https://www.sarvopaya.com/services/d2c-marketing#retention-strategy",
-        },
-      ],
-    },
-    {
-      "@type": "SiteNavigationElement",
-      name: "D2C Marketing Page Sitelinks",
-      itemListElement: [
-        {
-          "@type": "SiteNavigationElement",
-          name: "The Performance Stack",
-          description: "Five-phase integrated system for scalable D2C acquisition.",
-          url: "https://www.sarvopaya.com/services/d2c-marketing#performance-stack",
-        },
-        {
-          "@type": "SiteNavigationElement",
-          name: "Server-Side Tracking",
-          description: "Robust Meta CAPI and GA4 first-party event architecture.",
-          url: "https://www.sarvopaya.com/services/d2c-marketing#tracking-pipeline",
-        },
-        {
-          "@type": "SiteNavigationElement",
-          name: "Creative Testing Engine",
-          description: "Data-driven creative framework moving ad account ROAS.",
-          url: "https://www.sarvopaya.com/services/d2c-marketing#creative-engine",
-        },
-        {
-          "@type": "SiteNavigationElement",
-          name: "Revenue Economics & Contribution Margin",
-          description: "Why high ROAS can yield zero profit and how to optimize true unit economics.",
-          url: "https://www.sarvopaya.com/services/d2c-marketing#revenue-economics",
-        },
-        {
-          "@type": "SiteNavigationElement",
-          name: "D2C Customer Retention Strategy",
-          description: "Unlocking 60%+ margins on repeat purchases at zero paid CAC.",
-          url: "https://www.sarvopaya.com/services/d2c-marketing#retention-strategy",
-        },
-        {
-          "@type": "SiteNavigationElement",
-          name: "6-Phase Growth Process",
-          description: "From day-one audit to aggressive quarter-two scaling.",
-          url: "https://www.sarvopaya.com/services/d2c-marketing#growth-process",
-        },
-        {
-          "@type": "SiteNavigationElement",
-          name: "D2C Marketing FAQs",
-          description: "Answers to questions on ROAS, CAC, LTV, contribution margin, creative testing, UGC, retention, CAPI, attribution, and budgets.",
-          url: "https://www.sarvopaya.com/services/d2c-marketing#faqs",
-        },
-        {
-          "@type": "SiteNavigationElement",
-          name: "Free Performance Audit",
-          description: "Uncover attribution leakage and creative bottlenecks.",
-          url: "https://www.sarvopaya.com/services/d2c-marketing#audit",
         },
       ],
     },
