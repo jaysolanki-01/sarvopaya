@@ -146,6 +146,30 @@ const faqSchema = {
         text: "Sarvopaya is a growth marketing agency based in Ahmedabad, India. We work with clients across India and globally, delivering remote-first performance marketing, SEO, and AI automation services.",
       },
     },
+    {
+      "@type": "Question",
+      name: "How soon can we get started with Sarvopaya?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Most engagements kick off within a week of our first call. We get back to you within one business day of reaching out and scope a plan tailored to where you are right now.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does Sarvopaya work with startups or only established brands?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Both. Sarvopaya has partnered with solo founders shipping their first MVP campaign as well as growth-stage brands scaling revenue predictably. Our approach adapts to your stage, not the other way around.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does Sarvopaya measure marketing success?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We agree on the metrics that matter for your business up front — pipeline, conversion, revenue — and report against them consistently. No vanity metrics, no fluff; only numbers tied to real business outcomes.",
+      },
+    },
   ],
 };
 
