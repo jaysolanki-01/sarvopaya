@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -8,10 +9,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import Logo from "@/components/Logo";
 import CTAButton from "@/components/CTAButton";
 import {
-  MegaphoneIcon,
-  ChartIcon,
-  GearIcon,
-  RocketIcon,
   SignalWaveIcon,
   BrowserPulseIcon,
   OrbitNodesIcon,
@@ -159,15 +156,15 @@ const tileGradients = [
   "from-neutral-700 to-neutral-900",
 ];
 
-const tileIcons: Record<string, ComponentType<{ className?: string }>> = {
-  "/solutions/need-more-leads": MegaphoneIcon,
-  "/solutions/need-more-sales": ChartIcon,
-  "/solutions/need-better-operations": GearIcon,
-  "/solutions/launching-a-new-product": RocketIcon,
-  "/resource/blogs": ChartIcon,
-  "/resources/blogs": ChartIcon,
-  "/resources": ChartIcon,
-  "/resources/founders-pov": MegaphoneIcon,
+const tileImages: Record<string, string> = {
+  "/solutions/need-more-leads": "/images/cards/need-more-leads.webp",
+  "/solutions/need-more-sales": "/images/cards/need-more-sales.webp",
+  "/solutions/need-better-operations": "/images/cards/need-better-operations.webp",
+  "/solutions/launching-a-new-product": "/images/cards/launching-a-new-product.webp",
+  "/resource/blogs": "/images/cards/resources-blogs.webp",
+  "/resources/blogs": "/images/cards/resources-blogs.webp",
+  "/resources": "/images/cards/resources-blogs.webp",
+  "/resources/founders-pov": "/images/cards/founders-pov.webp",
 };
 
 function ChevronIcon({ open }: { open: boolean }) {
@@ -559,7 +556,7 @@ export default function Navbar() {
             })() : (
             <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
               {activeItem.items!.map((sub, index) => {
-                const Icon = tileIcons[sub.href];
+                const tileImage = tileImages[sub.href];
                 return (
                   <motion.div
                     key={sub.href}
@@ -579,10 +576,14 @@ export default function Navbar() {
                       <div
                         className={`relative mb-4 aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br ${tileGradients[index % tileGradients.length]}`}
                       >
-                        {Icon && (
-                          <div className="absolute inset-0 flex items-center justify-center text-white/25 transition-transform duration-300 group-hover:scale-110">
-                            <Icon className="h-20 w-20 sm:h-24 sm:w-24" />
-                          </div>
+                        {tileImage && (
+                          <Image
+                            src={tileImage}
+                            alt={sub.label}
+                            fill
+                            sizes="(max-width: 1024px) 50vw, 25vw"
+                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
                         )}
                         <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
                         <span

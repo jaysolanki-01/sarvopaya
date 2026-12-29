@@ -1,14 +1,14 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import CTAButton from "@/components/CTAButton";
-import { FunnelIcon, MonitorIcon, BoltIcon, TargetIcon } from "@/components/icons";
 
 const services = [
   {
-    icon: FunnelIcon,
+    image: "/images/cards/lead-generation.webp",
     title: "Lead Generation",
     subtitle: "We design data-driven lead generation campaigns that bring the right buyers to your door. From paid ads to inbound funnels we build pipelines that fill themselves.",
     gradient: "from-black to-neutral-800",
@@ -21,7 +21,7 @@ const services = [
     href: "/services/lead-generation-growth-marketing",
   },
   {
-    icon: MonitorIcon,
+    image: "/images/cards/website-digital.webp",
     title: "Website & Digital",
     subtitle: "Your website is your most powerful salesperson. We craft fast, conversion-focused digital experiences that turn visitors into leads and leads into loyal customers.",
     gradient: "from-accent to-red-800",
@@ -34,7 +34,7 @@ const services = [
     href: "/services/website-digital-experience",
   },
   {
-    icon: BoltIcon,
+    image: "/images/cards/ai-automation.webp",
     title: "AI & Automation",
     subtitle: "We embed intelligent automation into your business from AI chatbots to workflow automation so you can do more with less effort and scale without adding headcount.",
     gradient: "from-neutral-800 to-black",
@@ -47,7 +47,7 @@ const services = [
     href: "/services/ai-automation",
   },
   {
-    icon: TargetIcon,
+    image: "/images/cards/growth-consulting.webp",
     title: "Growth Consulting",
     subtitle: "Unsure where to start? Our growth experts analyse your current digital footprint, identify gaps, and build a clear roadmap to sustainable, measurable growth.",
     gradient: "from-neutral-700 to-neutral-900",
@@ -136,10 +136,12 @@ export default function WhatWeDo() {
                       isActive ? "h-16 w-24 sm:h-40 sm:w-64" : "h-10 w-16 sm:h-16 sm:w-24"
                     }`}
                   >
-                    <service.icon
-                      className={`text-white/25 transition-all duration-500 ${
-                        isActive ? "h-14 w-14 sm:h-16 sm:w-16" : "h-7 w-7"
-                      }`}
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      fill
+                      sizes="(max-width: 640px) 96px, 256px"
+                      className="object-cover"
                     />
                   </motion.div>
 
