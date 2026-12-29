@@ -22,7 +22,11 @@ export const AudioTrack: React.FC = () => {
       {AUDIO_CONFIG.music.enabled && (
         <Audio
           src={staticFile(AUDIO_CONFIG.music.src)}
-          volume={AUDIO_CONFIG.music.duckedVolume}
+          volume={
+            AUDIO_CONFIG.voiceover.enabled
+              ? AUDIO_CONFIG.music.duckedVolume
+              : AUDIO_CONFIG.music.volume
+          }
         />
       )}
 

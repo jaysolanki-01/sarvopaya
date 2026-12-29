@@ -1,240 +1,219 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import { COLORS, FONTS } from "../../config/theme";
 import { useSceneTimeline } from "../../lib/gsapTimeline";
-import { Character } from "../../components/Character/Character";
-import { CustomerGlyph } from "../../components/BusinessIcons/BusinessIcons";
-import { EditorialHeadline, SystemEyebrow } from "../../components/Typography/EditorialText";
-import { SceneFrame } from "../../components/Transitions/SceneFrame";
+import { CinemaStage } from "../../components/Transitions/CinemaStage";
+import {
+  GhostIndex,
+  MonolithSlab,
+  PerspectiveGridFloor,
+} from "../../components/ArchitecturalForms/Monolith3D";
+import { EditorialHeadline } from "../../components/Typography/EditorialText";
 
 /**
- * SCENE 02 — THE CHANGING MARKET (8–17s · 270 frames @ 30fps)
- * Character stands at the center observing shifting trend lines, evolving customer
- * preferences, and entering competitor geometry with layered parallax.
+ * SCENE 02 — THE CHANGING MARKET (V2 Cinema Edition · 8–17s · 270f)
+ * Three rapid-cut cinematic visual beats synced to narration:
+ *  Beat A (0–3s): Sweeping live market waveform + MARKETS EVOLVE.
+ *  Beat B (3–6s): Rotating radar aperture + shifting segment cards + EXPECTATIONS CHANGE.
+ *  Beat C (6–9s): Obsidian monolith blades slam inward + COMPETITION INTENSIFIES.
  */
 export const Scene02Market: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
-
-  // Gentle scanning gaze left/right synchronized with narration beats
-  const headAngle = Math.sin(t * 1.15) * 4.5;
-  const driftX = interpolate(frame, [0, 270], [-40, 40]);
-  const pushScale = interpolate(frame, [0, 210, 270], [1.0, 1.04, 1.18], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const waveShift = interpolate(frame, [0, 270], [0, -560]);
 
   const scopeRef = useSceneTimeline((tl) => {
-    tl.fromTo(".s2-horizon", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.2 }, 0.1);
-    tl.fromTo(".s2-trend-1", { drawSVG: "0%" }, { drawSVG: "100%", duration: 2.6, ease: "power2.inOut" }, 0.2);
-    tl.fromTo(".s2-trend-2", { drawSVG: "0%" }, { drawSVG: "100%", duration: 2.8, ease: "power2.inOut" }, 0.5);
-    tl.fromTo(".s2-trend-3", { drawSVG: "0%" }, { drawSVG: "100%", duration: 2.2, ease: "power2.inOut" }, 0.9);
+    // Beat A: 0.0 -> 3.0s
+    tl.fromTo(".s2-beat-a", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.0);
+    tl.fromTo(".s2-wave-red", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.5, ease: "cinemaSnap" }, 0.15);
+    tl.fromTo(".s2-wave-white", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.7, ease: "sarvopaya" }, 0.25);
+    tl.fromTo(".s2-a-title", { y: 150, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "sarvopaya" }, 0.2);
+    tl.to(".s2-beat-a", { opacity: 0, scale: 1.08, duration: 0.35, ease: "cinemaWhip" }, 2.7);
 
-    tl.fromTo(".s2-eyebrow", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.15);
+    // Beat B: 3.0 -> 6.0s (sharp shutter switch)
+    tl.fromTo(".s2-beat-b", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "cinemaSnap" }, 2.95);
+    tl.fromTo(".s2-radar", { rotation: -45, svgOrigin: "1920 1120" }, { rotation: 65, duration: 3.2, ease: "none", svgOrigin: "1920 1120" }, 2.95);
+    tl.fromTo(".s2-seg", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: "sarvopaya" }, 3.15);
+    tl.fromTo(".s2-focus-box", { x: 0 }, { x: 716, duration: 1.1, ease: "cinemaSnap" }, 4.25);
+    tl.fromTo(".s2-b-title", { y: 150, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "sarvopaya" }, 3.05);
+    tl.to(".s2-beat-b", { opacity: 0, y: -60, duration: 0.35, ease: "cinemaWhip" }, 5.7);
 
-    // Three sequential editorial statements synced strictly with narration
-    tl.fromTo(".s2-stat-1", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.35);
-    tl.to(".s2-stat-1", { y: -40, opacity: 0, duration: 0.5 }, 2.75);
-
-    tl.fromTo(".s2-stat-2", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 3.05);
-    tl.to(".s2-stat-2", { y: -40, opacity: 0, duration: 0.5 }, 5.65);
-
-    tl.fromTo(".s2-stat-3", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 5.95);
-
-    // Customer icons & shifting preference ring
-    tl.fromTo(".s2-customer", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.15 }, 2.8);
-    tl.to(".s2-pref-ring", { x: 272, duration: 1.4, ease: "power3.inOut" }, 4.2);
-
-    // Competitor shapes entering flanks
-    tl.fromTo(".s2-comp-l", { x: -380, opacity: 0 }, { x: 0, opacity: 0.85, duration: 1.4, stagger: 0.18, ease: "power3.out" }, 5.6);
-    tl.fromTo(".s2-comp-r", { x: 380, opacity: 0 }, { x: 0, opacity: 0.85, duration: 1.4, stagger: 0.18, ease: "power3.out" }, 5.75);
-
-    // Market signal cards
-    tl.fromTo(".s2-signal", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.65, stagger: 0.2 }, 1.6);
-    tl.to(".s2-signal", { y: -24, duration: 6.0, ease: "none" }, 2.3);
+    // Beat C: 6.0 -> 9.0s (monolith blades slam inward)
+    tl.fromTo(".s2-beat-c", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.9);
+    tl.fromTo(".s2-blade-l", { x: -900, skewX: -12 }, { x: 0, skewX: -6, duration: 0.72, stagger: 0.1, ease: "cinemaSnap" }, 5.95);
+    tl.fromTo(".s2-blade-r", { x: 900, skewX: 12 }, { x: 0, skewX: 6, duration: 0.72, stagger: 0.1, ease: "cinemaSnap" }, 6.0);
+    tl.fromTo(".s2-c-title", { scale: 1.18, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "sarvopaya" }, 6.15);
+    tl.fromTo(".s2-c-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "cinemaSnap" }, 6.45);
   }, []);
 
   return (
-    <SceneFrame background={COLORS.black} fadeInFrames={10} fadeOutFrames={10}>
-      <div
-        ref={scopeRef}
-        style={{
-          position: "absolute",
-          inset: 0,
-          transform: `scale(${pushScale})`,
-          transformOrigin: "50% 60%",
-        }}
-      >
-        {/* Background parallax layer: abstract market trend lines */}
-        <svg
-          viewBox="0 0 3840 2160"
-          width={3840}
-          height={2160}
-          style={{
-            position: "absolute",
-            inset: 0,
-            transform: `translateX(${driftX * 1.4}px)`,
-          }}
-        >
-          <path className="s2-horizon" d="M 160 1640 L 3680 1640" stroke={COLORS.grey} strokeWidth={2.5} strokeOpacity={0.5} fill="none" />
-          <path
-            className="s2-trend-1"
-            d="M 0 1160 C 560 980, 920 1320, 1480 1060 C 2040 800, 2600 1240, 3840 860"
-            fill="none"
-            stroke={COLORS.white}
-            strokeWidth={3}
-            strokeOpacity={0.55}
-          />
-          <path
-            className="s2-trend-2"
-            d="M 0 1360 C 640 1200, 1280 940, 1920 1180 C 2560 1420, 3120 960, 3840 1080"
-            fill="none"
-            stroke={COLORS.grey}
-            strokeWidth={2.4}
-            strokeDasharray="10 12"
-          />
-          <path
-            className="s2-trend-3"
-            d="M 0 920 C 720 1140, 1340 680, 2080 940 C 2760 1180, 3260 720, 3840 620"
-            fill="none"
-            stroke={COLORS.red}
-            strokeWidth={3.5}
-            strokeOpacity={0.85}
-          />
-        </svg>
+    <CinemaStage sceneCode="02" sceneTitle="THE CHANGING MARKET" globalStartSec={8} fadeInFrames={5} fadeOutFrames={5}>
+      <div ref={scopeRef} style={{ position: "absolute", inset: 0 }}>
+        <GhostIndex size={1080} style={{ right: 80, top: 240 }}>
+          02
+        </GhostIndex>
+        <PerspectiveGridFloor color="rgba(255,255,255,0.11)" />
 
-        {/* Competitor geometric monoliths (parallax midground) */}
-        <svg
-          viewBox="0 0 3840 2160"
-          width={3840}
-          height={2160}
-          style={{
-            position: "absolute",
-            inset: 0,
-            transform: `translateX(${-driftX * 0.7}px)`,
-          }}
-        >
-          <polygon className="s2-comp-l" points="280,1640 420,980 680,1140 680,1640" fill="#161616" stroke={COLORS.grey} strokeWidth={2.5} />
-          <polygon className="s2-comp-l" points="640,1640 740,1120 980,1240 980,1640" fill="#111111" stroke={COLORS.white} strokeWidth={2} strokeOpacity={0.55} />
-          <polygon className="s2-comp-r" points="3560,1640 3420,920 3140,1120 3140,1640" fill="#161616" stroke={COLORS.grey} strokeWidth={2.5} />
-          <polygon className="s2-comp-r" points="3180,1640 3080,1160 2860,1280 2860,1640" fill="#111111" stroke={COLORS.white} strokeWidth={2} strokeOpacity={0.55} />
-        </svg>
-
-        {/* Digital interface market signals */}
-        {[
-          { left: 460, top: 620, label: "DEMAND SHIFT" },
-          { left: 2920, top: 640, label: "NEW ENTRANT" },
-          { left: 680, top: 880, label: "CHANNEL NOISE" },
-          { left: 2740, top: 900, label: "PRICE PRESSURE" },
-        ].map((sig) => (
-          <div
-            key={sig.label}
-            className="s2-signal"
+        {/* ── BEAT A: MARKETS EVOLVE ─────────────────────────────────── */}
+        <div className="s2-beat-a" style={{ position: "absolute", inset: 0 }}>
+          <svg
+            viewBox="0 0 4600 2160"
+            width={4600}
+            height={2160}
             style={{
               position: "absolute",
-              left: sig.left,
-              top: sig.top,
-              padding: "20px 30px",
-              border: `1.5px solid ${COLORS.grey}`,
-              background: "rgba(9,9,9,0.86)",
-              display: "flex",
-              alignItems: "center",
-              gap: 16,
+              left: waveShift,
+              top: 0,
             }}
           >
-            <span style={{ width: 10, height: 10, background: COLORS.red, display: "inline-block" }} />
-            <span
-              style={{
-                fontFamily: FONTS.body,
-                fontSize: 22,
-                fontWeight: 600,
-                letterSpacing: "0.18em",
-                color: COLORS.white,
-              }}
-            >
-              {sig.label}
-            </span>
+            {[720, 960, 1200, 1440].map((y) => (
+              <line key={y} x1={0} y1={y} x2={4600} y2={y} stroke="rgba(255,255,255,0.08)" strokeWidth={2} />
+            ))}
+            <path
+              className="s2-wave-white"
+              d="M 0 1280 C 480 1120, 820 1440, 1340 1100 C 1860 760, 2240 1280, 2820 920 C 3360 600, 3880 1080, 4600 720"
+              fill="none"
+              stroke={COLORS.white}
+              strokeWidth={4}
+              strokeOpacity={0.75}
+            />
+            <path
+              className="s2-wave-red"
+              d="M 0 1420 C 540 1320, 960 980, 1520 1240 C 2080 1500, 2560 820, 3120 940 C 3680 1060, 4120 560, 4600 500"
+              fill="none"
+              stroke={COLORS.red}
+              strokeWidth={7}
+            />
+          </svg>
+          <div style={{ position: "absolute", left: 220, top: 340 }}>
+            <div style={{ fontFamily: "monospace", fontSize: 24, letterSpacing: "0.24em", color: COLORS.red, marginBottom: 24 }}>
+              SIGNAL // 01 — VOLATILITY
+            </div>
+            <EditorialHeadline size={216} tracking="-0.04em" className="s2-a-title">
+              Markets <span style={{ color: COLORS.red }}>Evolve.</span>
+            </EditorialHeadline>
           </div>
-        ))}
+        </div>
 
-        {/* Customer preference row (foreground cue) */}
-        <div
-          style={{
-            position: "absolute",
-            left: 1460,
-            top: 1730,
-            display: "flex",
-            alignItems: "center",
-            gap: 180,
-            width: 920,
-          }}
-        >
+        {/* ── BEAT B: EXPECTATIONS CHANGE ────────────────────────────── */}
+        <div className="s2-beat-b" style={{ position: "absolute", inset: 0, opacity: 0 }}>
+          <svg viewBox="0 0 3840 2160" width={3840} height={2160} style={{ position: "absolute", inset: 0 }}>
+            <g className="s2-radar">
+              <circle cx={1920} cy={1120} r={540} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth={2} strokeDasharray="16 20" />
+              <circle cx={1920} cy={1120} r={340} fill="none" stroke={COLORS.red} strokeWidth={2.5} strokeOpacity={0.5} strokeDasharray="80 40" />
+              <line x1={1340} y1={1120} x2={2500} y2={1120} stroke="rgba(255,255,255,0.14)" strokeWidth={1.5} />
+              <line x1={1920} y1={540} x2={1920} y2={1700} stroke="rgba(255,255,255,0.14)" strokeWidth={1.5} />
+            </g>
+          </svg>
+
+          <div style={{ position: "absolute", top: 260, left: 0, right: 0 }}>
+            <EditorialHeadline align="center" size={184} tracking="-0.04em" className="s2-b-title">
+              Expectations <span style={{ color: COLORS.red }}>Change.</span>
+            </EditorialHeadline>
+          </div>
+
+          {/* 4 architectural buyer-signal cards with shifting red target frame */}
           <div
-            className="s2-pref-ring"
             style={{
               position: "absolute",
-              left: 248,
-              top: -24,
-              width: 140,
-              height: 140,
-              border: `2.5px solid ${COLORS.red}`,
-              borderRadius: "50%",
+              left: 492,
+              top: 940,
+              display: "flex",
+              gap: 56,
             }}
-          />
-          {["A", "B", "C", "D"].map((k, i) => (
-            <div key={k} className="s2-customer" style={{ textAlign: "center" }}>
-              <CustomerGlyph size={92} color={i === 1 || i === 2 ? COLORS.white : COLORS.grey} />
-            </div>
-          ))}
+          >
+            <div
+              className="s2-focus-box"
+              style={{
+                position: "absolute",
+                left: 704,
+                top: -22,
+                width: 684,
+                height: 394,
+                border: `4px solid ${COLORS.red}`,
+                pointerEvents: "none",
+                zIndex: 10,
+              }}
+            />
+            {[
+              { code: "A", label: "SPEED", sub: "Instant digital journeys" },
+              { code: "B", label: "TRUST", sub: "Distinctive brand authority" },
+              { code: "C", label: "RELEVANCE", sub: "Precision audience fit" },
+              { code: "D", label: "EXPERIENCE", sub: "Cohesive multi-channel UX" },
+            ].map((item) => (
+              <MonolithSlab
+                key={item.code}
+                width={660}
+                height={350}
+                depth={36}
+                className="s2-seg"
+              >
+                <div style={{ padding: 48, display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "monospace", fontSize: 22, color: COLORS.grey }}>
+                    <span>SHIFT // {item.code}</span>
+                    <span style={{ color: COLORS.red }}>●</span>
+                  </div>
+                  <div>
+                    <div style={{ fontFamily: FONTS.display, fontSize: 56, fontWeight: 700, color: COLORS.white, letterSpacing: "-0.02em" }}>
+                      {item.label}
+                    </div>
+                    <div style={{ fontFamily: FONTS.body, fontSize: 26, color: COLORS.grey, marginTop: 10 }}>
+                      {item.sub}
+                    </div>
+                  </div>
+                </div>
+              </MonolithSlab>
+            ))}
+          </div>
         </div>
 
-        {/* Center hero character observing the changing market */}
-        <div
-          style={{
-            position: "absolute",
-            left: 1920 - 252,
-            top: 938,
-          }}
-        >
-          <Character pose="observing" surface="dark" height={762} headAngle={headAngle} />
-        </div>
+        {/* ── BEAT C: COMPETITION INTENSIFIES ────────────────────────── */}
+        <div className="s2-beat-c" style={{ position: "absolute", inset: 0, opacity: 0, perspective: 1800 }}>
+          {/* Left obsidian blades slamming inward */}
+          <MonolithSlab width={460} height={1540} depth={90} accentEdge="top" className="s2-blade-l" style={{ position: "absolute", left: 160, top: 380 }}>
+            <div style={{ padding: 40, fontFamily: "monospace", fontSize: 20, color: COLORS.grey }}>ENTRANTS // 01</div>
+          </MonolithSlab>
+          <MonolithSlab width={340} height={1220} depth={70} className="s2-blade-l" style={{ position: "absolute", left: 660, top: 560 }}>
+            <div style={{ padding: 36, fontFamily: "monospace", fontSize: 20, color: COLORS.grey }}>PRICE // 02</div>
+          </MonolithSlab>
 
-        {/* Top centered sequential editorial statements */}
-        <div
-          style={{
-            position: "absolute",
-            top: 200,
-            left: 0,
-            right: 0,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 28,
-          }}
-        >
-          <SystemEyebrow className="s2-eyebrow" accentDot>
-            Scene 02 · The Changing Market
-          </SystemEyebrow>
-          <div style={{ position: "relative", height: 150, width: "100%" }}>
-            <div style={{ position: "absolute", inset: 0 }}>
-              <EditorialHeadline align="center" size={120} className="s2-stat-1">
-                Markets Evolve.
-              </EditorialHeadline>
-            </div>
-            <div style={{ position: "absolute", inset: 0 }}>
-              <EditorialHeadline align="center" size={120} className="s2-stat-2">
-                Expectations Change.
-              </EditorialHeadline>
-            </div>
-            <div style={{ position: "absolute", inset: 0 }}>
-              <EditorialHeadline align="center" size={120} className="s2-stat-3">
-                Competition <span style={{ color: COLORS.red }}>Intensifies.</span>
-              </EditorialHeadline>
-            </div>
+          {/* Right obsidian blades slamming inward */}
+          <MonolithSlab width={460} height={1540} depth={90} accentEdge="top" className="s2-blade-r" style={{ position: "absolute", right: 160, top: 380 }}>
+            <div style={{ padding: 40, fontFamily: "monospace", fontSize: 20, color: COLORS.grey }}>MEDIA // 03</div>
+          </MonolithSlab>
+          <MonolithSlab width={340} height={1220} depth={70} className="s2-blade-r" style={{ position: "absolute", right: 660, top: 560 }}>
+            <div style={{ padding: 36, fontFamily: "monospace", fontSize: 20, color: COLORS.grey }}>SHARE // 04</div>
+          </MonolithSlab>
+
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              zIndex: 20,
+            }}
+          >
+            <EditorialHeadline align="center" size={192} tracking="-0.04em" className="s2-c-title">
+              Competition
+            </EditorialHeadline>
+            <EditorialHeadline align="center" size={192} tracking="-0.04em" color={COLORS.red} className="s2-c-title">
+              Intensifies.
+            </EditorialHeadline>
+            <div
+              className="s2-c-bar"
+              style={{
+                width: 520,
+                height: 6,
+                background: COLORS.white,
+                marginTop: 48,
+                transformOrigin: "center center",
+              }}
+            />
           </div>
         </div>
       </div>
-    </SceneFrame>
+    </CinemaStage>
   );
 };

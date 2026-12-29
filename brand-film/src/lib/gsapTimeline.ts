@@ -5,21 +5,29 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 
-// Register GSAP plugins once globally — all plugins are 100% free as of GSAP 3.13+
+// Register GSAP plugins once globally — 100% free as of GSAP 3.13+
 gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin, CustomEase);
 
-// Create signature Sarvopaya editorial ease curve once
+// Studio-calibrated motion curves (zero cartoonish bounce)
 if (!gsap.parseEase("sarvopaya")) {
-  CustomEase.create("sarvopaya", "0.22, 1, 0.36, 1");
+  CustomEase.create("sarvopaya", "0.16, 1, 0.3, 1");
+}
+if (!gsap.parseEase("cinemaSnap")) {
+  CustomEase.create("cinemaSnap", "0.76, 0, 0.24, 1");
+}
+if (!gsap.parseEase("cinemaWhip")) {
+  CustomEase.create("cinemaWhip", "0.85, 0, 0.15, 1");
+}
+if (!gsap.parseEase("cinemaSettle")) {
+  CustomEase.create("cinemaSettle", "0.12, 0.9, 0.22, 1");
 }
 
 export { gsap, DrawSVGPlugin, MotionPathPlugin, CustomEase };
 
 /**
- * Deterministic GSAP-in-Remotion hook:
- * Builds a paused GSAP timeline once for a scene container, then seeks it to
- * the exact frame time (`frame / fps`) synchronously inside `useLayoutEffect`.
- * Guarantees zero dropped frames, perfect scrubbing, and pixel-identical MP4 exports.
+ * Deterministic GSAP-in-Remotion timeline hook.
+ * Builds a paused timeline once inside gsap.context(), then seeks synchronously
+ * to exact `frame / fps` every frame for flawless scrubbing and MP4 export.
  */
 export function useSceneTimeline<T extends HTMLElement = HTMLDivElement>(
   build: (tl: gsap.core.Timeline, root: T) => void,
@@ -51,14 +59,13 @@ export function useSceneTimeline<T extends HTMLElement = HTMLDivElement>(
   useLayoutEffect(() => {
     const tl = tlRef.current;
     if (!tl) return;
-    const t = Math.max(0, frame / fps);
-    tl.seek(t, false);
+    tl.seek(Math.max(0, frame / fps), false);
   }, [frame, fps]);
 
   return scopeRef;
 }
 
-/** Deterministic pseudo-random helper (never use Math.random() in Remotion scenes) */
+/** Deterministic PRNG (never use Math.random inside Remotion renders) */
 export function seededRandom(seed: number): () => number {
   let s = seed >>> 0;
   return () => {

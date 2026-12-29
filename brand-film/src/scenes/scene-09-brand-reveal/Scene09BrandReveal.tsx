@@ -2,56 +2,41 @@ import React from "react";
 import { Img, staticFile } from "remotion";
 import { BRAND_ASSETS, COLORS, FONTS } from "../../config/theme";
 import { useSceneTimeline } from "../../lib/gsapTimeline";
-import { SceneFrame } from "../../components/Transitions/SceneFrame";
+import { CinemaStage } from "../../components/Transitions/CinemaStage";
 
 /**
- * SCENE 09 — THE BRAND REVEAL (79–85s · 180 frames @ 30fps)
- * Pure black (#090909). Red geometric line converges and unveils the REAL official
- * Sarvopaya logo (Logo_white.png, 3564×719 RGBA — never redrawn or invented).
- * Dignified, minimal hold for brand recognition.
+ * SCENE 09 — THE BRAND REVEAL (V2 Cinema Edition · 79–85s · 180f)
+ * Precision geometric laser aperture → shutter-unfolds the REAL unmodified
+ * official Sarvopaya horizontal white wordmark + Sagittarius constellation S-mark.
+ * Zero redrawing, crisp hold for lasting executive recognition.
  */
 export const Scene09BrandReveal: React.FC = () => {
   const scopeRef = useSceneTimeline((tl) => {
-    // Red geometric line sweeps inward and vanishes cleanly as the real logo divider emerges
-    tl.fromTo(".s9-lead-line", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.0, ease: "power3.inOut" }, 0.0);
-    tl.to(".s9-lead-line", { drawSVG: "44% 56%", opacity: 0, duration: 0.7, ease: "power3.out" }, 1.15);
-    tl.fromTo(".s9-red-arc", { drawSVG: "0%", opacity: 1 }, { drawSVG: "100%", duration: 0.9, ease: "power3.inOut" }, 0.55);
-    tl.to(".s9-red-arc", { opacity: 0, duration: 0.55, ease: "power2.out" }, 1.45);
+    // 0.0–0.65s: Razor red vertical + horizontal lock-on aperture
+    tl.fromTo(".s9-axis-v", { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "cinemaWhip" }, 0.0);
+    tl.fromTo(".s9-frame", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: "cinemaSnap" }, 0.15);
+    tl.to(".s9-axis-v", { opacity: 0, duration: 0.35, ease: "power2.out" }, 0.72);
+    tl.to(".s9-frame", { opacity: 0, scale: 0.94, duration: 0.5, ease: "power2.out" }, 1.15);
 
-    // Reveal REAL official Sarvopaya wordmark + S-mark
+    // 0.45–1.6s: Real official logo clip-path shutter unfold (zero redraw!)
     tl.fromTo(
-      ".s9-logo",
-      { opacity: 0, scale: 0.95, y: 28 },
-      { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: "expo.out" },
-      1.2
+      ".s9-logo-wrap",
+      { clipPath: "inset(0 50% 0 50%)", scale: 1.08, opacity: 1 },
+      { clipPath: "inset(0 0% 0 0%)", scale: 1, duration: 1.0, ease: "cinemaSnap" },
+      0.55
     );
 
-    // Subtle red accent rule beneath logo
-    tl.fromTo(".s9-divider", { scaleX: 0 }, { scaleX: 1, duration: 0.85, ease: "power3.out" }, 1.85);
+    // Subtle crisp red rule
+    tl.fromTo(".s9-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: "cinemaSnap" }, 1.5);
 
-    // Positioning statement & signature tagline synced strictly to VO
-    tl.fromTo(
-      ".s9-positioning",
-      { opacity: 0, y: 32 },
-      { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" },
-      2.15
-    );
-    tl.fromTo(
-      ".s9-tagline",
-      { opacity: 0, y: 36 },
-      { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" },
-      3.55
-    );
-    tl.fromTo(
-      ".s9-url",
-      { opacity: 0 },
-      { opacity: 0.6, duration: 0.8 },
-      4.2
-    );
+    // Positioning & signature tagline synced strictly to VO
+    tl.fromTo(".s9-pos", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.72, ease: "sarvopaya" }, 1.8);
+    tl.fromTo(".s9-tag", { y: 42, opacity: 0, letterSpacing: "0.24em" }, { y: 0, opacity: 1, letterSpacing: "0.12em", duration: 0.85, ease: "sarvopaya" }, 3.1);
+    tl.fromTo(".s9-url", { opacity: 0 }, { opacity: 0.55, duration: 0.6 }, 3.9);
   }, []);
 
   return (
-    <SceneFrame background={COLORS.black} fadeInFrames={8} fadeOutFrames={0}>
+    <CinemaStage sceneCode="09" sceneTitle="SARVOPAYA" globalStartSec={79} fadeInFrames={4} fadeOutFrames={0} showHud={false}>
       <div
         ref={scopeRef}
         style={{
@@ -63,72 +48,76 @@ export const Scene09BrandReveal: React.FC = () => {
           justifyContent: "center",
         }}
       >
-        {/* Red geometric convergence line leading into official mark */}
-        <svg
-          viewBox="0 0 3840 2160"
-          width={3840}
-          height={2160}
-          style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
-        >
-          <path
-            className="s9-lead-line"
-            d="M 0 1080 L 3840 1080"
-            stroke={COLORS.red}
-            strokeWidth={5}
-            fill="none"
-          />
-          <path
-            className="s9-red-arc"
-            d="M 1180 860 C 1480 860, 1480 1080, 1920 1080 C 2360 1080, 2360 1300, 2660 1300"
-            stroke={COLORS.red}
-            strokeWidth={5}
-            fill="none"
-          />
-        </svg>
-
-        {/* Official unmodified Sarvopaya horizontal white logo asset (3564×719) */}
+        {/* Precision shutter lock-on axis & bracket frame */}
         <div
-          className="s9-logo"
+          className="s9-axis-v"
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: "50%",
+            width: 3,
+            background: COLORS.red,
+            transformOrigin: "center center",
+            zIndex: 15,
+          }}
+        />
+        <div
+          className="s9-frame"
+          style={{
+            position: "absolute",
+            width: 2240,
+            height: 620,
+            border: `1.5px solid rgba(255,255,255,0.28)`,
+            pointerEvents: "none",
+            zIndex: 12,
+          }}
+        />
+
+        {/* Official unmodified Sarvopaya horizontal white logo (3564×719 RGBA) */}
+        <div
+          className="s9-logo-wrap"
           style={{
             position: "relative",
-            zIndex: 10,
+            zIndex: 20,
             display: "flex",
-            justifyContent: "center",
             alignItems: "center",
+            justifyContent: "center",
+            clipPath: "inset(0 50% 0 50%)",
           }}
         >
           <Img
             src={staticFile(BRAND_ASSETS.logoWhite)}
             alt="Sarvopaya"
             style={{
-              width: 1960,
+              width: 2020,
               height: "auto",
               display: "block",
             }}
           />
         </div>
 
-        {/* Minimal red architectural divider */}
+        {/* Single razor red divider */}
         <div
-          className="s9-divider"
+          className="s9-rule"
           style={{
-            width: 240,
+            width: 260,
             height: 5,
             background: COLORS.red,
-            marginTop: 72,
-            marginBottom: 54,
+            marginTop: 76,
+            marginBottom: 56,
             transformOrigin: "center center",
           }}
         />
 
         {/* Positioning line */}
         <div
-          className="s9-positioning"
+          className="s9-pos"
           style={{
             fontFamily: FONTS.body,
             fontSize: 38,
             fontWeight: 500,
-            letterSpacing: "0.22em",
+            letterSpacing: "0.24em",
             textTransform: "uppercase",
             color: COLORS.grey,
             textAlign: "center",
@@ -137,14 +126,14 @@ export const Scene09BrandReveal: React.FC = () => {
           A Strategic Growth Partner For Ambitious Businesses.
         </div>
 
-        {/* Signature brand tagline */}
+        {/* Signature tagline */}
         <div
-          className="s9-tagline"
+          className="s9-tag"
           style={{
             fontFamily: FONTS.display,
-            fontSize: 64,
+            fontSize: 68,
             fontWeight: 700,
-            letterSpacing: "0.1em",
+            letterSpacing: "0.12em",
             textTransform: "uppercase",
             color: COLORS.white,
             marginTop: 34,
@@ -154,22 +143,22 @@ export const Scene09BrandReveal: React.FC = () => {
           Make The Audience <span style={{ color: COLORS.red }}>Move.</span>
         </div>
 
-        {/* Subtle editorial domain anchor */}
+        {/* Subtle domain lock */}
         <div
           className="s9-url"
           style={{
             position: "absolute",
-            bottom: 110,
-            fontFamily: FONTS.body,
-            fontSize: 24,
-            letterSpacing: "0.24em",
+            bottom: 112,
+            fontFamily: "monospace",
+            fontSize: 22,
+            letterSpacing: "0.28em",
             textTransform: "uppercase",
             color: COLORS.grey,
           }}
         >
-          sarvopaya.com
+          SARVOPAYA.COM
         </div>
       </div>
-    </SceneFrame>
+    </CinemaStage>
   );
 };

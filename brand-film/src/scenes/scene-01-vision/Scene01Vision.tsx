@@ -1,175 +1,301 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import { COLORS, FONTS } from "../../config/theme";
 import { useSceneTimeline } from "../../lib/gsapTimeline";
-import { Character } from "../../components/Character/Character";
-import { DoodleLine } from "../../components/DoodleLine/DoodleLine";
-import { EditorialHeadline, SystemEyebrow } from "../../components/Typography/EditorialText";
-import { SceneFrame } from "../../components/Transitions/SceneFrame";
+import { CinemaStage } from "../../components/Transitions/CinemaStage";
+import {
+  GhostIndex,
+  MonolithSlab,
+  PerspectiveGridFloor,
+} from "../../components/ArchitecturalForms/Monolith3D";
+import { EditorialHeadline } from "../../components/Typography/EditorialText";
+
+const TOWERS = [
+  { left: 2120, height: 640, width: 250, depth: 80, top: 880, accent: false },
+  { left: 2410, height: 920, width: 290, depth: 110, top: 600, accent: true },
+  { left: 2740, height: 1140, width: 320, depth: 120, top: 380, accent: false },
+  { left: 3100, height: 760, width: 260, depth: 90, top: 760, accent: false },
+  { left: 3390, height: 520, width: 220, depth: 70, top: 1000, accent: false },
+];
 
 /**
- * SCENE 01 — THE VISION (0–8s · 240 frames @ 30fps)
- * Pure black opening → thin white line draws across horizon →
- * founder enters & constructs geometric business environment →
- * camera pulls back to reveal full landscape.
+ * SCENE 01 — THE VISION (V2 Cinema Edition · 0–8s · 240f)
+ * Instant 0–2s hook: red laser crosshair locks → monumental VISION. slams →
+ * 3D obsidian monolith skyline erupts from a sweeping perspective grid with
+ * an ascending red trajectory slicing straight through the architecture.
  */
 export const Scene01Vision: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
 
-  // Smooth deterministic stride while entering (0.7s -> 2.7s), settling into standing/working
-  const isWalking = t >= 0.7 && t < 2.7;
-  const pose = isWalking ? "walking" : t < 5.6 ? "working" : "standing";
-  const stridePhase = isWalking ? (t - 0.7) * Math.PI * 2.2 : 0;
-
-  const cameraScale = interpolate(frame, [0, 120, 240], [1.14, 1.04, 0.94], {
+  // Dynamic continuous camera glide: fast initial dive, authoritative pull-back
+  const camScale = interpolate(frame, [0, 32, 130, 240], [1.26, 1.06, 1.0, 0.96], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const camX = interpolate(frame, [0, 240], [120, -40], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const gridPanY = interpolate(frame, [0, 240], [140, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   const scopeRef = useSceneTimeline((tl) => {
-    tl.fromTo(".s1-horizon", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.5, ease: "power2.inOut" }, 0.25);
-    tl.fromTo(".s1-grid", { opacity: 0 }, { opacity: 0.28, duration: 1.4, ease: "power2.out" }, 0.9);
+    // 0.0–1.0s INSTANT VISUAL HOOK: red crosshair laser lock + shutter flash
+    tl.fromTo(".s1-laser-h", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "cinemaWhip" }, 0.0);
+    tl.fromTo(".s1-laser-v", { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "cinemaWhip" }, 0.05);
+    tl.fromTo(".s1-reticle", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "cinemaSnap" }, 0.1);
+    tl.to(".s1-reticle, .s1-laser-v, .s1-laser-h", { opacity: 0, duration: 0.45, ease: "power2.out" }, 1.15);
 
+    // Beat 1: Monumental flash word "VISION."
     tl.fromTo(
-      ".s1-character",
-      { x: -420, opacity: 0 },
-      { x: 0, opacity: 1, duration: 1.9, ease: "power3.out" },
-      0.7
+      ".s1-hook-word",
+      { clipPath: "inset(0 100% 0 0)", x: -80, opacity: 1 },
+      { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.55, ease: "cinemaSnap" },
+      0.35
+    );
+    tl.to(".s1-hook-word", { opacity: 0, x: -120, duration: 0.45, ease: "cinemaWhip" }, 1.55);
+
+    // Beat 2: Perspective floor + obsidian architectural monoliths erupt upward
+    tl.fromTo(".s1-floor", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.9);
+    tl.fromTo(
+      ".s1-tower",
+      { y: 900, opacity: 0, rotateY: -22 },
+      { y: 0, opacity: 1, rotateY: -14, duration: 1.0, stagger: 0.1, ease: "sarvopaya" },
+      1.35
     );
 
-    // Architectural buildings & storefront draw in staggered sequence
-    tl.fromTo(".s1-build-1", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.4, ease: "power2.inOut", stagger: 0.14 }, 1.6);
-    tl.fromTo(".s1-build-2", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.3, ease: "power2.inOut", stagger: 0.12 }, 2.1);
-    tl.fromTo(".s1-store", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.3, ease: "power2.inOut", stagger: 0.1 }, 2.5);
-    tl.fromTo(".s1-screen", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.2, ease: "power2.inOut", stagger: 0.1 }, 2.9);
-    tl.fromTo(".s1-chart", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.4, ease: "power3.out" }, 3.3);
-    tl.fromTo(".s1-accent-dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.12 }, 4.2);
+    // Ascending signature red growth vector cuts diagonally through the skyline
+    tl.fromTo(".s1-vector", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.25, ease: "cinemaSnap" }, 2.6);
+    tl.fromTo(".s1-vector-node", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, stagger: 0.14 }, 3.1);
 
-    // Typography reveal synced with voiceover
-    tl.fromTo(".s1-eyebrow", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 1.1);
-    tl.fromTo(".s1-headline", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, 1.5);
-    tl.fromTo(".s1-subline", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power3.out" }, 2.2);
-    tl.fromTo(".s1-subtext", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 4.2);
+    // Beat 3: Left-aligned brutalist Swiss editorial lockup
+    tl.fromTo(".s1-ghost", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 1.0 }, 1.5);
+    tl.fromTo(".s1-head-1", { y: 180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.72, ease: "sarvopaya" }, 1.85);
+    tl.fromTo(".s1-head-2", { y: 180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.72, ease: "sarvopaya" }, 2.05);
+    tl.fromTo(".s1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "cinemaSnap" }, 2.55);
+    tl.fromTo(".s1-sub", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 3.7);
+    tl.fromTo(".s1-meta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55 }, 4.2);
 
-    // Gentle expansion cue heading into Scene 02
-    tl.to(".s1-env", { scale: 1.06, opacity: 0.85, duration: 1.1, ease: "power2.in" }, 6.9);
+    // Aggressive optical zoom exit into Scene 02
+    tl.to(".s1-world", { scale: 1.18, x: -260, opacity: 0.2, duration: 0.75, ease: "cinemaWhip" }, 7.25);
   }, []);
 
   return (
-    <SceneFrame background={COLORS.black} fadeInFrames={6} fadeOutFrames={10}>
+    <CinemaStage sceneCode="01" sceneTitle="THE VISION" globalStartSec={0} fadeInFrames={4} fadeOutFrames={6}>
       <div
         ref={scopeRef}
+        className="s1-world"
         style={{
           position: "absolute",
           inset: 0,
-          transform: `scale(${cameraScale})`,
-          transformOrigin: "50% 58%",
+          transform: `scale(${camScale}) translateX(${camX}px)`,
+          transformOrigin: "58% 52%",
         }}
       >
-        {/* Architectural SVG environment */}
-        <svg
-          className="s1-env"
-          viewBox="0 0 3840 2160"
-          width={3840}
-          height={2160}
-          style={{ position: "absolute", inset: 0 }}
-        >
-          {/* Subtle architectural blueprint grid */}
-          <g className="s1-grid" opacity={0}>
-            {[640, 1280, 1920, 2560, 3200].map((x) => (
-              <line key={`v-${x}`} x1={x} y1={240} x2={x} y2={1660} stroke={COLORS.grey} strokeWidth={1} strokeOpacity={0.28} strokeDasharray="6 14" />
-            ))}
-            {[540, 920, 1300].map((y) => (
-              <line key={`h-${y}`} x1={260} y1={y} x2={3580} y2={y} stroke={COLORS.grey} strokeWidth={1} strokeOpacity={0.22} strokeDasharray="6 14" />
-            ))}
-          </g>
+        {/* Monumental subtle ghost numeral */}
+        <GhostIndex className="s1-ghost" size={1100} style={{ left: 100, top: 260 }}>
+          01
+        </GhostIndex>
 
-          {/* Thin white horizon line drawing across the black screen */}
-          <DoodleLine d="M 180 1640 L 3660 1640" strokeWidth={4} className="s1-horizon" />
+        {/* Sweeping architectural perspective grid */}
+        <PerspectiveGridFloor
+          className="s1-floor"
+          color="rgba(255,255,255,0.16)"
+          style={{ transform: `translateY(${gridPanY}px)` }}
+        />
 
-          {/* Building tower 1 */}
-          <DoodleLine d="M 1360 1640 V 880 H 1680 V 1640" strokeWidth={3.5} className="s1-build-1" />
-          <DoodleLine d="M 1420 980 H 1620 M 1420 1080 H 1620 M 1420 1180 H 1620 M 1420 1280 H 1620 M 1420 1380 H 1620" strokeWidth={2} color={COLORS.grey} className="s1-build-1" />
-
-          {/* Tall headquarters building */}
-          <DoodleLine d="M 1720 1640 V 640 H 2080 V 1640" strokeWidth={4} className="s1-build-2" />
-          <DoodleLine d="M 1780 760 H 1890 V 860 H 1780 Z M 1920 760 H 2020 V 860 H 1920 Z" strokeWidth={2.2} color={COLORS.grey} className="s1-build-2" />
-          <DoodleLine d="M 1780 940 H 2020 M 1780 1040 H 2020 M 1780 1140 H 2020 M 1780 1240 H 2020 M 1780 1340 H 2020" strokeWidth={2} color={COLORS.grey} className="s1-build-2" />
-
-          {/* Modern storefront */}
-          <DoodleLine d="M 2130 1640 V 1260 H 2610 V 1640" strokeWidth={3.5} className="s1-store" />
-          <DoodleLine d="M 2110 1260 L 2150 1180 H 2590 L 2630 1260" strokeWidth={3} className="s1-store" />
-          <DoodleLine d="M 2190 1640 V 1370 H 2360 V 1640" strokeWidth={2.5} color={COLORS.grey} className="s1-store" />
-          <DoodleLine d="M 2410 1370 H 2550 V 1500 H 2410 Z" strokeWidth={2.5} color={COLORS.grey} className="s1-store" />
-
-          {/* Floating digital interface screen */}
-          <DoodleLine d="M 2690 880 H 3160 V 1200 H 2690 Z" strokeWidth={3.2} className="s1-screen" />
-          <DoodleLine d="M 2690 950 H 3160" strokeWidth={2} color={COLORS.grey} className="s1-screen" />
-          <DoodleLine d="M 2740 1020 H 2940 M 2740 1070 H 2880 M 2740 1120 H 3020" strokeWidth={2.4} color={COLORS.grey} className="s1-screen" />
-
-          {/* Growth chart ascending */}
-          <DoodleLine d="M 2730 1560 H 3360 M 2730 1560 V 1290" strokeWidth={2.6} color={COLORS.grey} className="s1-screen" />
-          <DoodleLine
-            d="M 2760 1520 L 2900 1470 L 3030 1490 L 3190 1380 L 3340 1300"
-            strokeWidth={5}
-            color={COLORS.red}
-            className="s1-chart"
-          />
-
-          {/* Subtle red focal anchor nodes */}
-          <circle className="s1-accent-dot" cx={3340} cy={1300} r={12} fill={COLORS.red} />
-          <circle className="s1-accent-dot" cx={1900} cy={640} r={9} fill={COLORS.red} />
-          <circle className="s1-accent-dot" cx={2690} cy={880} r={8} fill={COLORS.red} />
-        </svg>
-
-        {/* Canonical geometric business-owner character */}
+        {/* Instant 0–2s laser crosshair hook */}
         <div
-          className="s1-character"
+          className="s1-laser-h"
           style={{
             position: "absolute",
-            left: 720,
-            top: 938,
+            left: 0,
+            right: 0,
+            top: 1080,
+            height: 3,
+            background: COLORS.red,
+            transformOrigin: "center center",
+            zIndex: 25,
+          }}
+        />
+        <div
+          className="s1-laser-v"
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: 1920,
+            width: 3,
+            background: COLORS.red,
+            transformOrigin: "center center",
+            zIndex: 25,
+          }}
+        />
+        <div
+          className="s1-reticle"
+          style={{
+            position: "absolute",
+            left: 1920 - 150,
+            top: 1080 - 150,
+            width: 300,
+            height: 300,
+            border: `2px solid ${COLORS.white}`,
+            zIndex: 26,
+          }}
+        />
+
+        {/* Monumental Beat-1 Flash Word */}
+        <div
+          className="s1-hook-word"
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontFamily: FONTS.display,
+            fontSize: 420,
+            fontWeight: 700,
+            letterSpacing: "-0.045em",
+            color: COLORS.white,
+            zIndex: 28,
+            pointerEvents: "none",
           }}
         >
-          <Character pose={pose} surface="dark" height={762} stridePhase={stridePhase} />
+          VISION<span style={{ color: COLORS.red }}>.</span>
         </div>
 
-        {/* Left-aligned editorial typography */}
-        <div style={{ position: "absolute", left: 260, top: 230, maxWidth: 1400 }}>
-          <SystemEyebrow className="s1-eyebrow" accentDot>
-            Scene 01 · The Vision
-          </SystemEyebrow>
-          <div style={{ marginTop: 32 }}>
-            <EditorialHeadline size={126} className="s1-headline">
-              Building Takes Vision.
-            </EditorialHeadline>
-          </div>
+        {/* 3D obsidian monolith skyline */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            perspective: 2000,
+            perspectiveOrigin: "72% 45%",
+          }}
+        >
+          {TOWERS.map((tw, idx) => (
+            <MonolithSlab
+              key={idx}
+              width={tw.width}
+              height={tw.height}
+              depth={tw.depth}
+              accentEdge={tw.accent ? "top" : "none"}
+              className="s1-tower"
+              style={{
+                position: "absolute",
+                left: tw.left,
+                top: tw.top,
+              }}
+            >
+              {/* Crisp internal architectural floor mullions */}
+              <div style={{ padding: 28, display: "flex", flexDirection: "column", gap: 38, height: "100%" }}>
+                {Array.from({ length: Math.floor(tw.height / 92) }).map((_, r) => (
+                  <div
+                    key={r}
+                    style={{
+                      height: 1.5,
+                      background:
+                        r === 0 && tw.accent
+                          ? COLORS.red
+                          : "rgba(255,255,255,0.14)",
+                    }}
+                  />
+                ))}
+              </div>
+              {tw.accent && (
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 30,
+                    left: 28,
+                    fontFamily: "monospace",
+                    fontSize: 20,
+                    letterSpacing: "0.2em",
+                    color: COLORS.red,
+                  }}
+                >
+                  SCALE // 01
+                </div>
+              )}
+            </MonolithSlab>
+          ))}
+        </div>
+
+        {/* Ascending diagonal red growth vector cutting through skyline */}
+        <svg viewBox="0 0 3840 2160" width={3840} height={2160} style={{ position: "absolute", inset: 0, zIndex: 18 }}>
+          <path
+            className="s1-vector"
+            d="M 1920 1540 L 2360 1240 L 2660 1160 L 3080 680 L 3660 320"
+            fill="none"
+            stroke={COLORS.red}
+            strokeWidth={7}
+            strokeLinecap="square"
+          />
+          {[
+            [2360, 1240],
+            [2660, 1160],
+            [3080, 680],
+            [3660, 320],
+          ].map(([cx, cy], i) => (
+            <circle key={i} className="s1-vector-node" cx={cx} cy={cy} r={i === 3 ? 18 : 11} fill={i === 3 ? COLORS.white : COLORS.red} stroke={COLORS.red} strokeWidth={i === 3 ? 6 : 0} />
+          ))}
+        </svg>
+
+        {/* Brutalist left-aligned Swiss editorial lockup */}
+        <div style={{ position: "absolute", left: 220, top: 580, maxWidth: 1700, zIndex: 20 }}>
+          <EditorialHeadline size={214} tracking="-0.04em" className="s1-head-1">
+            Building
+          </EditorialHeadline>
+          <EditorialHeadline size={214} tracking="-0.04em" className="s1-head-2">
+            Takes <span style={{ color: COLORS.red }}>Vision.</span>
+          </EditorialHeadline>
+
           <div
-            className="s1-subline"
+            className="s1-rule"
             style={{
+              width: 360,
               height: 6,
-              width: 220,
               background: COLORS.red,
-              marginTop: 40,
+              marginTop: 52,
               transformOrigin: "left center",
             }}
           />
+
           <div
-            className="s1-subtext"
+            className="s1-sub"
             style={{
               fontFamily: FONTS.body,
-              fontSize: 40,
-              color: COLORS.grey,
-              marginTop: 32,
-              letterSpacing: "0.02em",
+              fontSize: 48,
+              fontWeight: 400,
+              color: COLORS.softWhite,
+              marginTop: 42,
+              letterSpacing: "-0.01em",
             }}
           >
             Scaling it takes more than ambition.
           </div>
+
+          <div
+            className="s1-meta"
+            style={{
+              marginTop: 84,
+              display: "flex",
+              gap: 64,
+              fontFamily: "monospace",
+              fontSize: 22,
+              letterSpacing: "0.2em",
+              color: COLORS.grey,
+            }}
+          >
+            <span>SARVOPAYA FILM</span>
+            <span>//</span>
+            <span>BEYOND MARKETING</span>
+          </div>
         </div>
       </div>
-    </SceneFrame>
+    </CinemaStage>
   );
 };

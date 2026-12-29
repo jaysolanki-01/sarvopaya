@@ -1,214 +1,191 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import { COLORS, FONTS } from "../../config/theme";
 import { useSceneTimeline } from "../../lib/gsapTimeline";
-import { Character } from "../../components/Character/Character";
-import { EditorialHeadline, SystemEyebrow } from "../../components/Typography/EditorialText";
-import { SceneFrame } from "../../components/Transitions/SceneFrame";
+import { CinemaStage } from "../../components/Transitions/CinemaStage";
+import { MonolithSlab, PerspectiveGridFloor } from "../../components/ArchitecturalForms/Monolith3D";
+import { EditorialHeadline } from "../../components/Typography/EditorialText";
 
-const MILESTONES = [
-  { num: "01", title: "UNDERSTAND.", sub: "Business goals, economics & context", x: 760 },
-  { num: "02", title: "IDENTIFY.", sub: "High-leverage opportunities & gaps", x: 1920 },
-  { num: "03", title: "EXECUTE WITH PURPOSE.", sub: "Coordinated action that compounds", x: 3080 },
+const STEPS = [
+  { num: "01", title: "UNDERSTAND.", sub: "Business goals, economics & context" },
+  { num: "02", title: "IDENTIFY.", sub: "High-leverage opportunities & gaps" },
+  { num: "03", title: "EXECUTE.", sub: "Coordinated action with purpose" },
 ];
 
-const ALIGNED_SYSTEM = ["STRATEGY", "CREATIVE", "PERFORMANCE", "TECHNOLOGY"];
-
 /**
- * SCENE 08 — PURPOSEFUL EXECUTION (69–79s · 300 frames @ 30fps)
- * Simplified, confident editorial roadmap. Character walks through 3 milestones
- * while the unified system moves forward in quiet synchrony along the red line.
+ * SCENE 08 — PURPOSEFUL EXECUTION (V2 Cinema Edition · 69–79s · 300f)
+ * Sweeping forward runway toward a sharp vanishing horizon with 3 monolith
+ * milestone pillars lighting sequentially before slamming in MAKE EVERY EFFORT COUNT.
  */
 export const Scene08Execution: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
 
-  const isWalking = t < 5.6 || t > 8.4;
-  const pose = isWalking ? "walking" : "pointing";
-  const charX = interpolate(frame, [0, 170, 250, 300], [380, 1680, 1680, 4120], {
+  const horizonZoom = interpolate(frame, [0, 300], [1, 1.14], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const stridePhase = isWalking ? t * Math.PI * 2.2 : 0;
 
   const scopeRef = useSceneTimeline((tl) => {
-    tl.fromTo(".s8-eyebrow", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.2);
+    // Red vanishing runway streaks straight toward horizon
+    tl.fromTo(".s8-runway", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.4, ease: "cinemaSnap" }, 0.1);
+    tl.fromTo(".s8-floor", { opacity: 0 }, { opacity: 1, duration: 0.9 }, 0.0);
 
-    // Unified red roadmap line sweeping steadily forward
-    tl.fromTo(".s8-roadmap", { drawSVG: "0%" }, { drawSVG: "100%", duration: 4.5, ease: "power2.inOut" }, 0.3);
+    // 3 obsidian milestone pillars lock in sequentially
+    tl.fromTo(".s8-p-0", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "sarvopaya" }, 0.45);
+    tl.fromTo(".s8-p-1", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "sarvopaya" }, 1.65);
+    tl.fromTo(".s8-p-2", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "sarvopaya" }, 2.95);
 
-    // Three milestones lock cleanly synced to VO
-    tl.fromTo(".s8-m-0", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "expo.out" }, 0.8);
-    tl.fromTo(".s8-m-1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "expo.out" }, 2.1);
-    tl.fromTo(".s8-m-2", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "expo.out" }, 3.4);
+    // Active red indicator pulses smoothly along the 3 steps
+    tl.fromTo(".s8-scan", { x: 0 }, { x: 1140, duration: 1.2, ease: "cinemaSnap" }, 1.5);
+    tl.to(".s8-scan", { x: 2280, duration: 1.2, ease: "cinemaSnap" }, 2.8);
 
-    // Connected discipline strip moves quietly in alignment
-    tl.fromTo(".s8-chip", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.14 }, 1.2);
-    tl.to(".s8-chip-track", { x: 140, duration: 7.0, ease: "none" }, 1.6);
+    // Disciplines synchronized strip
+    tl.fromTo(".s8-strip", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 3.8);
 
-    // Dominant statement synced with "make every effort count"
-    tl.fromTo(".s8-headline", { y: 110, opacity: 0 }, { y: 0, opacity: 1, duration: 0.95, ease: "expo.out" }, 6.0);
-    tl.fromTo(".s8-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 6.5);
+    // Final impactful verdict synced with "We're here to make every effort count."
+    tl.to(".s8-pillars-wrap", { opacity: 0.22, scale: 0.96, duration: 0.55, ease: "cinemaWhip" }, 5.6);
+    tl.fromTo(".s8-final-1", { y: 150, opacity: 0 }, { y: 0, opacity: 1, duration: 0.72, ease: "sarvopaya" }, 5.85);
+    tl.fromTo(".s8-final-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "cinemaSnap" }, 6.35);
+    tl.to(".s8-scene-body", { scale: 1.12, opacity: 0, duration: 0.55, ease: "cinemaWhip" }, 9.4);
   }, []);
 
   return (
-    <SceneFrame background={COLORS.black} fadeInFrames={10} fadeOutFrames={10}>
-      <div ref={scopeRef} style={{ position: "absolute", inset: 0 }}>
-        {/* Clean horizon & red purposeful roadmap line */}
+    <CinemaStage sceneCode="08" sceneTitle="PURPOSEFUL EXECUTION" globalStartSec={69} fadeInFrames={5} fadeOutFrames={5}>
+      <div
+        ref={scopeRef}
+        className="s8-scene-body"
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: `scale(${horizonZoom})`,
+          transformOrigin: "50% 44%",
+        }}
+      >
+        <PerspectiveGridFloor className="s8-floor" color="rgba(255,255,255,0.13)" />
+
+        {/* Architectural red vanishing runway lines */}
         <svg viewBox="0 0 3840 2160" width={3840} height={2160} style={{ position: "absolute", inset: 0 }}>
-          <line x1={0} y1={1700} x2={3840} y2={1700} stroke={COLORS.grey} strokeWidth={2} strokeOpacity={0.3} />
-          <path
-            className="s8-roadmap"
-            d="M 160 1040 L 3680 1040"
-            stroke={COLORS.red}
-            strokeWidth={6}
-            strokeLinecap="round"
-            fill="none"
-          />
+          <path className="s8-runway" d="M 1920 820 L 420 2160" stroke={COLORS.red} strokeWidth={4} strokeOpacity={0.55} fill="none" />
+          <path className="s8-runway" d="M 1920 820 L 3420 2160" stroke={COLORS.red} strokeWidth={4} strokeOpacity={0.55} fill="none" />
+          <path className="s8-runway" d="M 1920 820 L 1920 2160" stroke={COLORS.red} strokeWidth={6} fill="none" />
+          <circle cx={1920} cy={820} r={10} fill={COLORS.red} />
         </svg>
 
-        {/* Quiet synchronized discipline strip above roadmap */}
+        {/* Three monumental milestone monoliths */}
         <div
-          className="s8-chip-track"
+          className="s8-pillars-wrap"
           style={{
             position: "absolute",
             left: 260,
-            top: 430,
+            top: 560,
             display: "flex",
-            gap: 28,
+            gap: 100,
           }}
         >
-          {ALIGNED_SYSTEM.map((name) => (
-            <div
-              key={name}
-              className="s8-chip"
-              style={{
-                padding: "18px 36px",
-                border: `1.5px solid rgba(255,255,255,0.45)`,
-                background: COLORS.charcoal,
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-              }}
+          {/* Active travelling red top-frame highlight */}
+          <div
+            className="s8-scan"
+            style={{
+              position: "absolute",
+              left: 0,
+              top: -6,
+              width: 1040,
+              height: 6,
+              background: COLORS.red,
+              zIndex: 15,
+            }}
+          />
+
+          {STEPS.map((st, idx) => (
+            <MonolithSlab
+              key={st.num}
+              width={1040}
+              height={540}
+              depth={64}
+              className={`s8-p-${idx}`}
             >
-              <span style={{ width: 9, height: 9, background: COLORS.red, display: "inline-block" }} />
-              <span
-                style={{
-                  fontFamily: FONTS.body,
-                  fontSize: 22,
-                  fontWeight: 600,
-                  letterSpacing: "0.18em",
-                  color: COLORS.white,
-                }}
-              >
-                {name}
-              </span>
-            </div>
+              <div style={{ padding: 64, height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "monospace", fontSize: 24, color: COLORS.red }}>
+                  <span>PHASE // {st.num}</span>
+                  <span style={{ color: COLORS.grey }}>→</span>
+                </div>
+                <div>
+                  <div style={{ fontFamily: FONTS.display, fontSize: 88, fontWeight: 700, color: COLORS.white, letterSpacing: "-0.03em", lineHeight: 1 }}>
+                    {st.title}
+                  </div>
+                  <div style={{ fontFamily: FONTS.body, fontSize: 30, color: COLORS.grey, marginTop: 20 }}>
+                    {st.sub}
+                  </div>
+                </div>
+              </div>
+            </MonolithSlab>
           ))}
         </div>
 
-        {/* Three editorial roadmap milestones anchored precisely on y=1040 */}
-        {MILESTONES.map((m, idx) => (
-          <React.Fragment key={m.num}>
-            <div
-              className={`s8-m-${idx}`}
-              style={{
-                position: "absolute",
-                left: m.x - 340,
-                top: 760,
-                width: 680,
-                textAlign: "center",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: FONTS.body,
-                  fontSize: 22,
-                  fontWeight: 600,
-                  letterSpacing: "0.22em",
-                  color: COLORS.red,
-                  marginBottom: 16,
-                }}
-              >
-                {m.num}
-              </div>
-              <div
-                style={{
-                  fontFamily: FONTS.display,
-                  fontSize: 52,
-                  fontWeight: 700,
-                  color: COLORS.white,
-                  letterSpacing: "0.02em",
-                  lineHeight: 1.08,
-                }}
-              >
-                {m.title}
-              </div>
-              <div
-                style={{
-                  fontFamily: FONTS.body,
-                  fontSize: 24,
-                  color: COLORS.grey,
-                  marginTop: 14,
-                }}
-              >
-                {m.sub}
-              </div>
-            </div>
-            <div
-              className={`s8-m-${idx}`}
-              style={{
-                position: "absolute",
-                left: m.x - 14,
-                top: 1026,
-                width: 28,
-                height: 28,
-                borderRadius: "50%",
-                background: COLORS.black,
-                border: `5px solid ${COLORS.red}`,
-                zIndex: 5,
-              }}
-            />
-          </React.Fragment>
-        ))}
+        {/* Synchronized quiet capabilities ribbon */}
+        <div
+          className="s8-strip"
+          style={{
+            position: "absolute",
+            top: 1245,
+            left: 0,
+            right: 0,
+            display: "flex",
+            justifyContent: "center",
+            zIndex: 12,
+          }}
+        >
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 48,
+              padding: "20px 48px",
+              background: "rgba(9,9,9,0.94)",
+              border: "1.5px solid rgba(255,255,255,0.18)",
+              fontFamily: "monospace",
+              fontSize: 24,
+              letterSpacing: "0.24em",
+              color: COLORS.softWhite,
+            }}
+          >
+            {["STRATEGY", "CREATIVE", "PERFORMANCE", "TECHNOLOGY"].map((cap) => (
+              <span key={cap} style={{ display: "inline-flex", alignItems: "center", gap: 14 }}>
+                <span style={{ width: 9, height: 9, background: COLORS.red, display: "inline-block" }} />
+                {cap}
+              </span>
+            ))}
+          </div>
+        </div>
 
-        {/* Founder moving purposefully cleanly below roadmap line on floor y=1700 */}
+        {/* Final impactful editorial statement */}
         <div
           style={{
             position: "absolute",
-            left: charX,
-            top: 1080,
-            zIndex: 10,
+            inset: 0,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 30,
+            pointerEvents: "none",
           }}
         >
-          <Character pose={pose} surface="dark" height={675} stridePhase={stridePhase} />
-        </div>
-
-        {/* Header */}
-        <div style={{ position: "absolute", left: 260, top: 150 }}>
-          <SystemEyebrow className="s8-eyebrow" accentDot>
-            Scene 08 · Purposeful Execution
-          </SystemEyebrow>
-        </div>
-
-        {/* Final statement lockup */}
-        <div style={{ position: "absolute", left: 260, right: 260, bottom: 150 }}>
-          <EditorialHeadline align="center" size={120} className="s8-headline">
+          <EditorialHeadline align="center" size={186} tracking="-0.045em" className="s8-final-1">
             Make Every Effort <span style={{ color: COLORS.red }}>Count.</span>
           </EditorialHeadline>
           <div
-            className="s8-rule"
+            className="s8-final-rule"
             style={{
-              height: 5,
-              width: 300,
+              width: 520,
+              height: 6,
               background: COLORS.red,
-              margin: "32px auto 0",
+              marginTop: 48,
               transformOrigin: "center center",
             }}
           />
         </div>
       </div>
-    </SceneFrame>
+    </CinemaStage>
   );
 };

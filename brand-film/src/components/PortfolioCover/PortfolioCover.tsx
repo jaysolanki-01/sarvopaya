@@ -152,7 +152,7 @@ export const PortfolioCover: React.FC<{
         flexDirection: "column",
         justifyContent: "space-between",
         boxSizing: "border-box",
-        boxShadow: "0 44px 100px rgba(0,0,0,0.55)",
+        boxShadow: "0 26px 48px rgba(0,0,0,0.52)",
         position: "relative",
         overflow: "hidden",
         ...style,
