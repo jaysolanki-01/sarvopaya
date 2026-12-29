@@ -235,7 +235,7 @@ Sarvopaya recommends a three-tier RTO defense protocol:
 3. **Algorithmic Fraud Gating:** Disabling Cash-on-Delivery for delivery pin codes with historical delivery failure rates exceeding 25%.
 
 ### How do I contact or hire Sarvopaya?
-Brands and founders can book a complimentary 30-minute growth diagnostic session directly with founder Jay Solanki via https://cal.com/jaysolanki/30min, submit an inquiry at https://sarvopaya.com/contact, email jay@sarvopaya.com, or message via WhatsApp at +91 92655 03415.
+Brands and founders can book a complimentary 30-minute growth diagnostic session directly with founder Jay Solanki via https://cal.com/jaysolanki/30min, submit an inquiry at https://www.sarvopaya.com/contact, email jay@sarvopaya.com, or message via WhatsApp at +91 92655 03415.
 
 ---
 

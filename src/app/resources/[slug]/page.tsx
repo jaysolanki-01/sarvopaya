@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProjectDetail from "@/components/ProjectDetail";
 import { getProjectBySlug, projects } from "@/lib/projects";
@@ -61,13 +61,13 @@ export default async function ProjectPage({
     name: project.title,
     description: project.summary,
     image: project.image,
-    url: `https://sarvopaya.com/resources/${project.slug}`,
+    url: `https://www.sarvopaya.com/resources/${project.slug}`,
     about: project.industry,
     keywords: [project.category, project.industry, ...project.services].join(", "),
     creator: {
       "@type": "Organization",
       name: "Sarvopaya",
-      url: "https://sarvopaya.com",
+      url: "https://www.sarvopaya.com",
     },
   };
 
