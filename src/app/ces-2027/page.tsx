@@ -736,6 +736,7 @@ function ContactSection() {
     budget: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [loadedAt] = useState(() => String(Date.now()));
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -749,7 +750,7 @@ function ContactSection() {
       const res = await fetch("/api/ces-2027/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, _t: loadedAt }),
       });
       if (!res.ok) throw new Error("failed");
       setStatus("done");
@@ -856,6 +857,8 @@ function ContactSection() {
                   onSubmit={handleSubmit}
                   className="space-y-5"
                 >
+                  {/* Bot protection: honeypot */}
+                  <input type="text" name="_hp" aria-hidden="true" tabIndex={-1} autoComplete="off" style={{ position: "absolute", left: "-9999px", opacity: 0, pointerEvents: "none", height: 0 }} />
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                       <label className="block mb-1.5">

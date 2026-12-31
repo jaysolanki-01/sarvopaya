@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateWorkEmail } from "@/lib/workEmail";
+import { getClientIp, checkRateLimit, checkBotSignals } from "@/lib/botProtection";
 
 const BREVO_LIST_ID = 5;
 const BREVO_BASE = "https://api.brevo.com/v3";
@@ -88,11 +89,22 @@ function notificationEmail(name: string, email: string, phone: string, service: 
 }
 
 export async function POST(req: NextRequest) {
-  let body: { name?: string; email?: string; phone?: string; service?: string; note?: string; recaptchaToken?: string; requireWorkEmail?: boolean };
+  // Rate limit check
+  const ip = getClientIp(req);
+  if (!checkRateLimit(ip)) {
+    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+  }
+
+  let body: { name?: string; email?: string; phone?: string; service?: string; note?: string; requireWorkEmail?: boolean; _hp?: string; _t?: string };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+  }
+
+  // Bot signal checks (honeypot + timing) — silent 200 so bots think they succeeded
+  if (checkBotSignals(body)) {
+    return NextResponse.json({ success: true });
   }
 
   const { name, email, phone, service, note, requireWorkEmail } = body;

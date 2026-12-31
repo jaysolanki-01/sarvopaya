@@ -12,6 +12,7 @@ export default function LeadPopup() {
   const [visible, setVisible] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [loadedAt] = useState(() => String(Date.now()));
 
   useEffect(() => {
     if (isDedicatedAeoPage) return;
@@ -50,6 +51,8 @@ export default function LeadPopup() {
           phone:   fd.get("phone") as string,
           service: "Popup Lead",
           note:    "Submitted via 15-second popup",
+          _hp:     fd.get("_hp") as string,
+          _t:      fd.get("_t") as string,
         }),
       });
 
@@ -139,6 +142,9 @@ export default function LeadPopup() {
 
                 {/* Form */}
                 <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+                  {/* Bot protection: honeypot + load timestamp */}
+                  <input type="text" name="_hp" aria-hidden="true" tabIndex={-1} autoComplete="off" style={{ position: "absolute", left: "-9999px", opacity: 0, pointerEvents: "none", height: 0 }} />
+                  <input type="hidden" name="_t" value={loadedAt} readOnly />
                   <input
                     type="text"
                     name="name"

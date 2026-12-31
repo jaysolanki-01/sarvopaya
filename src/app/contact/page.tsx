@@ -82,6 +82,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const [loadedAt] = useState(() => String(Date.now()));
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -95,6 +96,8 @@ export default function ContactPage() {
       phone:   fd.get("phone") as string,
       service: fd.get("service") as string,
       note:    fd.get("note") as string,
+      _hp:     fd.get("_hp") as string,
+      _t:      fd.get("_t") as string,
     };
 
     try {
@@ -170,6 +173,9 @@ export default function ContactPage() {
               onSubmit={handleSubmit}
               className="mt-10 flex flex-col gap-4"
             >
+              {/* Bot protection: honeypot + load timestamp */}
+              <input type="text" name="_hp" aria-hidden="true" tabIndex={-1} autoComplete="off" style={{ position: "absolute", left: "-9999px", opacity: 0, pointerEvents: "none", height: 0 }} />
+              <input type="hidden" name="_t" value={loadedAt} readOnly />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <input
                   type="text"
