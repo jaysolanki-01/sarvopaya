@@ -60,9 +60,21 @@ export default function CountryPage({
   const ctaBackHref = isCity ? "/services" : "/locations";
   const ctaBackLabel = isCity ? "Explore Our Services" : "All Markets";
 
+  const pageUrl = `${siteUrl}${urlBase ? `${urlBase}/` : "/"}${slug}`;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        name: h1,
+        description: intro.slice(0, 160),
+        url: pageUrl,
+        isPartOf: { "@id": "https://www.sarvopaya.com/#website" },
+        about: { "@id": "https://www.sarvopaya.com/#organization" },
+        inLanguage: "en",
+      },
       {
         "@type": ["LocalBusiness", "ProfessionalService"],
         "@id": "https://www.sarvopaya.com/#organization",
@@ -113,7 +125,7 @@ export default function CountryPage({
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
           { "@type": "ListItem", position: 2, name: breadcrumbParent?.name ?? "Locations", item: breadcrumbParent?.url ?? `${siteUrl}/locations` },
-          { "@type": "ListItem", position: 3, name: h1, item: `${siteUrl}${urlBase ? `${urlBase}/` : "/"}${slug}` },
+          { "@type": "ListItem", position: 3, name: h1, item: pageUrl },
         ],
       },
       {

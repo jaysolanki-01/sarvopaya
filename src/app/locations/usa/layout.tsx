@@ -1,9 +1,10 @@
 ﻿import type { Metadata } from "next";
+import React from "react";
 
 export const metadata: Metadata = {
   title: "AI Automation Agency USA | Growth Marketing | Sarvopaya",
   description:
-    "Sarvopaya is an AI automation and growth marketing agency serving US businesses. Enterprise-quality AI workflows, performance marketing and SEO at competitive India pricing.",
+    "AI automation and growth marketing agency for US businesses. Enterprise-quality AI workflows, performance marketing and SEO at competitive India pricing.",
   keywords: [
     "AI automation agency USA",
     "marketing automation agency USA",
@@ -20,8 +21,33 @@ export const metadata: Metadata = {
       "x-default": "https://www.sarvopaya.com/locations/usa",
     },
   },
+  openGraph: {
+    title: "AI Automation Agency USA | Growth Marketing | Sarvopaya",
+    description:
+      "AI automation and growth marketing agency for US businesses. Enterprise-quality AI workflows, performance marketing and SEO at competitive India pricing.",
+    url: "https://www.sarvopaya.com/locations/usa",
+    siteName: "Sarvopaya",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/locations/usa/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "AI Automation & Growth Marketing for US Businesses | Sarvopaya",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Automation Agency USA | Growth Marketing | Sarvopaya",
+    description:
+      "AI automation and growth marketing agency for US businesses. Enterprise-quality AI workflows, performance marketing and SEO at competitive India pricing.",
+    creator: "@sarvopaya",
+    images: ["/locations/usa/opengraph-image"],
+  },
 };
 
 export default function USALayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <>{children}</>;
 }
