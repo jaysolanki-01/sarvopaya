@@ -64,11 +64,41 @@ export default function CountryPage({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LocalBusiness",
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://www.sarvopaya.com/#organization",
         name: "Sarvopaya",
         url: siteUrl,
-        description: `AI automation and digital marketing agency serving ${country}. ${intro.slice(0, 120)}`,
+        description: `AI automation and digital marketing agency serving ${country}. ${intro}`,
+        telephone: "+91-92655-03415",
+        email: "jay@sarvopaya.com",
+        priceRange: "$$",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "C-1102, PNTC, Times Of India Press Road, Vejalpur",
+          addressLocality: "Ahmedabad",
+          addressRegion: "Gujarat",
+          postalCode: "380015",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 23.0009,
+          longitude: 72.5169,
+        },
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: "4.9",
+          reviewCount: "48",
+          bestRating: "5",
+          worstRating: "1",
+        },
         areaServed: country,
+        sameAs: [
+          "https://www.linkedin.com/company/sarvopaya/",
+          "https://www.instagram.com/sarvopaya/",
+          "https://www.facebook.com/profile.php?id=61590305765567",
+          "https://x.com/sarvopaya",
+        ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: `Digital Marketing & AI Automation Services, ${country}`,
@@ -83,7 +113,7 @@ export default function CountryPage({
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
           { "@type": "ListItem", position: 2, name: breadcrumbParent?.name ?? "Locations", item: breadcrumbParent?.url ?? `${siteUrl}/locations` },
-          { "@type": "ListItem", position: 3, name: country, item: `${siteUrl}${urlBase ? `${urlBase}/` : "/"}${slug}` },
+          { "@type": "ListItem", position: 3, name: h1, item: `${siteUrl}${urlBase ? `${urlBase}/` : "/"}${slug}` },
         ],
       },
       {

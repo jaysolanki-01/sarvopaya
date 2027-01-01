@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Best Digital Marketing Agency in Ahmedabad | Sarvopaya",
   description:
-    "Sarvopaya is Ahmedabad's leading digital marketing agency. We help businesses in Ahmedabad grow with performance marketing, SEO, social media and AI-powered strategies.",
+    "Sarvopaya is Ahmedabad's leading digital marketing agency. We help businesses grow with performance marketing, SEO, social media and AI-powered strategies.",
   keywords: [
     "best digital marketing agency in Ahmedabad",
     "digital marketing agency Ahmedabad",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/images/og-image.webp",
+        url: "/best-digital-marketing-agency-ahmedabad/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Sarvopaya — Best Digital Marketing Agency in Ahmedabad",
@@ -39,7 +39,8 @@ export const metadata: Metadata = {
     title: "Best Digital Marketing Agency in Ahmedabad | Sarvopaya",
     description:
       "Sarvopaya is Ahmedabad's leading digital marketing agency. Performance marketing, SEO and AI-powered growth strategies.",
-    images: ["/images/og-image.webp"],
+    creator: "@sarvopaya",
+    images: ["/best-digital-marketing-agency-ahmedabad/opengraph-image"],
   },
 };
 

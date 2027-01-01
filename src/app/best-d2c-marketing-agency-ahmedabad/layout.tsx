@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/images/og-image.webp",
+        url: "/best-d2c-marketing-agency-ahmedabad/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Sarvopaya — Best D2C Marketing Agency in Ahmedabad",
@@ -39,7 +39,8 @@ export const metadata: Metadata = {
     title: "Best D2C Marketing Agency in Ahmedabad | Sarvopaya",
     description:
       "Sarvopaya is Ahmedabad's top D2C marketing agency. Meta and Google ads, conversion funnels and retention for direct-to-consumer brands.",
-    images: ["/images/og-image.webp"],
+    creator: "@sarvopaya",
+    images: ["/best-d2c-marketing-agency-ahmedabad/opengraph-image"],
   },
 };
 

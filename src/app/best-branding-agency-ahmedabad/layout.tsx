@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/images/og-image.webp",
+        url: "/best-branding-agency-ahmedabad/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Sarvopaya — Best Branding Agency in Ahmedabad",
@@ -39,7 +39,8 @@ export const metadata: Metadata = {
     title: "Best Branding Agency in Ahmedabad | Sarvopaya",
     description:
       "Sarvopaya is Ahmedabad's leading branding agency. Brand identities, visual systems and creative campaigns for ambitious businesses.",
-    images: ["/images/og-image.webp"],
+    creator: "@sarvopaya",
+    images: ["/best-branding-agency-ahmedabad/opengraph-image"],
   },
 };
 
