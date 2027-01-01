@@ -33,6 +33,7 @@ export const AUTHOR_PERSON_SCHEMA = {
     "https://www.sarvopaya.com/resources/founders-pov",
     "https://www.linkedin.com/company/sarvopaya/",
     "https://www.instagram.com/sarvopaya/",
+    "https://x.com/sarvopaya",
   ],
 };
 

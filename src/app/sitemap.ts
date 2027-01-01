@@ -84,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic blog posts, auto-updates as blogPosts.ts grows
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${BASE}/${post.slug}`,
-    lastModified: now,
+    lastModified: new Date(post.dateModified ?? post.date),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -92,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic founder POV posts
   const povEntries: MetadataRoute.Sitemap = founderPovs.map((post) => ({
     url: `${BASE}/resources/founders-pov/${post.slug}`,
-    lastModified: now,
+    lastModified: new Date(post.date),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
