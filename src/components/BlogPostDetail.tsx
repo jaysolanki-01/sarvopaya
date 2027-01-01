@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CTAButton from "@/components/CTAButton";
 import D2CIndustryConversionChart from "@/components/D2CIndustryConversionChart";
+import RelatedPosts from "@/components/RelatedPosts";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const up = {
@@ -463,6 +464,9 @@ export default function BlogPostDetail({
                 </div>
               </motion.div>
             )}
+
+            {/* ── RELATED POSTS ── */}
+            <RelatedPosts currentSlug={post.slug} tag={post.tag} />
 
             {/* ── AUTHOR BIO CARD (E-E-A-T) ── */}
             <motion.div

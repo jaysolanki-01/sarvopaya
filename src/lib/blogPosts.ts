@@ -1882,7 +1882,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "17 min read",
     author: "Jay Solanki",
     metaTitle: "12 Best D2C Marketing Channels in 2027 | Sarvopaya",
-    metaDescription: "Compare the 12 most effective D2C marketing channels — CAC:LTV benchmarks, best-fit brand stages, and how to allocate budget across paid, organic, and owned media.",
+    metaDescription: "Compare 12 top D2C marketing channels — CAC:LTV benchmarks, best-fit brand stages, and how to allocate budget across paid, organic, and owned media.",
     excerpt:
       "The 12 most effective D2C marketing channels in 2027. Compare CAC:LTV benchmarks and conversion architecture across paid, organic, and retention channels.",
     sections: [
