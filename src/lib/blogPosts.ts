@@ -935,6 +935,7 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
+    image: "/images/blog-customer-retention-d2c-marketing-guide.webp",
     metaTitle: "Customer Retention for D2C Brands: Full Guide | Sarvopaya",
     metaDescription: "Learn why retention is the profit engine for D2C brands. Repeat purchase rates, LTV optimization, and WhatsApp retention flows that reduce CAC long-term.",
     excerpt:
@@ -1654,6 +1655,7 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
+    image: "/images/blog-how-d2c-brands-acquire-first-1000-customers.webp",
     metaTitle: "Get Your First 1,000 D2C Customers | Sarvopaya",
     metaDescription: "A playbook for early-stage D2C founders: proven tactics to acquire your first 1,000 customers with low budgets, organic channels, and targeted paid ads.",
     excerpt:
@@ -3732,7 +3734,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "best-10-d2c-marketing-agency-india",
     title: "Best 10 D2C Marketing Agencies in India (2026 Edition)",
-    image: "/images/best-10-d2c-marketing-agencies-india-banner.webp",
+    image: "/images/blog-best-10-d2c-marketing-agency-india.webp",
     date: "2026-11-01",
     tag: "D2C Marketing",
     readTime: "18 min read",

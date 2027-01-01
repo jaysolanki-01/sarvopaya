@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "fs/promises";
+import path from "path";
 import { getBlogPostBySlug } from "@/lib/blogPosts";
 
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
 
 export default async function Image({
   params,
@@ -11,6 +12,22 @@ export default async function Image({
 }) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
+
+  // If the post has a custom image, serve it directly from the public folder
+  if (post?.image) {
+    try {
+      const imagePath = path.join(process.cwd(), "public", post.image);
+      const imageData = await readFile(imagePath);
+      const ext = path.extname(post.image).toLowerCase().slice(1);
+      const mimeType = ext === "webp" ? "image/webp" : ext === "jpg" || ext === "jpeg" ? "image/jpeg" : "image/png";
+      return new Response(imageData, {
+        headers: { "Content-Type": mimeType, "Cache-Control": "public, max-age=31536000, immutable" },
+      });
+    } catch {
+      // Fall through to generated image if file not found
+    }
+  }
+
   const title = post?.title ?? "Sarvopaya Blog";
   const tag = post?.tag ?? "Growth Insights";
 
@@ -141,6 +158,6 @@ export default async function Image({
         </div>
       </div>
     ),
-    { ...size }
+    { width: 1200, height: 630 }
   );
 }
