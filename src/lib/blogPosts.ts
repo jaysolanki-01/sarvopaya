@@ -51,6 +51,7 @@ export type BlogPost = {
   readTime: string;
   author: string;
   image?: string;
+  dateModified?: string;
   metaTitle?: string;
   metaDescription?: string;
   sections: BlogSection[];
@@ -3648,6 +3649,28 @@ export const blogPosts: BlogPost[] = [
         body: "Audit your CM2 on a SKU-by-SKU basis. Frequently, 20% of your product catalog generates 90% of your CM2, while popular top-sellers are secretly draining working capital on shipping weight and return logistics. Prioritize high CM2 items in your paid creative briefs to drive durable, compounding growth.",
       },
     ],
+    faqs: [
+      {
+        question: "What is contribution margin in ecommerce?",
+        answer: "Contribution margin in ecommerce is the revenue remaining after subtracting all variable costs directly tied to producing and selling a product — including cost of goods sold (COGS), shipping, payment processing, and returns. It shows how much each order actually contributes to covering fixed costs and generating profit, unlike ROAS which only measures ad spend efficiency.",
+      },
+      {
+        question: "What is the difference between CM1, CM2, and CM3 for D2C brands?",
+        answer: "CM1 (Gross Contribution Margin) is revenue minus product COGS. CM2 (Order-Level Contribution Margin) is CM1 minus variable fulfillment costs like shipping, pick-and-pack, and payment gateway fees. CM3 (Marketing Contribution Margin) is CM2 minus total direct ad spend across all paid channels. CM3 is the most important number — if it's positive on first purchase, every repeat order is nearly pure profit.",
+      },
+      {
+        question: "What is a good contribution margin percentage for a D2C brand?",
+        answer: "A healthy D2C brand typically targets a CM2 of 40–55% and a CM3 of 15–30% on first-time customer acquisition. Brands with CM3 near zero on the first order can still be profitable if repeat purchase rates are high and LTV is strong. The benchmark varies significantly by category — fashion has lower CM2 due to returns, while supplements and consumables often achieve CM2 above 60%.",
+      },
+      {
+        question: "Why is contribution margin more important than ROAS for D2C brands?",
+        answer: "ROAS (Return on Ad Spend) is a platform metric that ignores COGS, shipping costs, returns, and payment fees. A 4x ROAS can mean losing money if product margins are thin. Contribution margin (especially CM3) accounts for all variable costs, giving a true picture of whether each marketing rupee is generating real profit or just revenue. Brands that optimize for CM3 instead of ROAS consistently scale more sustainably.",
+      },
+      {
+        question: "How can D2C brands track contribution margin in real time?",
+        answer: "Real-time contribution margin tracking requires integrating Shopify or WooCommerce order data, carrier APIs for shipping costs, payment gateway fee data, and ad platform spend data into a unified dashboard (typically Google BigQuery + Looker or a Metabase setup). Automation webhooks sync these data sources every few hours, allowing growth teams to identify and kill unprofitable ad sets within 24–48 hours rather than discovering margin leakage at month-end.",
+      },
+    ],
   },
   {
     slug: "n8n-marketing-automation-playbook",
@@ -3678,6 +3701,28 @@ export const blogPosts: BlogPost[] = [
         body: "Unlike consumer AI tools, enterprise n8n workflows keep all customer data within your isolated cloud environment. Credentials are stored in AES-256 encrypted vaults, and API payloads are excluded from public model training datasets.",
       },
     ],
+    faqs: [
+      {
+        question: "What is n8n and how is it used in marketing automation?",
+        answer: "n8n is an open-source workflow automation tool that connects apps, APIs, and databases through a visual node-based interface. In marketing, it automates tasks like lead qualification, CRM syncing, WhatsApp follow-ups, email sequences, and campaign reporting — without the per-task pricing of tools like Zapier. It can be self-hosted, keeping customer data within your own infrastructure.",
+      },
+      {
+        question: "How do you build a lead qualification engine with n8n?",
+        answer: "A lead qualification engine in n8n typically follows four steps: (1) a webhook node captures form submissions in real time, (2) data enrichment nodes ping APIs like Apollo.io or Clearbit for company and contact data, (3) an AI node (using Claude or GPT-4) scores the lead against your Ideal Customer Profile, and (4) routing nodes send high-score leads an instant WhatsApp message with a booking link while alerting your sales team on Slack.",
+      },
+      {
+        question: "Can n8n replace Zapier for marketing automation?",
+        answer: "Yes. n8n covers most of what Zapier does and adds significant advantages: self-hosting keeps data private, there is no per-task pricing (critical for high-volume automation), and advanced nodes like AI agents, code blocks, and webhook listeners enable more complex workflows. The tradeoff is that n8n requires more technical setup. For agencies and D2C brands handling thousands of leads monthly, n8n typically reduces automation costs by 60–80% versus Zapier enterprise plans.",
+      },
+      {
+        question: "How does AI improve lead qualification in n8n workflows?",
+        answer: "By routing the lead's enriched data through an LLM prompt (typically Claude or GPT-4), the workflow can score ICP fit, detect spam or low-intent signals, categorise the inquiry by service type, and generate a personalised first-response message — all in under 10 seconds. This removes manual triage from sales teams and ensures every high-value lead receives an immediate, context-aware follow-up instead of a generic auto-reply.",
+      },
+      {
+        question: "Is n8n safe for handling customer data in marketing workflows?",
+        answer: "n8n is highly secure when self-hosted. Credentials are stored in AES-256 encrypted vaults, workflow data stays within your own server environment, and API payloads are never shared with third-party model providers unless you explicitly configure an AI node. Unlike SaaS automation tools where data passes through the vendor's infrastructure, self-hosted n8n gives you full control over data residency and access logs.",
+      },
+    ],
   },
   {
     slug: "technical-seo-geo-checklist-2026",
@@ -3704,6 +3749,28 @@ export const blogPosts: BlogPost[] = [
         body: "Before publishing new landing pages or product hubs, verify:\n• All canonical headers match rendered canonical tags exactly.\n• No critical internal navigation links rely on client-side onClick handlers.\n• All core content is rendered in initial server HTML response.\n• Breadcrumb structured data matches the site hierarchy precisely.\n• Core Web Vitals (INP < 200ms, LCP < 2.0s, CLS < 0.05) pass on mobile.",
       },
     ],
+    faqs: [
+      {
+        question: "What is GEO (Generative Engine Optimization)?",
+        answer: "Generative Engine Optimization (GEO) is the practice of structuring website content so that AI-powered search engines — like Google SGE, ChatGPT Search, and Perplexity AI — cite your pages in their generated answers. Unlike traditional SEO which targets keyword rankings, GEO focuses on information density, structured data, citable quote blocks, and entity authority so that language models can extract and attribute your content accurately.",
+      },
+      {
+        question: "How is GEO different from traditional SEO?",
+        answer: "Traditional SEO optimises for ranking positions in a list of blue links by targeting keywords, building backlinks, and improving page authority. GEO optimises for being cited inside AI-generated answers, which requires concise factual statements, comprehensive structured data (Schema.org), verified author credentials (E-E-A-T), and fast server-rendered HTML. A page can rank #1 in traditional SEO and never appear in an AI answer — and vice versa.",
+      },
+      {
+        question: "How do you optimise content to be cited by ChatGPT or Perplexity?",
+        answer: "To get cited in ChatGPT Search or Perplexity, focus on four things: (1) write in clear, factual, directly-answerable sentences rather than vague marketing prose, (2) implement comprehensive JSON-LD structured data including FAQPage, Article, and Organization schemas, (3) ensure all content is server-rendered so AI crawlers can index it without executing JavaScript, and (4) build topical authority by covering a subject comprehensively across multiple interlinked pages rather than in a single thin article.",
+      },
+      {
+        question: "What technical SEO factors matter most for AI search in 2027?",
+        answer: "In 2027, the most critical technical factors for AI search visibility are: server-side rendering (content must be in the initial HTML response), Core Web Vitals (INP under 200ms, LCP under 2.0s), clean canonical tag implementation, comprehensive Schema.org structured data with nested entity relationships, and verified E-E-A-T signals including author pages with real credentials. Sites that rely heavily on client-side JavaScript for content rendering are frequently omitted from AI retrieval pipelines.",
+      },
+      {
+        question: "How do you check if your site appears in Google SGE results?",
+        answer: "To check SGE visibility, search for your target queries in Google Search Labs (with SGE enabled) and note whether your domain appears as a cited source. You can also use tools like Semrush's AI Overview tracker or manually test queries where you expect your content to be authoritative. For a technical audit, verify that your pages have relevant FAQPage and Article structured data, that server-rendered content matches the indexed version in Google Search Console, and that your Core Web Vitals pass in Google's PageSpeed Insights.",
+      },
+    ],
   },
   {
     slug: "creative-fatigue-meta-ads-system",
@@ -3728,6 +3795,28 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Automated Creative Performance Scoring",
         body: "We set up automated rules: any creative whose 3-second hook retention is below 28% is paused after 1,000 impressions. Variations with hook retention above 35% and checkout conversion rate above 3% receive automated budget scaling. This systematizes creative strategy into an algorithmic feedback loop rather than a subjective guessing game.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is creative fatigue in Meta Ads?",
+        answer: "Creative fatigue in Meta Ads occurs when an ad has been shown to the same audience too many times, causing performance to deteriorate. As ad frequency rises, click-through rates drop, CPMs increase (because Meta penalises low-engagement ads in its auction), and ROAS falls. Creative fatigue is the primary reason why winning ads stop performing after 2–4 weeks of scaling — the creative itself hasn't changed, but the audience's response to it has.",
+      },
+      {
+        question: "How do you know when your Meta ads have creative fatigue?",
+        answer: "Key signals of creative fatigue on Meta include: ad frequency exceeding 3–4 in a 7-day window, 3-second video view rate dropping below 25%, CTR (link click-through rate) declining by 20%+ week-over-week while budget stays constant, and CPM rising sharply without a change in targeting. You can monitor these metrics in Meta Ads Manager under the Delivery and Performance columns at the ad level.",
+      },
+      {
+        question: "What is the 3x3 modular creative testing framework for Meta Ads?",
+        answer: "The 3x3 modular framework produces 27 unique ad variations from a single production shoot by combining three hooks (the first 3 seconds), three value proposition bodies, and three calls-to-action. Each variation isolates one variable, so the media buying team can identify exactly which hook drives thumb-stop rate and which CTA drives checkout. This approach continuously feeds new creative into the account without the cost of filming entirely new ads every week.",
+      },
+      {
+        question: "How often should you refresh Meta ad creatives to avoid fatigue?",
+        answer: "For most D2C brands spending ₹5–50L per month on Meta, plan to introduce new creative variations every 2–3 weeks. At higher spend levels (₹50L+/month), the refresh cycle shortens to 7–10 days because audiences are exposed to ads faster. The trigger to refresh should be data-driven: pause creatives when frequency exceeds 3 or when CTR drops 20%+ from its peak, rather than on a fixed schedule.",
+      },
+      {
+        question: "What metrics should you track to manage creative fatigue on Meta Ads?",
+        answer: "Track these five metrics at the ad level to proactively manage creative fatigue: (1) Ad Frequency (7-day) — pause above 3.5, (2) 3-second video view rate — investigate below 25%, (3) Hook rate (ThruPlay/3-second views) — benchmark above 15%, (4) CTR (all) — flag a 20%+ week-over-week decline, and (5) CPM trend — a rising CPM with stable targeting signals audience exhaustion. Set automated rules in Meta Ads Manager to alert or pause fatigue-signalling creatives instantly.",
       },
     ],
   },

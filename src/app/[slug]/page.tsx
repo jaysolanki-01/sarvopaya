@@ -61,7 +61,7 @@ export default async function ShortBlogPage({
       description: post.excerpt,
       url: `https://www.sarvopaya.com/${post.slug}`,
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: post.dateModified ?? "2027-01-01",
       image: {
         "@type": "ImageObject",
         url: post.image ? `https://www.sarvopaya.com${post.image}` : "https://www.sarvopaya.com/images/homepage-og.webp",
