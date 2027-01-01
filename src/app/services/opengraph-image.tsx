@@ -1,0 +1,47 @@
+import { ImageResponse } from "next/og";
+
+export const size = { width: 1200, height: 630 };
+
+export default function Image() {
+  const title = "Growth Marketing Services";
+  const tag = "Every Channel. One Agency.";
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          background: "#080808",
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-end",
+          padding: "60px 72px",
+          fontFamily: "system-ui, sans-serif",
+          position: "relative",
+        }}
+      >
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 5, background: "#ed2830" }} />
+        <div style={{ position: "absolute", top: 52, left: 72, fontSize: 20, fontWeight: 700, color: "#ffffff", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+          SARVOPAYA
+        </div>
+        <div style={{ position: "absolute", bottom: -20, right: 40, fontSize: 160, fontWeight: 900, color: "rgba(237,40,48,0.06)", letterSpacing: "-0.04em", lineHeight: 1 }}>
+          SERVICES
+        </div>
+        <div style={{ display: "flex", alignItems: "center", marginBottom: 20 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: "#ed2830", textTransform: "uppercase", letterSpacing: "0.18em", background: "rgba(237,40,48,0.12)", padding: "6px 14px", borderRadius: 4, border: "1px solid rgba(237,40,48,0.3)" }}>
+            {tag}
+          </div>
+        </div>
+        <div style={{ fontSize: 54, fontWeight: 800, color: "#ffffff", lineHeight: 1.18, maxWidth: 950, letterSpacing: "-0.02em" }}>
+          {title}
+        </div>
+        <div style={{ marginTop: 36, display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ width: 32, height: 3, background: "#ed2830", borderRadius: 2 }} />
+          <div style={{ fontSize: 15, color: "rgba(255,255,255,0.4)", letterSpacing: "0.06em" }}>sarvopaya.com</div>
+        </div>
+      </div>
+    ),
+    { width: 1200, height: 630 }
+  );
+}

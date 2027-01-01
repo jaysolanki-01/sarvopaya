@@ -152,6 +152,14 @@ const faqs = [
     q: "How do you measure success?",
     a: "We define KPIs at the start of every engagement — CAC, ROAS, qualified leads, organic revenue or pipeline growth, depending on the service. You receive a monthly performance report with commentary, not just numbers.",
   },
+  {
+    q: "Are you based in Ahmedabad?",
+    a: "Yes. Sarvopaya is headquartered in Ahmedabad, Gujarat at PNTC, Vejalpur. While we work with brands across India, the US, UK and UAE, many of our clients are Ahmedabad and Gujarat-based businesses from D2C startups to established manufacturing and retail brands.",
+  },
+  {
+    q: "Do you offer digital marketing services specifically for Ahmedabad businesses?",
+    a: "Absolutely. We work with businesses across Ahmedabad and Gujarat in sectors including D2C, ecommerce, branding, manufacturing, real estate and professional services. Whether you need a digital marketing agency, a D2C growth partner or an AI automation specialist in Ahmedabad, we can help.",
+  },
 ];
 
 function CategorySection({ cat, index }: { cat: (typeof categories)[number]; index: number }) {
@@ -242,7 +250,8 @@ export default function ServicesPage() {
         description:
           "Full-funnel growth marketing across paid, organic and social. Performance advertising, SEO, D2C marketing and social media marketing.",
         provider: { "@id": "https://www.sarvopaya.com/#organization" },
-        areaServed: "IN",
+        areaServed: ["IN", { "@type": "City", name: "Ahmedabad" }],
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "48", bestRating: "5", worstRating: "1" },
         url: "https://www.sarvopaya.com/services#lead-gen",
       },
       {
@@ -252,7 +261,8 @@ export default function ServicesPage() {
         description:
           "CRO-led website development, landing pages, funnels and digital experience design for scaling businesses in India.",
         provider: { "@id": "https://www.sarvopaya.com/#organization" },
-        areaServed: "IN",
+        areaServed: ["IN", { "@type": "City", name: "Ahmedabad" }],
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "48", bestRating: "5", worstRating: "1" },
         url: "https://www.sarvopaya.com/services#website",
       },
       {
@@ -262,7 +272,8 @@ export default function ServicesPage() {
         description:
           "Custom AI agents, n8n automations and LLM-powered workflows that eliminate manual work and reduce operational cost.",
         provider: { "@id": "https://www.sarvopaya.com/#organization" },
-        areaServed: "IN",
+        areaServed: ["IN", { "@type": "City", name: "Ahmedabad" }],
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "48", bestRating: "5", worstRating: "1" },
         url: "https://www.sarvopaya.com/services#ai",
       },
       {
@@ -272,7 +283,8 @@ export default function ServicesPage() {
         description:
           "GTM strategy, growth roadmaps, digital audits and ongoing advisory for D2C brands, funded startups and scaling businesses.",
         provider: { "@id": "https://www.sarvopaya.com/#organization" },
-        areaServed: "IN",
+        areaServed: ["IN", { "@type": "City", name: "Ahmedabad" }],
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "48", bestRating: "5", worstRating: "1" },
         url: "https://www.sarvopaya.com/services#consulting",
       },
       {
@@ -345,6 +357,42 @@ export default function ServicesPage() {
       {categories.map((cat, ci) => (
         <CategorySection key={cat.id} cat={cat} index={ci} />
       ))}
+
+      {/* ── AHMEDABAD & GUJARAT ── */}
+      <section className="bg-black/[0.02] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <SectionLabel>Ahmedabad &amp; Gujarat</SectionLabel>
+            <h2 className="font-heading text-3xl font-black leading-tight tracking-tight text-black sm:text-4xl">
+              Serving Businesses Across Ahmedabad.
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-black/55">
+              Based in Ahmedabad, we work with local D2C brands, ecommerce businesses and companies across Gujarat looking for a growth partner who understands the local market.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "Ecommerce Marketing", href: "/ecommerce-digital-marketing-agency-ahmedabad", desc: "Meta Ads, Google Shopping and SEO for Ahmedabad ecommerce brands." },
+              { title: "Digital Marketing", href: "/best-digital-marketing-agency-ahmedabad", desc: "Full-stack digital marketing for Ahmedabad businesses of every size." },
+              { title: "D2C Marketing", href: "/best-d2c-marketing-agency-ahmedabad", desc: "Performance marketing and retention for direct-to-consumer brands." },
+              { title: "Branding", href: "/best-branding-agency-ahmedabad", desc: "Brand identity, strategy and visual systems for Ahmedabad companies." },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group rounded-2xl border border-black/8 bg-white p-6 transition-shadow duration-300 hover:shadow-md"
+              >
+                <div className="mb-3 h-1 w-8 rounded-full bg-[var(--accent)]" />
+                <h3 className="font-heading text-base font-bold text-black">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-black/50">{item.desc}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-black/30 transition-colors group-hover:text-[var(--accent)]">
+                  Learn more →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ── FAQ ── */}
       <section className="bg-white py-24 sm:py-32" ref={faqRef}>

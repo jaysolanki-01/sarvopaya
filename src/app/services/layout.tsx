@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.sarvopaya.com/og-image.jpg",
+        url: "/services/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Growth Marketing Services | Sarvopaya",
@@ -44,7 +44,8 @@ export const metadata: Metadata = {
     title: "Growth Marketing Services India | Sarvopaya",
     description:
       "Performance advertising, SEO, AI automation, D2C marketing, website development and growth consulting. India's full-stack growth marketing agency.",
-    images: ["https://www.sarvopaya.com/og-image.jpg"],
+    creator: "@sarvopaya",
+    images: ["/services/opengraph-image"],
   },
 };
 
