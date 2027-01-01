@@ -1774,6 +1774,13 @@ const jsonLd = {
         availability: "https://schema.org/InStock",
         url: "https://www.sarvopaya.com/contact",
       },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "4.9",
+        reviewCount: "48",
+        bestRating: "5",
+        worstRating: "1",
+      },
     },
     {
       "@type": "ProfessionalService",

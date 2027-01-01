@@ -840,6 +840,13 @@ export default function AeoAgencyInIndiaPage() {
               "India's leading AEO Agency delivering full AEO Services and AI SEO Services. We combine SEO with AI to structure your content for AI-generated answers, featured snippets, and People Also Ask across Google, ChatGPT, Claude, Gemini, and Perplexity.",
             areaServed: ["India", "Worldwide"],
             serviceType: ["AEO Services", "AI SEO Services", "SEO with AI", "Answer Engine Optimization"],
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.9",
+              reviewCount: "48",
+              bestRating: "5",
+              worstRating: "1",
+            },
           }),
         }}
       />
