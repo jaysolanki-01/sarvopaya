@@ -10,7 +10,10 @@ export type PovSection = {
 export type FounderPov = {
   slug: string;
   title: string;
+  metaTitle: string;
+  metaDescription: string;
   date: string;
+  dateModified?: string;
   tag: string;
   excerpt: string;
   readTime: string;
@@ -23,7 +26,10 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "importance-of-aeo",
     title: "Why Is Answer Engine Optimization Important for Businesses in 2026?",
+    metaTitle: "Why AEO Is Critical for Businesses in 2026 | Sarvopaya",
+    metaDescription: "Buyers ask AI for shortlists before visiting websites in 2026. AEO is how your brand earns citations in ChatGPT and Perplexity to win high-intent demand.",
     date: "2026-12-01",
+    dateModified: "2026-12-01",
     tag: "AEO & GEO",
     readTime: "8 min read",
     author: "Jay Solanki",
@@ -163,7 +169,10 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "optimize-website-for-ai-search",
     title: "How to Optimise Your Website for ChatGPT, Perplexity and Google AI Overviews",
+    metaTitle: "How to Optimise Your Website for AI Search | Sarvopaya",
+    metaDescription: "Page one Google rankings no longer guarantee visibility. Here is the founder-level AI search optimization blueprint that earns direct citations in ChatGPT and Perplexity.",
     date: "2026-12-01",
+    dateModified: "2026-12-01",
     tag: "AEO & GEO",
     readTime: "9 min read",
     author: "Jay Solanki",
@@ -299,7 +308,10 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "future-of-answer-engines",
     title: "How Answer Engines Are Changing the Future of Online Search",
+    metaTitle: "How Answer Engines Are Changing Online Search | Sarvopaya",
+    metaDescription: "Answer engines now deliver one synthesized verdict instead of ten blue links. If your brand isn't cited by ChatGPT or Perplexity, you disappear from buyers.",
     date: "2026-12-01",
+    dateModified: "2026-12-01",
     tag: "AEO & GEO",
     readTime: "8 min read",
     author: "Jay Solanki",
@@ -439,7 +451,10 @@ export const founderPovs: FounderPov[] = [
   {
     slug: "d2c-paid-advertising-mistakes",
     title: "Why 80% of D2C brands fail at paid advertising, and what the successful ones do differently",
+    metaTitle: "Why 80% of D2C Brands Fail at Paid Ads | Sarvopaya",
+    metaDescription: "Most D2C brands treat Meta Ads as a tap that destroys margins. Here's what the top 20% do differently to build real, compound acquisition systems that scale.",
     date: "2026-08-01",
+    dateModified: "2026-08-01",
     tag: "Performance Marketing",
     readTime: "6 min read",
     author: "Jay Solanki",
@@ -467,11 +482,36 @@ export const founderPovs: FounderPov[] = [
         body: "If you're spending on Meta and not growing, audit your contribution margin first. Then look at your creative process, how many variations are you testing, how fast are you producing new angles, and how are you feeding creative learnings back into the brief?\n\nIf you want to talk through what a system looks like for your specific category, that's what we do. Not tap management, system building.",
       },
     ],
+    faqs: [
+      {
+        question: "Why do most D2C brands fail at paid advertising?",
+        answer: "Most D2C brands treat paid advertising like a tap — turn it on and money flows, turn it off and it stops. This creates a dangerous dependency with no compound assets. When CPMs rise or platform algorithms shift, brands with tap-thinking have nothing to fall back on because they built a spending habit, not an acquisition system.",
+      },
+      {
+        question: "What metric should D2C brands use instead of ROAS?",
+        answer: "Contribution margin — revenue minus product cost, ad spend, shipping, returns, and payment fees — is the metric that actually measures business health. A 4x ROAS on a product with 60% returns produces a negative contribution margin. A 2.2x ROAS on a high-margin product with strong retention is a real growth engine.",
+      },
+      {
+        question: "How many creative variations should a D2C brand test simultaneously on Meta?",
+        answer: "High-performing D2C brands typically test 8–12 creative variations simultaneously, measuring each on thumb-stop rate, hook retention, and landing-page CVR. This volume gives the Meta algorithm enough signal to find the right audiences while building a library of creative learnings that compounds over time.",
+      },
+      {
+        question: "How does Meta's creative-as-targeting approach change D2C ad strategy?",
+        answer: "Meta's algorithm learned that creative is targeting — a video that speaks directly to a specific buyer profile will find that person without interest targeting layered on top. Brands that understand this brief by outcome and let performance data identify who responds, rather than spending weeks arguing over brand colours in an ad.",
+      },
+      {
+        question: "What does a real D2C acquisition system look like?",
+        answer: "A real D2C acquisition system has three components: inputs (spend and creative), feedback loops (contribution margin, LTV, repeat rate, and creative fatigue signals), and compound assets (creative learnings, audience intelligence, and the email/SMS list built from every campaign). The platform spend funds the system; the system produces the compounding return.",
+      },
+    ],
   },
   {
     slug: "ai-automation-removing-wasted-work",
     title: "AI automation isn't about replacing people, it's about removing the work that was already wasting them",
+    metaTitle: "AI Automation Removes Wasted Work, Not People | Sarvopaya",
+    metaDescription: "Every founder thinks AI automation reduces headcount. The ones who actually deploy it find their team finally has time for the work that actually moves the needle.",
     date: "2026-07-01",
+    dateModified: "2026-07-01",
     tag: "AI Automation",
     readTime: "5 min read",
     author: "Jay Solanki",
@@ -499,11 +539,36 @@ export const founderPovs: FounderPov[] = [
         body: "Not \"how many people can I replace\", but \"what is my team being stopped from doing by work that doesn't need them?\"\n\nAnswer that honestly, and the automation strategy writes itself. If you want help mapping it, that's a conversation worth having.",
       },
     ],
+    faqs: [
+      {
+        question: "What is AI automation actually useful for in business?",
+        answer: "AI automation delivers the highest ROI on high-volume repetitive tasks — automatic CRM updates after sales calls, lead enrichment on form submission, weekly reporting compiled without anyone touching it, and routing the same 12 support questions to pre-approved answers. These are the unglamorous tasks that consume 40–60% of team time and leave no room for the work that actually grows the business.",
+      },
+      {
+        question: "How should a founder approach AI automation implementation?",
+        answer: "Start with a process audit before buying any tools. Spend two to three hours mapping every repeated task your team does in a week — what it involves, how long it takes, how often it happens, and what breaks if it doesn't happen correctly. The output is a prioritised list of automations ranked by effort-to-impact ratio, which prevents buying an expensive AI stack before you know where the real leverage is.",
+      },
+      {
+        question: "What types of business tasks produce the highest ROI from AI automation?",
+        answer: "The highest-impact automations are usually the least technically impressive ones. Automatic CRM updates, lead enrichment, weekly reporting, and support FAQ routing consistently outperform complex AI projects because they eliminate the highest-frequency manual work. When a team stops spending 45 minutes per sales call updating data, that time compounds across hundreds of calls every quarter.",
+      },
+      {
+        question: "How does AI automation affect employee morale and productivity?",
+        answer: "Every business that has deployed process automation reports the same pattern: initial scepticism, then relief, then unexpected creativity. When employees stop doing work that doesn't need a human, they direct that reclaimed attention to the strategic and relationship-driven work they were hired for. Roles that handled routine task volume often evolve into higher-value functions within the same team.",
+      },
+      {
+        question: "Will AI automation reduce my team headcount?",
+        answer: "In practice, founders who deploy AI automation rarely reduce headcount — they redirect it. The founders focused on headcount reduction are usually solving the wrong problem. The real problem is that their team spends 60% of its time on work that doesn't need a human, starving the 40% that actually does. Automation fixes the ratio, not the roster.",
+      },
+    ],
   },
   {
     slug: "indian-agencies-unfair-advantage",
     title: "Why Indian agencies should stop apologising for being Indian",
+    metaTitle: "Why Indian Agencies Have an Unfair Advantage | Sarvopaya",
+    metaDescription: "Indian agencies pitching themselves as cheaper Western alternatives are making a mistake. Indian market expertise is an unfair competitive advantage worth owning.",
     date: "2026-05-01",
+    dateModified: "2026-05-01",
     tag: "Founder Opinion",
     readTime: "5 min read",
     author: "Jay Solanki",
@@ -527,11 +592,36 @@ export const founderPovs: FounderPov[] = [
         body: "We stopped apologising. We stopped positioning ourselves as the affordable alternative. We started being specific about what we know that others don't, because that's where the actual conversation becomes interesting.\n\nThe clients who respond to that framing are the ones we want to work with. The clients who only want to talk about price were never going to be good partnerships anyway, regardless of where we're based.\n\nIf you're an Indian agency reading this: the discount pitch is a ceiling. The expertise pitch is a different conversation entirely. It starts with being willing to make the claim.",
       },
     ],
+    faqs: [
+      {
+        question: "Why do Indian digital marketing agencies default to price as their pitch?",
+        answer: "Most Indian agencies lead with 'Western quality at Indian prices' to pre-empt international client scepticism. The problem is that framing makes price the only differentiator, which creates a race to the bottom. An agency cannot build a durable business on being the cheapest; the moment a cheaper competitor appears, the entire value proposition collapses.",
+      },
+      {
+        question: "What makes Indian performance marketers uniquely skilled compared to Western agencies?",
+        answer: "India has built more D2C brands from zero to meaningful scale in the last five years than almost any other market. The constraints — razor-thin margins, fragmented logistics, return rates that would collapse Western unit economics — have forged performance marketers who know how to grow efficiently under pressure. That operational expertise is genuinely rare, not a discounted equivalent.",
+      },
+      {
+        question: "Which international clients benefit most from working with Indian agencies?",
+        answer: "International brands scaling in India, entering South and Southeast Asian markets, or competing as D2C brands on efficiency rather than luxury margins benefit most from Indian agency expertise. For these clients, an agency with deep Indian market experience isn't a substitute for a Western agency — it's a more relevant choice with playbooks built for constrained, competitive environments.",
+      },
+      {
+        question: "How should Indian agencies reframe their pitch to international clients?",
+        answer: "Stop positioning as a discount and start being specific about what you know that others don't. An Indian agency that scaled a skincare brand on Meta while managing 30% returns and fragile logistics has skills a London agency that only worked with comfortable-margin clients does not have. That specificity — backed by real outcomes — is where the interesting client conversation starts.",
+      },
+      {
+        question: "Is Indian market experience relevant for global D2C performance campaigns?",
+        answer: "Yes. Indian paid advertising expertise was built in one of the most competitive and margin-compressed digital advertising environments in the world. When applied to global D2C campaigns competing on efficiency, that perspective brings creative instincts, cost discipline, and retention playbooks that were stress-tested in conditions most Western markets have never faced.",
+      },
+    ],
   },
   {
     slug: "bootstrapping-vs-venture-scale-marketing",
     title: "Why burning venture capital on ad platforms creates vanity brands, not durable businesses",
+    metaTitle: "Why VC-Funded D2C Brands Create Vanity, Not Value | Sarvopaya",
+    metaDescription: "VC-funded brands confuse GMV with enterprise value, and CAC explodes when discipline disappears. Here is why profitable, sustainable growth beats blitzscaling.",
     date: "2026-04-01",
+    dateModified: "2026-04-01",
     tag: "Founder Opinion",
     readTime: "6 min read",
     author: "Jay Solanki",
@@ -549,6 +639,28 @@ export const founderPovs: FounderPov[] = [
       {
         heading: "The Sarvopaya perspective",
         body: "At Sarvopaya, we do not partner with brands looking to burn cash to satisfy quarterly investor vanity metrics. We build sustainable acquisition architectures: high-converting funnels, automated retention workflows, and organic search moats that compound long after the ad budget pauses.\n\nIf your goal is to build an enduring enterprise with genuine cashflow margins, welcome to the other side of marketing.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why do venture-funded D2C brands often fail to build durable businesses?",
+        answer: "Venture-funded D2C brands often confuse GMV with enterprise value. When runway contracts, customer acquisition falls off a cliff because the brand was renting eyeballs at subsidized prices rather than building owned retention. The business never developed the discipline to acquire profitably because external capital removed the constraint that forces that discipline.",
+      },
+      {
+        question: "What marketing advantages do bootstrapped D2C brands have over VC-funded brands?",
+        answer: "Bootstrapped brands operate with a fundamentally different standard: every rupee spent on paid channels must produce a positive return on Day 0. This constraint forces obsessive creative iteration, rigorous post-purchase retention sequences, and brutal product-market validation — skills that VC-funded brands often skip because comfortable margins make inefficiency invisible.",
+      },
+      {
+        question: "How should early-stage D2C brands evaluate customer acquisition cost?",
+        answer: "Customer acquisition cost should be evaluated against 90-day LTV, not platform-reported ROAS or 7-day returns. A low ROAS on a product with high retention and strong repeat purchase economics can outperform a high ROAS on a low-margin product with no rebuy. The metric that matters is contribution margin: revenue minus product cost, ad spend, shipping, returns, and payment fees.",
+      },
+      {
+        question: "When does scaling paid advertising make sense for a D2C brand?",
+        answer: "Scaling paid advertising makes sense when the unit economics are positive at current scale and verified across 90+ days of cohort data — meaning the blended contribution margin is healthy, repeat purchase rates are measurable, and the creative production process is systematised. Scaling before those conditions are met simply accelerates losses.",
+      },
+      {
+        question: "What is a sustainable growth model for a D2C brand?",
+        answer: "A sustainable D2C growth model prioritises first-order profitability, invests in post-purchase retention sequences to maximise LTV, builds organic search equity that compounds without ad spend, and treats paid channels as amplifiers of a working acquisition system — not the acquisition system itself. Brands built this way maintain growth when ad costs rise or platforms change.",
       },
     ],
   },

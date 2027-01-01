@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "Unfiltered takes on growth, performance marketing, AI automation and building a brand in India, from the desk of Jay Solanki, founder of Sarvopaya.",
   alternates: {
-    canonical: "/resources/founders-pov",
+    canonical: "https://www.sarvopaya.com/resources/founders-pov",
     languages: {
       "en": "https://www.sarvopaya.com/resources/founders-pov",
       "x-default": "https://www.sarvopaya.com/resources/founders-pov",
@@ -15,7 +15,9 @@ export const metadata: Metadata = {
     title: "Founder's POVs | Sarvopaya",
     description:
       "Unfiltered takes on growth, marketing and building a brand in India from Jay Solanki, founder of Sarvopaya.",
-    url: "/resources/founders-pov",
+    url: "https://www.sarvopaya.com/resources/founders-pov",
+    locale: "en_US",
+    siteName: "Sarvopaya",
   },
 };
 
