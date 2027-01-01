@@ -65,6 +65,8 @@ export const blogPosts: BlogPost[] = [
     tag: "Reduce Customer Acquisition Cost",
     readTime: "15 min read",
     author: "Jay Solanki",
+    metaTitle: "Reduce CAC for D2C Brands: Proven Playbook | Sarvopaya",
+    metaDescription: "Cut Customer Acquisition Cost with server-side tracking, modular creative testing, CRO landing pages, and bundle engineering. Real D2C playbook from Sarvopaya.",
     excerpt:
       "A practical engineering playbook on how to reduce Customer Acquisition Cost (CAC) for D2C brands. Learn how modular creative testing, angle-specific CRO landing pages, server-side conversion tracking, bundle offer engineering, and organic AEO/GEO slash blended CAC and protect contribution margins.",
     sections: [
@@ -267,6 +269,8 @@ export const blogPosts: BlogPost[] = [
     tag: "SEO vs Paid Ads",
     readTime: "15 min read",
     author: "Jay Solanki",
+    metaTitle: "SEO vs Paid Ads for D2C Brands: Full Guide | Sarvopaya",
+    metaDescription: "SEO vs Paid Ads: discover which channel builds sustainable D2C growth, real CAC benchmarks, and when to run both for maximum ROAS.",
     excerpt:
       "An executive breakdown of SEO vs Paid Ads for direct-to-consumer brands. Discover how paid media delivers immediate acquisition velocity while modern SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) compound contribution margins and capture AI search citations.",
     sections: [
@@ -467,6 +471,8 @@ export const blogPosts: BlogPost[] = [
     tag: "Conversion Tracking Audit",
     readTime: "14 min read",
     author: "Jay Solanki",
+    metaTitle: "Meta Pixel & Conversion Tracking Audit | Sarvopaya",
+    metaDescription: "Fix broken Meta Pixel tracking, missing CAPI events, and attribution gaps. A full conversion tracking audit to lower CPA and improve event match quality.",
     excerpt:
       "A comprehensive guide to Meta Pixel and conversion tracking audit services for ecommerce and lead-gen brands. Learn how a structured Conversion Tracking Audit eliminates broken attribution, fixes event deduplication, repairs Meta CAPI Event Match Quality (EMQ), and restores profitable media scaling.",
     sections: [
@@ -679,6 +685,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing Strategy",
     readTime: "16 min read",
     author: "Jay Solanki",
+    metaTitle: "Create a Winning D2C Marketing Strategy | Sarvopaya",
+    metaDescription: "Build a winning D2C marketing strategy: creative pipelines, contribution margin targets, CRO landing pages, and lifecycle retention that scale profitably.",
     excerpt:
       "Build a winning D2C marketing strategy. Learn contribution margins, creative pipelines, conversion funnels, and lifecycle retention to scale profitably.",
     sections: [
@@ -927,6 +935,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
+    metaTitle: "Customer Retention for D2C Brands: Full Guide | Sarvopaya",
+    metaDescription: "Learn why retention is the profit engine for D2C brands. Repeat purchase rates, LTV optimization, and WhatsApp retention flows that reduce CAC long-term.",
     excerpt:
       "Learn why retention is the profit engine in D2C marketing. Discover how repeat purchase economics, WhatsApp replenishment, and zero-party data maximize LTV.",
     sections: [
@@ -1155,6 +1165,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
+    metaTitle: "Social Media Marketing for D2C Brands | Sarvopaya",
+    metaDescription: "How social media marketing fuels D2C growth: paid social ads, UGC content, influencer strategy, and community-led acquisition channels explained.",
     excerpt:
       "Learn how social media marketing fuels D2C growth. Master paid social ads, UGC, community building, and social commerce architectures that drive revenue.",
     sections: [
@@ -1383,6 +1395,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
+    metaTitle: "D2C Marketing Challenges & Solutions | Sarvopaya",
+    metaDescription: "Solve the biggest D2C marketing challenges: rising CAC, ad fatigue, poor ROAS, and retention drop-off — with actionable playbooks for each challenge.",
     excerpt:
       "Actionable solutions for the biggest D2C marketing challenges: rising CAC, ad fatigue, cash flow leakage, attribution blind spots, and customer retention.",
     sections: [
@@ -1640,6 +1654,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
+    metaTitle: "Get Your First 1,000 D2C Customers | Sarvopaya",
+    metaDescription: "A playbook for early-stage D2C founders: proven tactics to acquire your first 1,000 customers with low budgets, organic channels, and targeted paid ads.",
     excerpt:
       "A playbook for early-stage founders. Learn proven D2C tactics, low-budget creative testing, and organic growth loops to acquire your first 1,000 customers.",
     sections: [
@@ -1862,6 +1878,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "17 min read",
     author: "Jay Solanki",
+    metaTitle: "12 Best D2C Marketing Channels in 2027 | Sarvopaya",
+    metaDescription: "Compare the 12 most effective D2C marketing channels — CAC:LTV benchmarks, best-fit brand stages, and how to allocate budget across paid, organic, and owned media.",
     excerpt:
       "The 12 most effective D2C marketing channels in 2027. Compare CAC:LTV benchmarks and conversion architecture across paid, organic, and retention channels.",
     sections: [
@@ -2172,6 +2190,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "13 min read",
     author: "Jay Solanki",
+    metaTitle: "D2C vs B2C: Differences & Business Models | Sarvopaya",
+    metaDescription: "Understand D2C vs B2C differences. Learn how D2C brands retain higher margins, own customer data, and build direct profitable relationships at scale.",
     excerpt:
       "Understand D2C vs B2C differences. Learn how D2C marketing helps brands retain higher margins, own first-party data, and eliminate middlemen in 2027.",
     sections: [
@@ -2425,6 +2445,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "16 min read",
     author: "Jay Solanki",
+    metaTitle: "Build a D2C Brand from Scratch: Full Guide | Sarvopaya",
+    metaDescription: "A zero-to-one guide to building a profitable D2C brand: product-market fit, brand positioning, first sales channels, and the scaling playbook.",
     excerpt:
       "A zero-to-one guide to building a profitable D2C brand. Master product-market validation, D2C marketing, unit economics modeling, and full-funnel retention.",
     sections: [
@@ -2659,6 +2681,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "15 min read",
     author: "Jay Solanki",
+    metaTitle: "10 D2C Marketing Trends for 2027 | Sarvopaya",
+    metaDescription: "The top 10 D2C marketing trends in 2027 — from GEO and AI agentic checkouts to WhatsApp-first retention and zero-party data strategies.",
     excerpt:
       "The top 10 D2C marketing trends in 2027 — from GEO and AI agentic checkouts to WhatsApp commerce and contribution margin governance.",
     sections: [
@@ -2912,6 +2936,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "14 min read",
     author: "Jay Solanki",
+    metaTitle: "D2C Marketing Strategy Guide 2027 | Sarvopaya",
+    metaDescription: "A complete D2C marketing strategy guide for scaling online brands: creative testing, contribution margins, CRO systems, and lifecycle retention.",
     excerpt:
       "A D2C marketing strategy playbook for scaling online brands. Master creative testing, direct-response funnels, contribution margins, and lifecycle retention.",
     sections: [
@@ -3250,6 +3276,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "12 min read",
     author: "Jay Solanki",
+    metaTitle: "What Is D2C Marketing? 2027 Complete Guide | Sarvopaya",
+    metaDescription: "What is D2C marketing? A complete guide covering how direct-to-consumer brands sell, acquire customers, and build profitable retention engines.",
     excerpt:
       "What is D2C marketing? A complete guide covering how direct-to-consumer brands scale — acquisition channels, unit economics, retention, and GEO strategies.",
     sections: [
@@ -3596,6 +3624,8 @@ export const blogPosts: BlogPost[] = [
     tag: "Performance Marketing",
     readTime: "8 min read",
     author: "Sarvopaya Growth Team",
+    metaTitle: "Contribution Margin Guide for D2C Brands | Sarvopaya",
+    metaDescription: "Stop chasing platform ROAS. Learn to track Contribution Margin (CM1-CM3) to understand real D2C profitability and scale smarter with better unit economics.",
     excerpt:
       "Stop chasing platform ROAS. Scaling a D2C brand requires tracking Contribution Margin 1, 2, and 3. Our financial modeling framework and dashboard template.",
     sections: [
@@ -3624,6 +3654,8 @@ export const blogPosts: BlogPost[] = [
     tag: "AI Automation",
     readTime: "7 min read",
     author: "Sarvopaya Automation Lab",
+    metaTitle: "Lead Qualification Engine with n8n & AI | Sarvopaya",
+    metaDescription: "Build an AI-powered lead qualification engine using n8n: route, score, and engage high-ticket leads automatically across WhatsApp and email channels.",
     excerpt:
       "Build a lead qualification engine: route, score, and engage high-ticket leads within 60 seconds using n8n, AI, and WhatsApp Cloud API.",
     sections: [
@@ -3652,6 +3684,8 @@ export const blogPosts: BlogPost[] = [
     tag: "SEO & GEO",
     readTime: "9 min read",
     author: "Sarvopaya SEO Practice",
+    metaTitle: "Technical SEO & GEO Checklist 2027 | Sarvopaya",
+    metaDescription: "Audit for Google SGE, ChatGPT Search, and Perplexity AI with the essential 12-point technical SEO and GEO checklist — updated for 2027.",
     excerpt:
       "Audit and optimize for Google SGE, ChatGPT Search, and Perplexity AI. The 12 essential technical SEO and GEO criteria every modern site must satisfy.",
   sections: [
@@ -3676,6 +3710,8 @@ export const blogPosts: BlogPost[] = [
     tag: "Performance Marketing",
     readTime: "6 min read",
     author: "Sarvopaya Creative Studio",
+    metaTitle: "Beat Meta Ad Creative Fatigue | Sarvopaya",
+    metaDescription: "Why your best ads die after three weeks and how to build an always-on Meta creative testing system that keeps CAC stable year-round.",
     excerpt:
       "Why your best ads die after three weeks and how to build an always-on creative system that produces 20+ fresh concepts weekly without blowing your budget.",
     sections: [
@@ -3701,6 +3737,8 @@ export const blogPosts: BlogPost[] = [
     tag: "D2C Marketing",
     readTime: "18 min read",
     author: "Jay Solanki",
+    metaTitle: "10 Best D2C Marketing Agencies India 2027 | Sarvopaya",
+    metaDescription: "The 10 best D2C marketing agencies in India ranked by unit economics, creative velocity, and real ROAS results — with what sets each apart.",
     excerpt:
       "The 10 best D2C marketing agencies in India ranked by unit economics, creative velocity, and retention — not Google rankings or paid directories.",
     sections: [
@@ -3819,6 +3857,8 @@ export const blogPosts: BlogPost[] = [
     tag: "Performance Marketing",
     readTime: "16 min read",
     author: "Jay Solanki",
+    metaTitle: "D2C Performance Marketing: Increase ROAS | Sarvopaya",
+    metaDescription: "Master performance marketing for D2C brands: Meta Ads, Google Shopping, creative frameworks, and attribution systems that drive sustainable ROAS growth.",
     image: "/images/best-10-d2c-marketing-agencies-india-banner.webp",
     excerpt:
       "Master performance marketing for D2C brands: Meta Ads, Google Shopping, creative velocity, landing page CRO, and unit economics for profitable scaling.",
@@ -3912,6 +3952,8 @@ export const blogPosts: BlogPost[] = [
     tag: "Performance Marketing",
     readTime: "14 min read",
     author: "Jay Solanki",
+    metaTitle: "Meta Pixel Setup for eCommerce: 2027 Guide | Sarvopaya",
+    metaDescription: "Complete guide to Meta Pixel setup for eCommerce — standard events, Conversions API, deduplication, and server-side tracking for better attribution.",
     excerpt:
       "Complete guide to Meta Pixel setup for eCommerce — standard events, Conversions API, pixel auditing, and the tracking infrastructure for profitable Meta Ads.",
     sections: [
@@ -4016,6 +4058,8 @@ export const blogPosts: BlogPost[] = [
     tag: "Performance Marketing",
     readTime: "12 min read",
     author: "Jay Solanki",
+    metaTitle: "Meta Pixel for Shopify: Install Guide 2027 | Sarvopaya",
+    metaDescription: "Complete Meta Pixel installation guide for Shopify — native setup, Conversions API, deduplication, and common tracking errors fixed step by step.",
     excerpt:
       "Complete Meta Pixel installation guide for Shopify — native setup, Conversions API, event verification, and fixing mistakes that break campaigns.",
     sections: [
@@ -4166,7 +4210,7 @@ export const blogPosts: BlogPost[] = [
     tag: "AEO Agency",
     readTime: "18 min read",
     author: "Jay Solanki",
-    metaTitle: "AEO Agency: Complete Guide to Services, Strategies & Pricing | Sarvopaya",
+    metaTitle: "AEO Agency: Full Guide to Services & Pricing | Sarvopaya",
     metaDescription: "Learn what an AEO Agency does, its core services, how to choose one, and what to pay. The definitive guide to Answer Engine Optimization in the AI search era.",
     excerpt:
       "Everything you need to know about AEO agencies — what they do, how they work, what services they offer, how to choose one, and what you should expect to pay. The definitive guide to Answer Engine Optimization in the age of AI search.",
@@ -4412,7 +4456,7 @@ export const blogPosts: BlogPost[] = [
     tag: "Best AEO Agency in India",
     readTime: "16 min read",
     author: "Jay Solanki",
-    metaTitle: "Best AEO Agency in India: What to Look for Before Choosing | Sarvopaya",
+    metaTitle: "Best AEO Agency in India: How to Choose | Sarvopaya",
     metaDescription: "Find out what separates India's best AEO agency from the rest. 7 evaluation signals, red flags, pricing tiers, and why Sarvopaya leads India's AEO market.",
     excerpt:
       "India\'s AEO market is growing fast — and so is the noise. This guide cuts through the clutter to show you exactly what separates the best AEO agency from the average one, what questions to ask, what red flags to avoid, and why Sarvopaya consistently ranks as India\'s leading Answer Engine Optimization agency.",
@@ -4620,6 +4664,8 @@ export const blogPosts: BlogPost[] = [
       "Learn how to get cited by ChatGPT and earn recurring brand mentions inside AI answers. A practical playbook covering OAI-SearchBot access, Bing indexing, answer-first content, entity signals, and off-site consensus.",
     readTime: "10 min read",
     author: "Jay Solanki",
+    metaTitle: "How to Get Cited by ChatGPT | Sarvopaya",
+    metaDescription: "Learn how to get your brand mentioned and cited in ChatGPT answers. Structured data, AEO content, and authority signals that drive recurring AI citations.",
     sections: [
       {
         heading: "How to Get Cited by ChatGPT: The Short Answer",
@@ -4846,6 +4892,8 @@ export const blogPosts: BlogPost[] = [
       "Discover why forward-thinking B2B and D2C brands hire an AEO agency in 2026 to capture Google AI Overviews, ChatGPT citations, and high-intent buyer shortlists faster than in-house teams.",
     readTime: "9 min read",
     author: "Jay Solanki",
+    metaTitle: "Why Hire an AEO Agency in 2027 | Sarvopaya",
+    metaDescription: "Discover why forward-thinking brands hire an AEO agency to capture AI search visibility in ChatGPT, Perplexity, and Google SGE — before competitors do.",
     sections: [
       {
         heading: "Why Should Your Business Hire an AEO Agency in 2026?",
@@ -5017,6 +5065,8 @@ export const blogPosts: BlogPost[] = [
       "Learn how to measure AEO performance with the right AEO metrics, KPIs, GA4 tracking setups, prompt benchmark panels, and executive reporting frameworks across ChatGPT, Perplexity, and Google AI Overviews.",
     readTime: "10 min read",
     author: "Jay Solanki",
+    metaTitle: "AEO Performance Metrics & KPIs | Sarvopaya",
+    metaDescription: "Measure AEO performance with the right KPIs: citation rate, AI SERP visibility, and entity authority. Includes GA4 tracking setups and reporting templates.",
     sections: [
       {
         heading: "How to Measure AEO Performance: The Short Answer",
